@@ -1,0 +1,366 @@
+export default {
+  'number-sequence-calculator': {
+    h: 'Number Sequence Calculator: Arithmetic, Geometric and Fibonacci',
+    lede: 'What comes next in 3, 7, 11, 15? Spotting the pattern is half of algebra. This calculator finds any term and the sum of the first n terms for arithmetic, geometric and Fibonacci sequences, and gives you the formula.',
+    kw: 'number sequence calculator, arithmetic sequence, geometric sequence, Fibonacci calculator, nth term',
+    wiki: 'Sequence',
+    use: [
+      'Algebra homework — Find the nth term and the sum.',
+      'Patterns and puzzles — Predict the next numbers in a sequence.',
+      'Finance and growth — Geometric sequences model compound growth.',
+    ],
+    read: 'An arithmetic sequence starting at 3 and adding 4 each time has a tenth term of 39 and a sum of the first 10 terms of 210, an average of 21. The nth-term formula is aₙ = 3 + (n − 1) × 4. Adding a constant each step is what makes it arithmetic.',
+    mist: [
+      'Mixing arithmetic and geometric — One adds a constant, the other multiplies by one.',
+      'Off-by-one errors — The first term is n = 1, not n = 0.',
+      'Forgetting the sum formula — Sum = n ÷ 2 × (first + last).',
+    ],
+    tips: [
+      'Check the **difference or ratio** between the first few terms to identify the type.',
+      'For growth with money, see the {{compound-interest-calculator}}.',
+      'For powers, try the {{exponent-calculator}}.',
+    ],
+    faq: [
+      ['What is an arithmetic sequence?', 'A sequence in which each term differs from the previous one by a constant, such as 3, 7, 11, 15.'],
+      ['What is the Fibonacci sequence?', 'A sequence where each term is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8.'],
+    ],
+  },
+  'slope-calculator': {
+    h: 'Slope Calculator: Gradient, Line Equation and Distance',
+    lede: 'The slope of a line says how steeply it rises. Give two points and this calculator finds the slope, the equation of the line, the intercepts, the angle and the distance between the points.',
+    kw: 'slope calculator, gradient calculator, equation of a line, rise over run',
+    wiki: 'Slope',
+    use: [
+      'Algebra and graphing — Find y = mx + b from two points.',
+      'Roofs and ramps — Convert rise and run into an angle.',
+      'Data trends — The slope of a trend line shows the rate of change.',
+    ],
+    read: 'Through (1, 2) and (5, 10) the rise is 8 and the run is 4, so the slope is 2 and the line is y = 2x + 0. It passes through the origin, makes an angle of 63.43° with the x-axis and the two points are 8.944 apart. Slope is simply rise divided by run.',
+    mist: [
+      'Subtracting in different orders — Keep y₂ − y₁ and x₂ − x₁ in the same order.',
+      'Dividing by zero — A vertical line has an undefined slope.',
+      'Confusing slope with angle — Slope is a ratio, angle is in degrees.',
+    ],
+    tips: [
+      'Positive slope **rises**, negative falls, zero is flat.',
+      'Use the {{distance-calculator}} for the length of the segment.',
+      'See triangles with the {{right-triangle-calculator}}.',
+    ],
+    faq: [
+      ['How do you calculate slope?', 'Slope = (y₂ − y₁) ÷ (x₂ − x₁), the change in y divided by the change in x.'],
+      ['What is the slope of a vertical line?', 'It is undefined, because the run is zero and you cannot divide by zero.'],
+    ],
+  },
+  'surface-area-calculator': {
+    h: 'Surface Area Calculator: Cubes, Spheres, Cylinders and Cones',
+    lede: 'How much paint, wrap or metal does a 3D shape need? That is surface area. This calculator handles the common solids and shows the formula so you can learn as well as calculate.',
+    kw: 'surface area calculator, surface area of a cylinder, surface area of a sphere, total surface area formula',
+    wiki: 'Surface_area',
+    use: [
+      'Painting and coating — Estimate material for a tank, pipe or box.',
+      'Packaging — Work out how much card a box needs.',
+      'Homework — Check formulas for the common solids.',
+    ],
+    read: 'A cylinder with a radius of 5 cm and a height of 10 cm has a surface area of 471.24 cm² from 2πr(r + h). The side (lateral) area is 314.16 cm² and each base is 78.54 cm². Two bases and a rolled-up rectangle make up the whole.',
+    mist: [
+      'Forgetting the bases — Total surface area includes both ends of a cylinder.',
+      'Mixing area and volume — Area is square units, volume is cubic.',
+      'Mixing units — Use the same unit for all dimensions.',
+    ],
+    tips: [
+      'Add **5 to 10 percent** extra material for waste.',
+      'For the space inside, use the {{volume-calculator}}.',
+      'For flat shapes, use the {{area-calculator}}.',
+    ],
+    faq: [
+      ['What is the surface area of a cylinder?', '2πr(r + h), which is the area of two circular bases plus the curved side.'],
+      ['What is the difference between surface area and volume?', 'Surface area is the total area of the outside, in square units. Volume is the space inside, in cubic units.'],
+    ],
+  },
+  'triangle-calculator': {
+    h: 'Triangle Calculator: Solve Any Triangle From Three Values',
+    lede: 'Three known values usually pin down a triangle completely: sides, angles, area and more. Give this calculator SSS, SAS, ASA or AAS and it solves for everything else.',
+    kw: 'triangle calculator, solve triangle, area of a triangle from three sides, Heron formula',
+    wiki: 'Triangle',
+    use: [
+      'Geometry and trig homework — Solve any triangle and check each step.',
+      'Land and design — Area from three measured sides.',
+      'Classification — Find out whether it is acute, right or obtuse, scalene or isosceles.',
+    ],
+    read: 'A triangle with sides 5, 6 and 7 has an area of 14.697 (from Heron\'s formula), a perimeter of 18 and a semi-perimeter of 9. It is acute and scalene, with an inradius of 1.633 and a circumradius of 3.572. Heron\'s formula needs only the sides, no angles.',
+    mist: [
+      'Breaking the triangle inequality — Two sides must add to more than the third.',
+      'Mixing SSA — Two sides and a non-included angle can give two solutions.',
+      'Mixing degrees and radians — Use degrees unless told otherwise.',
+    ],
+    tips: [
+      'Use **Heron\'s formula** when you know all three sides.',
+      'For right triangles, use the {{right-triangle-calculator}}.',
+      'Use the {{pythagorean-theorem-calculator}} for the sides.',
+    ],
+    faq: [
+      ['What is Heron\'s formula?', 'Area = √(s(s − a)(s − b)(s − c)), where s is half the perimeter.'],
+      ['How many values do you need to solve a triangle?', 'Three, including at least one side, such as SSS, SAS, ASA or AAS.'],
+    ],
+  },
+  'volume-calculator': {
+    h: 'Volume Calculator: 11 Solids in Litres, Gallons and More',
+    lede: 'How much water fits in a tank, soil in a bed, or concrete in a form? Volume answers it. This calculator handles eleven solids and converts the result straight into litres, gallons and cubic feet.',
+    kw: 'volume calculator, volume of a cylinder, volume of a sphere, cubic feet to litres',
+    wiki: 'Volume',
+    use: [
+      'Tanks and containers — Capacity in litres or gallons.',
+      'Garden and building — Soil, gravel and concrete volumes.',
+      'Homework — Check formulas for each solid.',
+    ],
+    read: 'A cylinder with radius 5 cm and height 10 cm has a volume of 785.4 cm³ (π r² h). That is 0.785 litres, about 0.207 US gallons or 785 millilitres. Doubling the radius would quadruple the volume, because the radius is squared.',
+    mist: [
+      'Mixing units — Convert before you calculate.',
+      'Using diameter as radius — The formulas use the radius.',
+      'Forgetting the shape factor — Cones and pyramids are one third of the matching prism.',
+    ],
+    tips: [
+      'A cone holds **one third** of the cylinder with the same base and height.',
+      'For surfaces, use the {{surface-area-calculator}}.',
+      'For concrete, use the {{concrete-calculator}}.',
+    ],
+    faq: [
+      ['What is the volume of a cylinder?', 'V = πr²h, where r is the radius and h the height.'],
+      ['How do I convert cubic centimetres to litres?', 'Divide by 1,000. One litre is 1,000 cm³.'],
+    ],
+  },
+  'confidence-interval-calculator': {
+    h: 'Confidence Interval Calculator: How Sure Are You About That Mean?',
+    lede: 'A survey says 52. Is the true value 52, or somewhere around it? A confidence interval gives an honest range, and this calculator builds one for a mean or a proportion at the level you choose.',
+    kw: 'confidence interval calculator, margin of error, 95 confidence interval, t critical value',
+    wiki: 'Confidence_interval',
+    use: [
+      'Statistics homework — Compute and interpret an interval.',
+      'Surveys and studies — Report an estimate with its uncertainty.',
+      'Comparing results — See whether intervals overlap.',
+    ],
+    read: 'With a sample mean of 52, a standard deviation of 8 and 30 observations, the 95% confidence interval is 49.01 to 54.99, a margin of error of ±2.99. The calculator used t = 2.045 (29 degrees of freedom) and a standard error of 1.461. A bigger sample would narrow the range.',
+    mist: [
+      'Saying there is a 95% chance the mean is in the interval — The interval either contains it or not. 95% describes the method.',
+      'Using z when you should use t — Small samples with an unknown SD need t.',
+      'Ignoring the sample size — Larger samples give tighter intervals.',
+    ],
+    tips: [
+      'To halve the margin of error, you need **four times** the sample.',
+      'Plan the sample with the {{sample-size-calculator}}.',
+      'Get the SD with the {{standard-deviation-calculator}}.',
+    ],
+    faq: [
+      ['What does a 95% confidence interval mean?', 'If you repeated the study many times, about 95 percent of the intervals built this way would contain the true value.'],
+      ['When should I use t instead of z?', 'Use t when the population standard deviation is unknown and the sample is small.'],
+    ],
+  },
+  'mean-median-mode-range-calculator': {
+    h: 'Mean, Median, Mode and Range Calculator: The Four Basics',
+    lede: 'Four numbers summarise most small data sets: the average, the middle, the most common and the spread. Paste your list and see all four with the working, which is perfect for homework and quick checks.',
+    kw: 'mean median mode range calculator, how to find mean median mode, range of a data set, average calculator',
+    wiki: 'Mean',
+    use: [
+      'Homework — See each measure and the working.',
+      'Quick data checks — Summarise scores, prices or counts.',
+      'Comparing measures — See how a single high value pulls the mean.',
+    ],
+    read: 'For 3, 7, 7, 9, 12, 15, 21 the mean is 74 ÷ 7 = 10.571, the median is 9, the mode is 7 (appearing twice) and the range is 21 − 3 = 18. The mean is above the median because the larger values stretch the average.',
+    mist: [
+      'Not sorting for the median — Sort first, then pick the middle.',
+      'Forgetting multiple modes — A set can have two or more modes.',
+      'Dividing by the wrong count — Use the number of values.',
+    ],
+    tips: [
+      'With an **even count**, the median is the average of the two middle values.',
+      'For deeper analysis, use the {{statistics-calculator}}.',
+      'For spread, use the {{standard-deviation-calculator}}.',
+    ],
+    faq: [
+      ['How do you find the median?', 'Sort the numbers and take the middle one, or the average of the two middle ones if there is an even count.'],
+      ['Can there be more than one mode?', 'Yes. If several values tie for most frequent, the data is multimodal.'],
+    ],
+  },
+  'permutation-combination-calculator': {
+    h: 'Permutation and Combination Calculator: nPr and nCr Explained',
+    lede: 'Choosing 3 people from 10 for a team is a combination. Choosing a president, a vice president and a treasurer is a permutation. The only difference is whether order matters, and the numbers are very different.',
+    kw: 'permutation and combination calculator, nPr nCr calculator, how many ways to arrange, factorial calculator',
+    wiki: 'Combination',
+    use: [
+      'Probability homework — Count outcomes quickly.',
+      'Games and lotteries — How many hands or tickets are possible?',
+      'Planning — Seating plans, passwords and schedules.',
+    ],
+    read: 'Choosing 3 items from 10, order matters: 720 permutations (10 × 9 × 8). Order does not matter: 120 combinations, because each group of 3 can be arranged in 6 ways (720 ÷ 6). With repetition allowed, permutations rise to 1,000 and combinations to 220. 10! is 3,628,800.',
+    mist: [
+      'Using the wrong one — Ask: does the order change the outcome?',
+      'Forgetting repetition — Allowing repeats changes the formula.',
+      'Factorials grow fast — 20! is already over 2 quintillion.',
+    ],
+    tips: [
+      'Combinations are permutations **divided by r!**.',
+      'See odds with the {{probability-calculator}}.',
+      'For huge factorials, use the {{big-number-calculator}}.',
+    ],
+    faq: [
+      ['What is the difference between permutation and combination?', 'Permutations count ordered arrangements. Combinations count groups where order does not matter.'],
+      ['What is a factorial?', 'The product of all positive integers up to n, written n!. For example, 5! = 120.'],
+    ],
+  },
+  'probability-calculator': {
+    h: 'Probability Calculator: Two Events, At Least One, Both or Neither',
+    lede: 'If there is a 40% chance of rain and a 25% chance of a delay, what is the chance of both? Probability rules turn guesses into numbers, and this calculator applies them to two events and to binomial trials.',
+    kw: 'probability calculator, probability of two events, P(A and B), binomial probability',
+    wiki: 'Probability',
+    use: [
+      'Homework and exams — Check AND, OR and complement rules.',
+      'Decisions — Combine the chances of independent events.',
+      'Binomial trials — Probability of exactly k successes in n tries.',
+    ],
+    read: 'For independent events with P(A) = 40% and P(B) = 25%, the chance of both is 10%, of at least one 55%, and of neither 45%. A only is 30% and B only 15%. Multiplying probabilities works only when the events are independent.',
+    mist: [
+      'Adding when you should multiply — AND uses multiplication for independent events.',
+      'Assuming independence — Events that influence each other need conditional probability.',
+      'Gambler\'s fallacy — Past results do not change independent odds.',
+    ],
+    tips: [
+      'For "at least one", **compute the chance of none** and subtract from 1.',
+      'Count outcomes with the {{permutation-combination-calculator}}.',
+      'See significance with the {{p-value-calculator}}.',
+    ],
+    faq: [
+      ['How do you find the probability of two independent events?', 'Multiply their probabilities. If P(A) = 0.4 and P(B) = 0.25, P(A and B) = 0.1.'],
+      ['What is the probability of at least one event?', 'One minus the probability that neither happens.'],
+    ],
+  },
+  'p-value-calculator': {
+    h: 'P-Value Calculator: Is Your Result Statistically Significant?',
+    lede: 'A p-value tells you how surprising your data would be if nothing were going on. This calculator converts a z, t, chi-square or F statistic into a p-value and a plain-language decision.',
+    kw: 'p-value calculator, p value from z score, t test p value, statistical significance',
+    wiki: 'P-value',
+    use: [
+      'Statistics homework — Convert a test statistic to a p-value.',
+      'Research — Check significance at α = 0.05 or 0.01.',
+      'Comparing tails — See one-tailed and two-tailed results.',
+    ],
+    read: 'A z-statistic of 1.96, two-tailed, gives a p-value of 0.0500, the classic 5% threshold. At α = 0.05 the calculator marks it as significant, so you reject H₀. The right-tail probability is 0.0250 and the cumulative probability 0.975.',
+    mist: [
+      'Treating p as the probability the hypothesis is true — It is not.',
+      'Treating 0.05 as magic — Report the actual value.',
+      'Confusing significance with importance — A tiny effect can be significant in a huge sample.',
+    ],
+    tips: [
+      'Always state **one-tailed or two-tailed** before you test.',
+      'Get z-scores with the {{z-score-calculator}}.',
+      'Plan data with the {{sample-size-calculator}}.',
+    ],
+    faq: [
+      ['What is a p-value?', 'The probability of getting a result at least as extreme as yours if the null hypothesis were true.'],
+      ['What p-value is significant?', 'A common threshold is 0.05, but the right level depends on the field and the cost of mistakes.'],
+    ],
+  },
+  'sample-size-calculator': {
+    h: 'Sample Size Calculator: How Many Responses Do You Need?',
+    lede: 'Ask too few people and the result is noise. Ask too many and you waste time and money. This calculator tells you how many responses a survey needs for the confidence and margin of error you want.',
+    kw: 'sample size calculator, survey sample size, margin of error, how many survey responses',
+    wiki: 'Sample_size_determination',
+    use: [
+      'Planning a survey — Know how many responses you need before you send it.',
+      'Research design — Balance precision against cost.',
+      'Estimating invitations — Account for response rates.',
+    ],
+    read: 'For a proportion at 95% confidence with a ±5% margin of error and an expected proportion of 50% (the most cautious case), you need 385 responses. With a 30% response rate you would need to invite about 1,284 people. Cutting the margin to ±3% would need far more.',
+    mist: [
+      'Ignoring response rate — Invite more people than you need.',
+      'Assuming a small population needs fewer — A finite population correction helps only when the population is small.',
+      'Using a tiny margin — Halving the margin quadruples the sample.',
+    ],
+    tips: [
+      'Use **50%** as the expected proportion if you do not know it. It gives the largest sample.',
+      'Check intervals with the {{confidence-interval-calculator}}.',
+      'See z-values with the {{z-score-calculator}}.',
+    ],
+    faq: [
+      ['How big should a survey sample be?', 'For a 95% confidence level and a ±5% margin of error, about 385 responses, almost regardless of population size for large populations.'],
+      ['Does population size matter?', 'Only when the population is small. For large populations, the required sample barely changes.'],
+    ],
+  },
+  'standard-deviation-calculator': {
+    h: 'Standard Deviation Calculator: Population vs Sample',
+    lede: 'The average tells you the centre. The standard deviation tells you how far the data wanders from it. This calculator gives both the population and sample versions, plus the variance and mean.',
+    kw: 'standard deviation calculator, sample vs population standard deviation, variance calculator, how to calculate standard deviation',
+    wiki: 'Standard_deviation',
+    use: [
+      'Statistics homework — Compute SD and variance with the steps.',
+      'Quality control — See how consistent a process is.',
+      'Comparing data sets — Same mean, different spread.',
+    ],
+    read: 'For 10, 12, 23, 23, 16, 23, 21, 16 the mean is 18. The population standard deviation is 4.899 and the sample standard deviation is 5.237, with variances of 24 and 27.43. The sample version is larger because it divides by n − 1.',
+    mist: [
+      'Using the wrong version — Use the sample SD when your data is a sample.',
+      'Forgetting the square root — Variance is in squared units.',
+      'Treating outliers as noise — One extreme value can inflate the SD.',
+    ],
+    tips: [
+      'In many data sets, about **68%** of values fall within one SD of the mean.',
+      'Get the full summary with the {{statistics-calculator}}.',
+      'Convert to z-scores with the {{z-score-calculator}}.',
+    ],
+    faq: [
+      ['What is the difference between sample and population standard deviation?', 'The sample version divides by n − 1 to correct for estimating from a sample. The population version divides by n.'],
+      ['What does a high standard deviation mean?', 'The values are spread out widely around the mean.'],
+    ],
+  },
+  'statistics-calculator': {
+    h: 'Statistics Calculator: A Full Summary of Your Data Set',
+    lede: 'Paste a list of numbers and get everything at once: mean, median, mode, spread, quartiles and outliers. It is the fastest way to understand a data set before you decide what to do with it.',
+    kw: 'statistics calculator, summary statistics, descriptive statistics calculator, quartiles and outliers',
+    wiki: 'Descriptive_statistics',
+    use: [
+      'First look at data — See centre, spread and shape in one view.',
+      'Homework and reports — Get a full set of descriptive statistics.',
+      'Spotting outliers — Find values that do not fit.',
+    ],
+    read: 'For 12, 15, 11, 18, 20, 14, 16, 13, 17, 45, the mean is 18.1 but the median is 15.5, and the sample standard deviation is 9.85. The gap exists because of the 45, an outlier that pulls the mean up. Median and quartiles resist outliers, which is why you should check both.',
+    mist: [
+      'Reading only the mean — Look at the median and the spread too.',
+      'Ignoring outliers — Decide whether they are errors or real.',
+      'Mixing sample and population — Use the right formula.',
+    ],
+    tips: [
+      'If the mean and median **disagree**, look for skew or outliers.',
+      'For two measures only, see the {{mean-median-mode-range-calculator}}.',
+      'For spread alone, use the {{standard-deviation-calculator}}.',
+    ],
+    faq: [
+      ['What is descriptive statistics?', 'Methods that summarise a data set with numbers like the mean, median and standard deviation.'],
+      ['What is an outlier?', 'A value that is far from the rest. A common rule flags values more than 1.5 times the interquartile range beyond the quartiles.'],
+    ],
+  },
+  'z-score-calculator': {
+    h: 'Z-Score Calculator: How Unusual Is Your Score?',
+    lede: 'A score of 85 means little on its own. Is it great or ordinary? A z-score measures how many standard deviations from the mean it is, and turns it into a percentile you can understand.',
+    kw: 'z-score calculator, z score to percentile, normal distribution calculator, standard score',
+    wiki: 'Standard_score',
+    use: [
+      'Test scores — Compare results across tests with different scales.',
+      'Statistics homework — Convert between z, percentile and area.',
+      'Spotting unusual values — Scores beyond ±2 are rare.',
+    ],
+    read: 'A score of 85 on a test with a mean of 70 and a standard deviation of 10 has a z-score of 1.5, which is 1.5 standard deviations above the mean. That is the 93.3rd percentile: 6.68% of scores are higher. About 86.6% of scores lie between −1.5 and +1.5 standard deviations.',
+    mist: [
+      'Using it on non-normal data — Percentiles assume a normal shape.',
+      'Mixing up sample and population SD — Be consistent.',
+      'Reading z as a percentage — A z of 1.5 is not 1.5%.',
+    ],
+    tips: [
+      'About **95%** of values in a normal distribution fall within ±2 SD.',
+      'Get significance with the {{p-value-calculator}}.',
+      'Compute SD with the {{standard-deviation-calculator}}.',
+    ],
+    faq: [
+      ['What is a z-score?', 'The number of standard deviations a value is above or below the mean.'],
+      ['What z-score is considered unusual?', 'A z-score beyond about ±2 is unusual, and beyond ±3 is very rare in a normal distribution.'],
+    ],
+  },
+};

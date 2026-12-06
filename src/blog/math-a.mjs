@@ -1,0 +1,392 @@
+export default {
+  'average-calculator': {
+    h: 'Average Calculator: Mean, Median and Mode in One Go',
+    lede: 'The word "average" hides three different ideas. Mean, median and mode answer different questions, and picking the wrong one can make a result look very different from the truth. Paste your list and see all three.',
+    kw: 'average calculator, mean median mode calculator, how to find the average, range calculator',
+    wiki: 'Average',
+    use: [
+      'Homework and exams — Check your mean, median and mode and see the steps.',
+      'Quick data checks — Summarise survey results, prices or scores in a second.',
+      'Spotting outliers — Compare mean and median. A big gap often means one extreme value.',
+    ],
+    read: 'For the list 4, 8, 15, 16, 23, 42 the mean is 18 (sum 108 across 6 numbers), the median is 15.5, there is no mode, and the range is 38. The mean is pulled up by the 42, which is why the median sits lower. When the two disagree, the data is skewed.',
+    mist: [
+      'Using the mean for skewed data — Incomes and house prices are better described by the median.',
+      'Forgetting the mode may not exist — If no value repeats, there is no mode.',
+      'Typing numbers with commas — Separate with spaces or commas but avoid thousands separators.',
+    ],
+    tips: [
+      'Always look at **mean and median together**. The gap tells a story.',
+      'To find a percentage change, use the {{percentage-calculator}}.',
+      'For grades, try the {{grade-calculator}}.',
+    ],
+    faq: [
+      ['What is the difference between mean, median and mode?', 'The mean is the sum divided by the count, the median is the middle value when sorted, and the mode is the value that appears most often.'],
+      ['When should I use the median instead of the mean?', 'When the data has extreme values or is skewed, such as salaries, because the median is not pulled by outliers.'],
+    ],
+  },
+  'basic-calculator': {
+    h: 'Basic Calculator: Free Online Calculator With Percentages',
+    lede: 'Sometimes you just need to add things up. This basic calculator handles the four operations, percentages and brackets, shows the full expression and works the same on a phone or a laptop.',
+    kw: 'online calculator, basic calculator, free calculator, simple calculator with percentage',
+    wiki: 'Calculator',
+    use: [
+      'Everyday sums — Splitting a bill, checking a receipt, working out a discount.',
+      'Long expressions — Type the whole expression and see the result with the order of operations applied.',
+      'Quick percentages — Add or take off a percentage without a separate tool.',
+    ],
+    read: 'Typing 12.5 + 7 × 3 gives 33.5, not 57.5, because multiplication is done before addition. The calculator also shows the result rounded to two decimals, in scientific notation (3.35 × 10¹) and whether it is a whole number.',
+    mist: [
+      'Expecting left-to-right evaluation — Multiplication and division go before addition and subtraction.',
+      'Forgetting brackets — Use them to force the order you mean.',
+      'Mixing up percent of and percent more — 20% of 50 and 50 plus 20% are different questions.',
+    ],
+    tips: [
+      'Use **brackets** whenever you are unsure of the order.',
+      'For trig and logs, switch to the {{scientific-calculator}}.',
+      'For percent questions, use the {{percentage-calculator}}.',
+    ],
+    faq: [
+      ['What is the order of operations?', 'Brackets first, then exponents, then multiplication and division, then addition and subtraction, often remembered as PEMDAS or BODMAS.'],
+      ['Can I use the keyboard?', 'Yes. Type digits and operators directly, or tap the on-screen keys on a phone.'],
+    ],
+  },
+  'big-number-calculator': {
+    h: 'Big Number Calculator: Exact Maths on Huge Integers',
+    lede: 'Ordinary calculators give up around 15 digits and start rounding. This one keeps every digit, so you can add, multiply, divide and raise enormous integers without losing a single figure.',
+    kw: 'big number calculator, large number calculator, huge integer multiplication, arbitrary precision calculator',
+    wiki: 'Arbitrary-precision_arithmetic',
+    use: [
+      'Number theory and puzzles — Work with factorials, primes and giant products.',
+      'Checking code — Verify the result of a big-integer program.',
+      'Learning — See how fast numbers grow when you multiply.',
+    ],
+    read: 'Multiplying 123456789012345678901234567890 by 987654321098765432109876543210 gives a 60-digit number starting 121932631137021795… and ending …01111263526900, or 1.2193263 × 10⁵⁹ in scientific notation. A normal calculator would round it after about 15 digits.',
+    mist: [
+      'Using decimals — This tool works on integers.',
+      'Trusting a floating-point calculator — Beyond 2^53, ordinary numbers lose exactness.',
+      'Dividing and expecting decimals — Division gives a quotient and remainder.',
+    ],
+    tips: [
+      'Use **scientific notation** to get a feel for the size of a result.',
+      'For exponents, try the {{exponent-calculator}}.',
+      'Convert to scientific form with the {{scientific-notation-calculator}}.',
+    ],
+    faq: [
+      ['Why do normal calculators round big numbers?', 'They use floating-point numbers, which keep only about 15 to 17 significant digits.'],
+      ['How big a number can this handle?', 'Thousands of digits, limited by your browser\'s memory and speed.'],
+    ],
+  },
+  'long-division-calculator': {
+    h: 'Long Division Calculator: Quotient, Remainder and Every Step',
+    lede: 'Long division is a skill that students often learn once and forget. This calculator gives the quotient, the remainder and the repeating decimal, with a check line so you can see that the answer is right.',
+    kw: 'long division calculator, division with remainder, repeating decimal, long division steps',
+    wiki: 'Long_division',
+    use: [
+      'Homework — Check your working and the final answer.',
+      'Remainders — See the whole number and the remainder side by side.',
+      'Repeating decimals — Spot the repeating digits in brackets.',
+    ],
+    read: '1,234,567 ÷ 12 equals 102,880 remainder 7. As a decimal it is 102,880.58(3), where the 3 repeats forever, and as a mixed number it is 102,880 7/12. The check line, 102,880 × 12 + 7 = 1,234,567, proves the answer.',
+    mist: [
+      'Forgetting the remainder — 7 left over is part of the answer.',
+      'Dividing by zero — It is undefined.',
+      'Stopping a repeating decimal too early — Round only when asked to.',
+    ],
+    tips: [
+      'Always **check by multiplying back**: quotient × divisor + remainder = dividend.',
+      'For fractions, use the {{fraction-calculator}}.',
+      'Need to round? Use the {{rounding-calculator}}.',
+    ],
+    faq: [
+      ['What is a remainder?', 'What is left over after dividing as many whole times as possible.'],
+      ['How do I know if a decimal repeats?', 'If the remainder repeats during division, the digits repeat. The calculator shows the repeating part in brackets.'],
+    ],
+  },
+  'exponent-calculator': {
+    h: 'Exponent Calculator: Raise Any Number to Any Power',
+    lede: 'Exponents are shorthand for repeated multiplication, and they grow fast. This calculator expands the multiplication, shows the scientific form and even gives the reciprocal and negative power.',
+    kw: 'exponent calculator, power calculator, 2 to the power of 10, negative exponent',
+    wiki: 'Exponentiation',
+    use: [
+      'Homework and revision — See the expanded form of a power.',
+      'Computing — Powers of 2 show up everywhere, from memory sizes to networks.',
+      'Negative and fractional powers — Check reciprocals and roots.',
+    ],
+    read: '2 to the power of 10 equals 1,024, which is 2 multiplied by itself ten times. In scientific notation that is 1.024 × 10³, and the negative power 2⁻¹⁰ equals 0.0009765625, its reciprocal. Powers of 2 are the reason 1 KiB is 1,024 bytes.',
+    mist: [
+      'Mixing up the base and the exponent — 2³ is 8, but 3² is 9.',
+      'Forgetting negative means reciprocal — x⁻ⁿ = 1 ÷ xⁿ.',
+      'Assuming zero power is zero — Any non-zero number to the power 0 is 1.',
+    ],
+    tips: [
+      'A power of **1/2 is a square root**, and 1/3 is a cube root.',
+      'For roots, use the {{root-calculator}}.',
+      'For huge values, use the {{big-number-calculator}}.',
+    ],
+    faq: [
+      ['What does a negative exponent mean?', 'It means the reciprocal. x⁻ⁿ is 1 divided by xⁿ.'],
+      ['Why is any number to the power of zero equal to 1?', 'Because xⁿ ÷ xⁿ = x⁰ and any non-zero number divided by itself is 1.'],
+    ],
+  },
+  'fraction-calculator': {
+    h: 'Fraction Calculator: Add, Subtract, Multiply and Divide',
+    lede: 'Fractions are the part of maths where many people lose confidence. This calculator adds, subtracts, multiplies and divides fractions and mixed numbers, and gives the answer as a fraction, a decimal and a percent.',
+    kw: 'fraction calculator, add fractions, mixed number calculator, simplify fractions',
+    wiki: 'Fraction',
+    use: [
+      'Homework — Check each step and the simplified answer.',
+      'Cooking and DIY — Add 1/2 cup and 1/3 cup, or halve 3/4 of an inch.',
+      'Converting — See the decimal and percent of any fraction.',
+    ],
+    read: '1/2 + 1/3 equals 5/6, found by using the common denominator 6 (3/6 + 2/6). As a decimal it is 0.8333333333 and as a percent 83.333333%. Fractions are exact. The decimal repeats forever, which is why fractions are better for precise work.',
+    mist: [
+      'Adding denominators — 1/2 + 1/3 is not 2/5.',
+      'Forgetting to simplify — 4/8 should become 1/2.',
+      'Dividing wrongly — To divide by a fraction, multiply by its reciprocal.',
+    ],
+    tips: [
+      'To add fractions, **find a common denominator** first.',
+      'Convert to percent with the {{percentage-calculator}}.',
+      'See ratios with the {{ratio-calculator}}.',
+    ],
+    faq: [
+      ['How do you add fractions with different denominators?', 'Find a common denominator, convert both fractions, add the numerators and simplify.'],
+      ['How do you divide fractions?', 'Multiply the first fraction by the reciprocal of the second.'],
+    ],
+  },
+  'log-calculator': {
+    h: 'Log Calculator: Logarithms to Any Base',
+    lede: 'A logarithm answers the question "what power gives this number?" It sounds abstract, yet it is behind decibels, pH, earthquakes and compound growth. This calculator finds any log, the natural log and the antilog.',
+    kw: 'log calculator, logarithm calculator, natural log, change of base, antilog',
+    wiki: 'Logarithm',
+    use: [
+      'Algebra and calculus — Solve exponential equations.',
+      'Science — pH, decibels and the Richter scale are logarithmic.',
+      'Finance — Find how long growth takes with the log of the ratio.',
+    ],
+    read: 'The log base 10 of 1,000 is 3, because 10³ = 1,000. The natural log of 1,000 is about 6.90776, and log base 2 is about 9.96578, which tells you that it takes just under 10 doublings to get from 1 to 1,000.',
+    mist: [
+      'Taking the log of zero or a negative — It is undefined for real numbers.',
+      'Mixing bases — log without a base can mean base 10 or base e.',
+      'Adding logs incorrectly — log(a) + log(b) = log(ab), not log(a + b).',
+    ],
+    tips: [
+      'The **change of base** rule: log_b(x) = ln(x) ÷ ln(b).',
+      'The opposite of a log is a power: see the {{exponent-calculator}}.',
+      'Use the {{scientific-calculator}} for mixed expressions.',
+    ],
+    faq: [
+      ['What is a logarithm?', 'The exponent to which a base must be raised to get a number. log₁₀(1000) = 3.'],
+      ['What is the natural logarithm?', 'The log with base e, about 2.718. It is written ln and shows up in growth and decay problems.'],
+    ],
+  },
+  'percentage-calculator': {
+    h: 'Percentage Calculator: Percent Of, Change and Reverse',
+    lede: 'Percentages appear in every shop, payslip and exam. This calculator answers the common questions: what is X% of Y, what percent is one number of another, how much did it change, and how do I reverse it?',
+    kw: 'percentage calculator, percent of a number, percent change calculator, percentage increase',
+    wiki: 'Percentage',
+    use: [
+      'Shopping and tips — Work out discounts and add-ons.',
+      'Work and study — Percentage change in sales, grades or prices.',
+      'Reversing — Find the original number before an increase or decrease.',
+    ],
+    read: '15% of 80 is 12, found by multiplying 80 by 0.15. The same method handles any "what is X% of Y" question. For change, the formula is (new − old) ÷ old × 100, which is why a fall from 100 to 50 is −50%, but a rise back to 100 is +100%.',
+    mist: [
+      'Reversing a percentage by the same percentage — A 20% rise needs a 16.7% fall to undo.',
+      'Mixing up percent and percentage points — A rise from 5% to 7% is 2 points, but a 40% increase.',
+      'Dividing by the wrong base — Percent change uses the old value.',
+    ],
+    tips: [
+      'To take **X% of Y**, multiply Y by X ÷ 100.',
+      'For prices, see the {{percent-off-calculator}} and the {{discount-calculator}}.',
+      'For errors, see the {{percent-error-calculator}}.',
+    ],
+    faq: [
+      ['How do I calculate a percentage of a number?', 'Divide the percentage by 100 and multiply by the number. 15% of 80 is 0.15 × 80 = 12.'],
+      ['How do I calculate percent change?', '(New value − old value) ÷ old value × 100.'],
+    ],
+  },
+  'percent-error-calculator': {
+    h: 'Percent Error Calculator: How Far Off Was Your Measurement?',
+    lede: 'In every science lab, someone asks: how close was your result to the true value? Percent error answers it with one number, and percent difference compares two measurements when neither is "true".',
+    kw: 'percent error calculator, percent error formula, percent difference calculator, experimental error',
+    wiki: 'Approximation_error',
+    use: [
+      'Lab reports — Compare your result with the accepted value.',
+      'Quality control — See how far a measurement drifts from a standard.',
+      'Comparing two values — Use percent difference when neither is the reference.',
+    ],
+    read: 'A student measures gravity as 9.6 m/s² and the accepted value is 9.81. The absolute error is 0.21, the relative error 0.0214 and the percent error 2.14%, negative in sign because the measurement was low. Under 5% is often good for a school experiment.',
+    mist: [
+      'Using the wrong denominator — Percent error divides by the true value.',
+      'Ignoring sign when it matters — The signed error shows whether you are high or low.',
+      'Mixing error and difference — Use percent difference when there is no true value.',
+    ],
+    tips: [
+      'Repeat the measurement and **use the average** to cut random error.',
+      'Round sensibly with the {{rounding-calculator}}.',
+      'See general percent maths with the {{percentage-calculator}}.',
+    ],
+    faq: [
+      ['What is the percent error formula?', '|observed − true| ÷ |true| × 100.'],
+      ['What is a good percent error?', 'It depends on the experiment. Under 5 percent is often considered good in teaching labs, and tighter in precision work.'],
+    ],
+  },
+  'ratio-calculator': {
+    h: 'Ratio Calculator: Simplify, Compare and Solve Proportions',
+    lede: 'Ratios describe how things compare: paint to water, flour to sugar, boys to girls. This calculator simplifies a ratio, finds the missing number in a proportion and shows each part as a share.',
+    kw: 'ratio calculator, simplify ratio, solve proportion, ratio to percentage',
+    wiki: 'Ratio',
+    use: [
+      'Recipes and mixes — Scale amounts up or down and keep the ratio.',
+      'Homework — Simplify a ratio to its lowest terms.',
+      'Shares — See each part as a percentage of the whole.',
+    ],
+    read: 'The ratio 12 : 18 simplifies to 2 : 3 after dividing both by 6. As a decimal that is 0.6667, and there are 5 parts in total, so the first part is 40% and the second is 60%. That last step turns a ratio into a split you can use.',
+    mist: [
+      'Not simplifying — 12 : 18 and 2 : 3 are the same, but 2 : 3 is easier to use.',
+      'Adding instead of scaling — Doubling a recipe means doubling every part.',
+      'Mixing the order — A : B is not the same as B : A.',
+    ],
+    tips: [
+      'Divide both sides by their **greatest common factor**.',
+      'See fractions with the {{fraction-calculator}}.',
+      'Turn shares into percent with the {{percentage-calculator}}.',
+    ],
+    faq: [
+      ['How do you simplify a ratio?', 'Divide each part by their greatest common factor until no further common factor exists.'],
+      ['How do I solve a proportion?', 'Cross-multiply: if a ÷ b = c ÷ d, then a × d = b × c, then solve for the unknown.'],
+    ],
+  },
+  'random-number-generator': {
+    h: 'Random Number Generator: Fair Picks for Games, Draws and Data',
+    lede: 'Picking a number fairly is harder than it sounds. People are bad at randomness, and a generator is not. Set a range, a count and whether repeats are allowed, and you have a fair draw in a click.',
+    kw: 'random number generator, random number between 1 and 100, lottery number picker, random integer generator',
+    wiki: 'Random_number_generation',
+    use: [
+      'Giveaways and draws — Pick a winner without bias.',
+      'Games and classrooms — Roll, draw or assign numbers.',
+      'Testing — Generate sample data in any range.',
+    ],
+    read: 'Asking for 5 whole numbers between 1 and 100 produced 3, 34, 25, 77 and 46 in this example, with a sum of 185, an average of 37, a smallest of 3 and a largest of 77. Every press of the button gives a new set, and each number has the same chance.',
+    mist: [
+      'Expecting "random-looking" patterns — Real randomness has streaks and repeats.',
+      'Allowing repeats in a raffle — Switch to unique numbers if each pick must differ.',
+      'Using it for security — For passwords or keys use a proper password generator.',
+    ],
+    tips: [
+      'Turn on **no repeats** to draw like a lottery.',
+      'For dice, try the {{dice-roller}}.',
+      'For secure passwords, use the {{password-generator}}.',
+    ],
+    faq: [
+      ['Is it truly random?', 'It uses your browser\'s random generator, which is good for games, draws and testing but not for cryptographic keys.'],
+      ['Can I generate decimals?', 'Yes. Switch the type to decimals and set how many decimal places you want.'],
+    ],
+  },
+  'root-calculator': {
+    h: 'Root Calculator: Square Roots, Cube Roots and Simplified Radicals',
+    lede: 'The square root of 72 is 8.485, but also 6√2, and the second is the form your teacher wants. This calculator gives both, plus the cube root and the nth root of any number.',
+    kw: 'root calculator, square root calculator, cube root calculator, simplify radicals',
+    wiki: 'Nth_root',
+    use: [
+      'Homework — Get the decimal and the simplified radical.',
+      'Geometry — Square roots appear in the Pythagorean theorem and distances.',
+      'Any root — Find the 4th, 5th or nth root.',
+    ],
+    read: 'The square root of 72 is 8.48528137424, and the simplified radical form is 6√2, because 72 = 36 × 2 and the square root of 36 is 6. The cube root of 72 is about 4.16017. Check by squaring the result: you should get 72 back.',
+    mist: [
+      'Taking the square root of a negative — It is not a real number.',
+      'Forgetting the ± — A square root has a positive and a negative solution in equations.',
+      'Not simplifying — Exact forms like 6√2 are often required.',
+    ],
+    tips: [
+      'To simplify, **pull out the largest perfect square** factor.',
+      'Powers and roots are linked: see the {{exponent-calculator}}.',
+      'Check results with the {{scientific-calculator}}.',
+    ],
+    faq: [
+      ['How do you simplify a square root?', 'Find the largest perfect square that divides the number, take its root outside the radical and leave the rest inside.'],
+      ['What is the nth root?', 'A number that, multiplied by itself n times, gives the original number.'],
+    ],
+  },
+  'rounding-calculator': {
+    h: 'Rounding Calculator: Decimals, Significant Figures and Tens',
+    lede: 'Rounding looks easy until you need significant figures, hundreds or a different rule. This calculator rounds to decimal places, significant figures or the nearest ten, hundred and beyond, using the rule you choose.',
+    kw: 'rounding calculator, round to 2 decimal places, significant figures calculator, round to nearest 10',
+    wiki: 'Rounding',
+    use: [
+      'Homework and lab work — Round to the right number of significant figures.',
+      'Money and measurements — Round to cents or the nearest ten.',
+      'Different rules — Half up, half even, up or down.',
+    ],
+    read: 'Rounding 3.14159 to 2 decimal places gives 3.14, with a difference of −0.00159. The nearest integer is 3, and to the nearest 10 or 100 it rounds to 0. The same number can look quite different depending on how you round it.',
+    mist: [
+      'Rounding too early — Round at the end of a calculation, not between steps.',
+      'Mixing decimal places and significant figures — They are different.',
+      'Ignoring the rule — Rounding half up and half even can differ.',
+    ],
+    tips: [
+      'Keep **extra digits** in the middle of a calculation and round at the end.',
+      'Use a negative number of places for tens and hundreds.',
+      'See scientific forms with the {{scientific-notation-calculator}}.',
+    ],
+    faq: [
+      ['How do you round to 2 decimal places?', 'Look at the third decimal. If it is 5 or more, round the second up. Otherwise leave it.'],
+      ['What is the difference between decimal places and significant figures?', 'Decimal places count digits after the decimal point. Significant figures count meaningful digits from the first non-zero digit.'],
+    ],
+  },
+  'scientific-calculator': {
+    h: 'Scientific Calculator: Trig, Logs, Powers and Roots Online',
+    lede: 'When a basic calculator is not enough, you need sin, cos, log and brackets all in one place. This scientific calculator handles the lot, in degrees or radians, with the full expression visible.',
+    kw: 'scientific calculator online, trig calculator, sin cos tan calculator, free scientific calculator',
+    wiki: 'Scientific_calculator',
+    use: [
+      'School and college — Trig, logs and exponents in one expression.',
+      'Engineering and science — Quick checks without opening a spreadsheet.',
+      'Degrees or radians — Switch angle mode in one tap.',
+    ],
+    read: 'The expression sin(30) + 2^3 + √16 gives 12.5 in degrees mode: sin(30°) = 0.5, 2³ = 8 and √16 = 4. The calculator also shows 1.25 × 10¹ in scientific notation and the reciprocal, 0.08. In radians mode, sin(30) would be very different, so always check the mode.',
+    mist: [
+      'Wrong angle mode — Degrees and radians give different results.',
+      'Missing brackets — sin 30 + 2 is not sin(30 + 2).',
+      'Rounding too early — Keep full precision until the end.',
+    ],
+    tips: [
+      'Check the **angle mode** before every trig calculation.',
+      'For simple sums, use the {{basic-calculator}}.',
+      'For logs, try the {{log-calculator}}.',
+    ],
+    faq: [
+      ['What is the difference between degrees and radians?', 'Both measure angles. A full circle is 360 degrees or 2π radians.'],
+      ['How do I calculate sin, cos and tan?', 'Type the function with the angle in brackets, such as sin(30), and make sure the angle mode is correct.'],
+    ],
+  },
+  'scientific-notation-calculator': {
+    h: 'Scientific Notation Calculator: Convert Big and Tiny Numbers',
+    lede: 'Writing the speed of light or the mass of an atom in full is a mess of zeros. Scientific notation fixes it. This calculator converts any number into scientific, E and engineering notation and back again.',
+    kw: 'scientific notation calculator, convert to scientific notation, E notation, engineering notation',
+    wiki: 'Scientific_notation',
+    use: [
+      'Science homework — Convert to and from standard form.',
+      'Reading calculators and code — Understand E notation like 1.2e5.',
+      'Engineering — Use powers of ten in multiples of three.',
+    ],
+    read: '123,456.789 in scientific notation is 1.23456789 × 10⁵, in E notation 1.23456789e5, and in engineering notation 123.456789 × 10³. It has 9 significant figures and an order of magnitude of 5.',
+    mist: [
+      'Moving the decimal the wrong way — Large numbers have positive exponents, small ones negative.',
+      'Putting more than one digit before the point — Scientific form has exactly one non-zero digit there.',
+      'Losing significant figures — Keep the digits that matter.',
+    ],
+    tips: [
+      'Count how many places the decimal moves: that is the **exponent**.',
+      'Do arithmetic on huge numbers with the {{big-number-calculator}}.',
+      'Round with the {{rounding-calculator}}.',
+    ],
+    faq: [
+      ['What is scientific notation?', 'A way of writing numbers as a coefficient between 1 and 10 multiplied by a power of ten.'],
+      ['What is E notation?', 'A computer-friendly form where e means times ten to the power, so 1.2e5 means 1.2 × 10⁵.'],
+    ],
+  },
+};

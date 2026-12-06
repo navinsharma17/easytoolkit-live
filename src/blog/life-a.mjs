@@ -1,0 +1,318 @@
+export default {
+  'bra-size-calculator': {
+    h: 'Bra Size Calculator: Find Your Band and Cup Size at Home',
+    lede: 'Most people wear the wrong bra size, and it is easy to see why: the maths is not obvious and sizes differ between countries. Two measurements give a solid starting point, and this calculator converts it into US, UK and EU sizes.',
+    kw: 'bra size calculator, how to measure bra size, bra size conversion US UK EU, sister sizes',
+    wiki: 'Brassiere',
+    by: 'Written by the Easytoolkit team. This guide is general information. Fit varies by brand and body, so treat the result as a starting point and try on several sizes. A professional fitting can help.',
+    use: [
+      'Online shopping — Start with a likely size before you order.',
+      'Converting sizes — Switch between US, UK and EU labels.',
+      'Finding sister sizes — Try a different band with a matching cup.',
+    ],
+    read: 'With a snug underbust of 30 inches and a bust of 35 inches, the cup difference is 5 inches, which gives an estimated 30DD/E in US sizing, 30DD in UK sizing and 65DD in EU sizing. A sister size with a smaller band is 28DDD/F, which holds the same cup volume.',
+    mist: [
+      'Measuring over padding — Measure over a thin, unpadded bra or bare.',
+      'Pulling the tape too tight or loose — It should be snug and level.',
+      'Trusting one brand — Sizes vary by brand and style.',
+    ],
+    tips: [
+      'Measure **standing, relaxed**, with the tape level all around.',
+      'Convert other sizes with the {{shoe-size-conversion}} and {{unit-converter}}.',
+      'Try the sister size if the cup or band feels off.',
+    ],
+    faq: [
+      ['How do I measure my bra size?', 'Measure snugly under the bust for the band, and around the fullest part of the bust for the cup. The difference sets the cup size.'],
+      ['What is a sister size?', 'A size with a different band and cup that holds the same cup volume, such as 30DD and 28DDD.'],
+    ],
+  },
+  'unit-converter': {
+    h: 'Unit Converter: Length, Weight, Volume, Temperature and More',
+    lede: 'Recipes in cups, roads in miles, parts in millimetres: the world still uses many systems. This converter handles length, weight, volume, temperature and nine other kinds of units, instantly and in both directions.',
+    kw: 'unit converter, length converter, metric to imperial, temperature converter, convert units online',
+    wiki: 'Conversion_of_units',
+    fb: { force: true, inputs: [['Convert', 'Length'], ['Value', '1'], ['From', 'Feet (ft)'], ['To', 'Meters (m)']], main: ['1 foot in metres', '0.3048 m', 'An exact definition since 1959'], stats: [['1 metre in feet', '3.28084 ft'], ['1 mile in kilometres', '1.60934 km'], ['1 inch in centimetres', '2.54 cm']] },
+    use: [
+      'Cooking and baking — Convert cups, ounces and grams.',
+      'Travel — Miles to kilometres, °F to °C.',
+      'DIY and school — Convert lengths, areas and volumes.',
+    ],
+    read: 'One foot is exactly 0.3048 metres, which has been the international definition since 1959. An inch is exactly 2.54 centimetres and a mile is about 1.609 kilometres. These exact values mean conversions between metric and imperial are precise, not approximate.',
+    mist: [
+      'Mixing US and UK units — A US gallon and an imperial gallon differ.',
+      'Confusing weight and mass — Pounds and kilograms are both used for mass in daily life.',
+      'Rounding too early — Convert first, round last.',
+    ],
+    tips: [
+      'To convert °C to °F, **multiply by 1.8 and add 32**.',
+      'Convert areas with the {{square-footage-calculator}}.',
+      'Convert speeds with the {{speed-calculator}}.',
+    ],
+    faq: [
+      ['How do I convert inches to centimetres?', 'Multiply by 2.54.'],
+      ['How do I convert miles to kilometres?', 'Multiply by 1.609344.'],
+    ],
+  },
+  'dice-roller': {
+    h: 'Dice Roller: d4 to d100 With Advantage, Modifiers and Totals',
+    lede: 'Left your dice at home? Roll any combination online: a d20 for attacks, 2d6 for a board game or a d100 for a table. Add modifiers, roll with advantage or disadvantage and see every die.',
+    kw: 'dice roller, d20 roller, roll dice online, 2d6 roller, DnD dice',
+    wiki: 'Dice',
+    use: [
+      'Tabletop games — Roll d4, d6, d8, d10, d12, d20 and d100.',
+      'Board games and classrooms — Roll as many dice as you need.',
+      'Fair choices — Settle a decision with a roll.',
+    ],
+    read: 'Rolling 2d6 gives a total between 2 and 12, with an average of 7, and each die is shown, here 1 and 3 for a total of 4. Seven is the most likely sum because six of the 36 combinations make it, which is why it is such a key number in many board games.',
+    mist: [
+      'Expecting streaks to even out — Each roll is independent.',
+      'Forgetting the modifier — Add bonuses after the roll.',
+      'Mixing advantage and disadvantage — Advantage takes the higher of two d20s, disadvantage the lower.',
+    ],
+    tips: [
+      'The most likely total on **2d6 is 7**, then 6 and 8.',
+      'Pick numbers with the {{random-number-generator}}.',
+      'Work out the odds with the {{probability-calculator}}.',
+    ],
+    faq: [
+      ['What does 2d6 mean?', 'Roll two six-sided dice and add them.'],
+      ['What is advantage in a d20 roll?', 'Roll two d20s and take the higher result. Disadvantage means taking the lower.'],
+    ],
+  },
+  'gdp-calculator': {
+    h: 'GDP Calculator: The Expenditure Approach, Step by Step',
+    lede: 'GDP sounds mysterious, but the expenditure formula is just addition: consumption plus investment plus government spending plus net exports. This calculator does the sum, and gives per-capita, growth and real GDP.',
+    kw: 'GDP calculator, GDP formula, expenditure approach, nominal vs real GDP, GDP per capita',
+    wiki: 'Gross_domestic_product',
+    use: [
+      'Economics homework — Calculate GDP from C, I, G, X and M.',
+      'Comparing countries — Use per-capita figures.',
+      'Real versus nominal — Adjust for inflation with a deflator.',
+    ],
+    read: 'With consumption of 14,500, investment of 3,900, government spending of 3,700, exports of 2,500 and imports of 3,100, GDP is 21,500, since net exports are −600. Consumption is 67.4% of GDP, investment 18.1% and government 17.2%. Imports are subtracted because they are not domestic output.',
+    mist: [
+      'Forgetting to subtract imports — Net exports can be negative.',
+      'Confusing nominal and real — Real GDP removes inflation.',
+      'Treating GDP as welfare — It does not measure well-being.',
+    ],
+    tips: [
+      'Add the **deflator** to compare years in constant prices.',
+      'See price effects with the {{inflation-calculator}}.',
+      'Use the {{percentage-calculator}} for growth rates.',
+    ],
+    faq: [
+      ['What is the GDP formula?', 'GDP = C + I + G + (X − M): consumption, investment, government spending and net exports.'],
+      ['What is the difference between nominal and real GDP?', 'Nominal GDP uses current prices. Real GDP is adjusted for inflation to show true output growth.'],
+    ],
+  },
+  'golf-handicap-calculator': {
+    h: 'Golf Handicap Calculator: Your WHS Handicap Index',
+    lede: 'Under the World Handicap System your index comes from the best of your recent score differentials, which adjust for course difficulty. This calculator turns your rounds into a handicap index and a course handicap.',
+    kw: 'golf handicap calculator, WHS handicap index, course handicap, score differential',
+    wiki: 'Handicap_(golf)',
+    use: [
+      'Tracking your game — See your index move as you play.',
+      'Playing a new course — Convert your index into a course handicap.',
+      'Fair matches — Compare players of different levels.',
+    ],
+    read: 'From eight rounds, the calculator takes the best two score differentials and averages them to get a Handicap Index of 13.6 (the best single differential is 13.1). On a course with a par of 72, rating of 71.5 and slope of 126, that index gives a course handicap of 15.',
+    mist: [
+      'Using gross scores only — Differentials account for course rating and slope.',
+      'Forgetting the slope — Harder courses give more strokes.',
+      'Treating it as official — Only your golf association issues an official index.',
+    ],
+    tips: [
+      'Post **every round**, good or bad. It keeps the index honest.',
+      'Compare averages with the {{average-calculator}}.',
+      'Keep the numbers tidy with the {{rounding-calculator}}.',
+    ],
+    faq: [
+      ['How is a handicap index calculated?', 'It is based on the best differentials from your most recent rounds, using the course rating and slope.'],
+      ['How many rounds do I need?', 'The system allows a handicap from as few as 54 holes, and uses your best 8 of the last 20 scores when you have 20.'],
+    ],
+  },
+  'gpa-calculator': {
+    h: 'GPA Calculator: Semester and Cumulative on the 4.0 Scale',
+    lede: 'GPA is the average that follows you through school and into applications. This calculator turns grades and credits into a semester GPA, shows weighted versus unweighted, and updates your cumulative number.',
+    kw: 'GPA calculator, college GPA calculator, weighted vs unweighted GPA, cumulative GPA',
+    wiki: 'Grade_point_average',
+    use: [
+      'End of term — Work out your semester GPA.',
+      'Applications — Check your weighted and unweighted GPA.',
+      'Goals — See what grades lift your cumulative GPA.',
+    ],
+    read: 'Five courses with 16 credits give a weighted semester GPA of 3.67, an unweighted GPA of 3.58 and 58.8 quality points. The honours course (H) adds weight, which is why the two numbers differ. Credits matter: a 4-credit A moves the GPA more than a 2-credit A.',
+    mist: [
+      'Ignoring credits — A larger course counts for more.',
+      'Mixing weighted and unweighted — Check which one your school reports.',
+      'Using the wrong scale — Some schools use plus and minus grades differently.',
+    ],
+    tips: [
+      'Enter **current GPA and credits** to see the new cumulative number.',
+      'For one course, use the {{grade-calculator}}.',
+      'Average numbers with the {{average-calculator}}.',
+    ],
+    faq: [
+      ['How is GPA calculated?', 'Multiply each course grade point by its credits, add them and divide by total credits.'],
+      ['What is the difference between weighted and unweighted GPA?', 'Weighted GPA gives extra points for honours or advanced classes. Unweighted does not.'],
+    ],
+  },
+  'grade-calculator': {
+    h: 'Grade Calculator: Weighted Grade and the Score You Need',
+    lede: 'You have a 78 on the midterm and a final worth 25%. What do you need to finish with a B? This calculator weights your assignments and works out the score needed on the rest of the course.',
+    kw: 'grade calculator, final grade calculator, weighted grade, what do I need on the final',
+    wiki: 'Grading_in_education',
+    use: [
+      'Mid-semester check — See your current weighted grade.',
+      'Before the final — Find the score you need for a target.',
+      'Seeing what is possible — Check whether a goal is realistic.',
+    ],
+    read: 'With homework (20%) at 92, quizzes (15%) at 85, a midterm (25%) at 78 and a project (15%) at 90, the weighted grade is 85.53%, a B, based on 75% of the course. To finish with a 90% you would need an average of 103.4% on the remaining 25%, which is impossible, so a lower target is the realistic one.',
+    mist: [
+      'Averaging without weights — A 25% midterm counts more than a 5% quiz.',
+      'Setting an impossible target — If the needed score is over 100, aim lower.',
+      'Forgetting extra credit — Add it if your teacher allows.',
+    ],
+    tips: [
+      'Check the **needed score** for several targets, B and A-.',
+      'Convert grades to GPA with the {{gpa-calculator}}.',
+      'Work out simple averages with the {{average-calculator}}.',
+    ],
+    faq: [
+      ['How do I calculate a weighted grade?', 'Multiply each score by its weight, add the results and divide by the total weight entered.'],
+      ['How do I calculate what I need on the final?', 'Subtract the points you have from your target, then divide by the weight of the final.'],
+    ],
+  },
+  'height-calculator': {
+    h: 'Height Predictor: How Tall Will Your Child Be?',
+    lede: 'Parents have asked this for generations. The mid-parental height method gives a good estimate from the parents\' heights, plus a range, because genes are not a guarantee.',
+    kw: 'height predictor, how tall will my child be, mid-parental height, child height calculator',
+    wiki: 'Human_height',
+    by: 'Written by the Easytoolkit team. This guide is general information, not medical advice. If you are worried about a child\'s growth, ask a paediatrician.',
+    use: [
+      'Curiosity — Estimate adult height for a boy or a girl.',
+      'Parents and teachers — Get a sense of the likely range.',
+      'Tracking — Compare with growth charts.',
+    ],
+    read: 'With a father at 5 ft 10 in and a mother at 5 ft 4 in, a boy\'s predicted adult height is 5 ft 9.6 in (176.7 cm), with a likely range of 5 ft 6.2 in to 6 ft 0.9 in. The mid-parental height is 5 ft 7 in. For boys the method adds 5 inches to the parents\' average, and subtracts 5 for girls.',
+    mist: [
+      'Treating it as a promise — Nutrition, health and chance matter.',
+      'Ignoring the range — Children can land well above or below the estimate.',
+      'Comparing with others — Growth patterns differ.',
+    ],
+    tips: [
+      'A **growth chart** from a doctor is a better guide than any formula.',
+      'Convert heights with the {{unit-converter}}.',
+      'Track weight in the {{healthy-weight-calculator|healthy weight calculator}}.',
+    ],
+    faq: [
+      ['How accurate is the mid-parental height method?', 'It is a reasonable estimate, with a typical error of a few inches. Most children end up within the range.'],
+      ['When do children stop growing?', 'Girls usually reach adult height around 14 to 16, and boys around 16 to 18, with variation.'],
+    ],
+  },
+  'love-calculator': {
+    h: 'Love Calculator: A Fun Compatibility Score for Two Names',
+    lede: 'Type two names and get a score out of 100. It is pure fun, with no science, a lot of laughs and an honest reminder that real chemistry is not calculated. Perfect for friends, parties and group chats.',
+    kw: 'love calculator, love percentage, name compatibility, love tester',
+    wiki: 'Interpersonal_relationship',
+    by: 'Written by the Easytoolkit team. This tool is for entertainment only and has no scientific basis. Real relationships depend on respect, communication and time.',
+    use: [
+      'Parties and group chats — Compare names for a laugh.',
+      'Breaking the ice — Start a conversation with a harmless game.',
+      'Classrooms and clubs — A light activity with no stakes.',
+    ],
+    read: 'Romeo and Juliet score 52% in this example, with the verdict "Opposites can attract. Chemistry is built, not calculated." The score comes from the letters in the names, so the same names always give the same result, and it has nothing to do with real compatibility.',
+    mist: [
+      'Taking it seriously — It is a game.',
+      'Making decisions from it — Talk to the person instead.',
+      'Using it to tease unkindly — Keep it fun for everyone.',
+    ],
+    tips: [
+      'Try **nicknames** and compare for fun.',
+      'Roll for a decision with the {{dice-roller}}.',
+      'Pick a random winner with the {{random-number-generator}}.',
+    ],
+    faq: [
+      ['Is the love calculator real?', 'No. It is an entertainment tool that turns names into a number. It does not measure compatibility.'],
+      ['Why do I always get the same score?', 'The score is calculated from the letters of the names, so the same pair always gives the same result.'],
+    ],
+  },
+  'roman-numeral-converter': {
+    h: 'Roman Numeral Converter: Numbers to Roman and Back',
+    lede: 'Clocks, movie credits, Super Bowls and monarchs all use Roman numerals. This converter turns any number into Roman numerals, or a Roman numeral into a number, and shows the breakdown.',
+    kw: 'Roman numeral converter, convert to Roman numerals, Roman numerals chart, what is MMXXVI',
+    wiki: 'Roman_numerals',
+    use: [
+      'Homework and trivia — Convert years and numbers.',
+      'Design and tattoos — Write dates in Roman numerals.',
+      'Reading — Decode a movie year or a clock face.',
+    ],
+    read: '2026 is MMXXVI in Roman numerals: M + M + X + X + V + I, or 1,000 + 1,000 + 10 + 10 + 5 + 1. In binary it is 11111101010. Roman numerals are additive, with a smaller symbol before a larger one meaning subtraction, such as IV for 4.',
+    mist: [
+      'Repeating symbols too often — You never write IIII or VV in standard form.',
+      'Wrong subtraction — Only I, X and C can be subtracted, and only from the next two symbols up.',
+      'Looking for zero — There is no Roman numeral for zero.',
+    ],
+    tips: [
+      'Standard Roman numerals go up to **3,999** (MMMCMXCIX).',
+      'Work with other bases using the {{binary-calculator}} and {{hex-calculator}}.',
+      'Find a date\'s weekday with the {{day-of-the-week-calculator}}.',
+    ],
+    faq: [
+      ['What is MMXXVI?', 'The Roman numeral for 2026.'],
+      ['How do you write 4 in Roman numerals?', 'IV, which means one before five.'],
+    ],
+  },
+  'shoe-size-conversion': {
+    h: 'Shoe Size Conversion: US, UK, EU and Foot Length',
+    lede: 'A US 9 is a UK 8 and an EU 41.5 or 42, depending on the brand. Ordering shoes online is a lottery unless you know your foot length. This converter translates any size and shows the centimetres.',
+    kw: 'shoe size conversion, US to UK shoe size, US to EU shoe size, shoe size chart',
+    wiki: 'Shoe_size',
+    use: [
+      'Buying shoes abroad — Convert between US, UK and EU sizes.',
+      'Online shopping — Use foot length as the common reference.',
+      'Gifts — Convert men\'s and women\'s sizes.',
+    ],
+    read: 'A US men\'s size 9 corresponds to a foot length of 26.2 cm (10.33 inches), a US women\'s size 10.5, a UK size 8 and an EU size 41.5. Women\'s US sizes run about 1.5 numbers above men\'s for the same foot, which is why mixing them up leads to wrong sizes.',
+    mist: [
+      'Trusting one brand — Sizing differs between brands.',
+      'Mixing men\'s and women\'s — They are different scales.',
+      'Measuring in the morning — Feet swell during the day, so measure in the evening.',
+    ],
+    tips: [
+      'Measure your foot **in the evening** and use cm as the common reference.',
+      'Convert other units with the {{unit-converter}}.',
+      'Convert bra sizes with the {{bra-size-calculator}}.',
+    ],
+    faq: [
+      ['How do I convert US shoe sizes to UK?', 'For men, subtract 1 from the US size. For women, subtract 2 to get UK.'],
+      ['How do I measure my foot?', 'Stand on paper, mark the heel and longest toe, then measure the distance in centimetres.'],
+    ],
+  },
+  'tip-calculator': {
+    h: 'Tip Calculator: Tip, Total and Split the Bill',
+    lede: 'The bill came, the table is waiting and nobody wants to do maths. Enter the amount, pick a tip percent and the number of people and get the tip, the total and each share.',
+    kw: 'tip calculator, how much to tip, split the bill, restaurant tip percentage',
+    wiki: 'Gratuity',
+    use: [
+      'Restaurants and bars — Work out the tip in seconds.',
+      'Splitting with friends — Divide the total fairly.',
+      'Services — Taxis, salons and deliveries.',
+    ],
+    read: 'On a $85.50 bill with an 18% tip, the tip is $15.39 and the total $100.89. Split between two people, that is $42.75 of the bill and $7.70 of tip each, or $50.45 per person. You can round up to a neat figure with the rounding option.',
+    mist: [
+      'Tipping on the tax — Many people tip on the pre-tax amount.',
+      'Forgetting a service charge — Check whether one is already added.',
+      'Splitting unevenly by mistake — Decide before the bill arrives.',
+    ],
+    tips: [
+      'A quick **10% plus half of that** gives 15%.',
+      'Work out a percentage with the {{percentage-calculator}}.',
+      'Check sales tax with the {{sales-tax-calculator}}.',
+    ],
+    faq: [
+      ['How much should I tip?', 'Customs vary by country. In the US, 15 to 20 percent is common at restaurants. In many places service is included.'],
+      ['Should I tip before or after tax?', 'Either is fine. Many people use the pre-tax amount.'],
+    ],
+  },
+};

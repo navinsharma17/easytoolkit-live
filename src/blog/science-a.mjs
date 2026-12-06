@@ -1,0 +1,343 @@
+export default {
+  'density-calculator': {
+    h: 'Density Calculator: Mass, Volume and Density in Any Units',
+    lede: 'Why does a rock sink and a log float? Density. This calculator finds density, mass or volume from the other two, in any unit, and shows the result in kg/m³, g/cm³ and lb/ft³.',
+    kw: 'density calculator, mass volume density formula, density of water, calculate density',
+    wiki: 'Density',
+    use: [
+      'Science homework — Solve density problems with units.',
+      'Materials and DIY — Estimate mass from volume.',
+      'Identifying materials — Compare a measured density with a known one.',
+    ],
+    read: 'A sample of 500 g that fills 200 cm³ has a density of 2.5 g/cm³, or 2,500 kg/m³, about 156 lb/ft³. That is a bit more than aluminium, which is 2.7 g/cm³, so it could be a dense rock or a ceramic. Water is 1 g/cm³ for reference.',
+    mist: [
+      'Mixing units — Grams and cm³ or kg and m³ must pair up.',
+      'Confusing mass and weight — Density uses mass.',
+      'Ignoring temperature — Density changes with temperature.',
+    ],
+    tips: [
+      'Remember **ρ = m ÷ V**. Rearrange for mass or volume.',
+      'Find mass from density with the {{mass-calculator}}.',
+      'See weight on other planets with the {{weight-calculator}}.',
+    ],
+    faq: [
+      ['What is density?', 'Mass per unit volume, such as grams per cubic centimetre.'],
+      ['What is the density of water?', 'About 1 g/cm³, or 1,000 kg/m³, at 4 °C.'],
+    ],
+  },
+  'dew-point-calculator': {
+    h: 'Dew Point Calculator: How Muggy Does It Really Feel?',
+    lede: 'Relative humidity changes all day with temperature, but the dew point does not, which makes it the better measure of how sticky the air feels. Enter temperature and humidity and see the dew point and comfort level.',
+    kw: 'dew point calculator, dew point and humidity, how humid is it, condensation temperature',
+    wiki: 'Dew_point',
+    use: [
+      'Weather and comfort — Judge how muggy it will feel.',
+      'Home and mould control — Know when windows will fog.',
+      'Gardening and storage — Predict frost and condensation.',
+    ],
+    read: 'At 75 °F with 60% relative humidity the dew point is 60.2 °F (15.7 °C), described as humid and a bit sticky. The temperature would have to fall by about 8.2 °C for dew or fog to form. Most people feel muggy once the dew point passes about 60 °F.',
+    mist: [
+      'Relying on relative humidity only — It depends on temperature.',
+      'Ignoring surfaces — Cold surfaces can cause condensation indoors.',
+      'Mixing units — Be clear whether you are using °F or °C.',
+    ],
+    tips: [
+      'A dew point **above 65 °F** feels oppressive for most people.',
+      'See the feels-like heat with the {{heat-index-calculator}}.',
+      'For cold weather, use the {{wind-chill-calculator}}.',
+    ],
+    faq: [
+      ['What is the dew point?', 'The temperature to which air must be cooled for water vapour to condense into dew.'],
+      ['What is a comfortable dew point?', 'Under about 55 °F (13 °C) feels comfortable to most people. Above 65 °F (18 °C) feels sticky.'],
+    ],
+  },
+  'electricity-calculator': {
+    h: 'Electricity Calculator: What Does Each Appliance Really Cost?',
+    lede: 'A 1,500-watt heater sounds modest until you see the bill. Enter the watts, the hours and the price per kWh, and see what any appliance costs per day, month and year, plus its carbon footprint.',
+    kw: 'electricity calculator, appliance cost calculator, kWh cost calculator, how much does it cost to run',
+    wiki: 'Kilowatt_hour',
+    use: [
+      'Cutting your bill — Find which appliances cost the most.',
+      'Comparing devices — Compare a new efficient model with an old one.',
+      'Estimating carbon — See the CO₂ of an appliance.',
+    ],
+    read: 'A 1,500 W heater running 4 hours a day for 30 days uses 180 kWh a month. At $0.16 per kWh that costs $28.80 a month, $0.96 a day and $345.60 a year, with about 842 kg of CO₂ a year at 0.39 kg per kWh. Heating appliances use the most.',
+    mist: [
+      'Forgetting standby power — Devices on standby still use some.',
+      'Using the wrong price — Check the rate on your bill.',
+      'Mixing watts and kilowatts — 1,500 W is 1.5 kW.',
+    ],
+    tips: [
+      'Cost = **kW × hours × price**. Heaters, ovens and dryers are the big ones.',
+      'Estimate cooling needs with the {{btu-calculator}}.',
+      'Check the wire for long runs with the {{voltage-drop-calculator}}.',
+    ],
+    faq: [
+      ['How do I calculate the cost of running an appliance?', 'Multiply its power in kilowatts by the hours used and the price per kWh.'],
+      ['What is a kWh?', 'A kilowatt-hour is the energy used by a 1,000-watt appliance running for one hour.'],
+    ],
+  },
+  'heat-index-calculator': {
+    h: 'Heat Index Calculator: The "Feels Like" Temperature in Summer',
+    lede: 'At 92 °F and 65% humidity your body can feel like 108 °F. Humidity stops sweat from cooling you, and the heat index shows how dangerous it gets. Enter temperature and humidity for a feels-like value and a risk level.',
+    kw: 'heat index calculator, feels like temperature, heat index chart, heat stroke risk',
+    wiki: 'Heat_index',
+    by: 'Written by the Easytoolkit team. This guide is general information, not medical advice. In extreme heat, drink water, rest in shade or air conditioning and check on others. Call emergency services for signs of heat stroke.',
+    use: [
+      'Planning outdoor work — Know when heat becomes dangerous.',
+      'Sport and events — Set breaks and water stops.',
+      'Everyday safety — Check on children, pets and older people.',
+    ],
+    read: 'At 92 °F with 65% humidity the heat index is 108.3 °F (42.4 °C), in the "Danger" category where heat cramps and exhaustion are likely and heat stroke is possible. That is 16 °F hotter than the air temperature, which is how much humidity takes away your body\'s ability to cool itself.',
+    mist: [
+      'Reading only the air temperature — Humidity changes the risk a lot.',
+      'Standing in direct sun — Sun can add up to 15 °F to the heat index.',
+      'Skipping water — Drink before you feel thirsty.',
+    ],
+    tips: [
+      'Take **breaks in shade** and drink water every 15 to 20 minutes in high heat.',
+      'Check the humidity effect with the {{dew-point-calculator}}.',
+      'For winter, see the {{wind-chill-calculator}}.',
+    ],
+    faq: [
+      ['What is the heat index?', 'A measure of how hot it feels when humidity is combined with air temperature.'],
+      ['What heat index is dangerous?', 'Above about 103 °F (39 °C) is considered dangerous, and above 125 °F (52 °C) extremely dangerous.'],
+    ],
+  },
+  'mass-calculator': {
+    h: 'Mass Calculator: Mass of Steel, Water and More From Volume',
+    lede: 'How heavy is 10 litres of steel? Pick a material, enter the volume and this calculator gives mass in kilograms, pounds, ounces and tonnes, plus the weight force on Earth.',
+    kw: 'mass calculator, mass from volume and density, weight of steel, calculate mass of material',
+    wiki: 'Mass',
+    use: [
+      'Engineering and shipping — Estimate the mass of a part or a load.',
+      'Homework — Use mass = density × volume.',
+      'Planning lifts — Check whether you can lift it.',
+    ],
+    read: 'Ten litres of steel (density 7,850 kg/m³) have a mass of 78.5 kg, about 173 lb or 0.0785 tonnes, and a weight force of about 770 N on Earth. Steel is almost eight times as dense as water, so the same volume is eight times as heavy.',
+    mist: [
+      'Mixing mass and weight — Weight is a force.',
+      'Using the wrong density — Alloys and moisture change it.',
+      'Forgetting hollow parts — Mass depends on solid volume.',
+    ],
+    tips: [
+      'Use **mass = density × volume** and keep units consistent.',
+      'Find density from a sample with the {{density-calculator}}.',
+      'See weight on other planets with the {{weight-calculator}}.',
+    ],
+    faq: [
+      ['How do you calculate mass from volume?', 'Multiply the volume by the density of the material.'],
+      ['What is the difference between mass and weight?', 'Mass is the amount of matter and does not change. Weight is the force of gravity on that mass.'],
+    ],
+  },
+  'molarity-calculator': {
+    h: 'Molarity Calculator: Concentration, Mass Needed and Dilution',
+    lede: 'Chemistry runs on concentration. This calculator finds molarity from a mass of solute, the mass you need for a target solution, and the volumes for dilution with C₁V₁ = C₂V₂.',
+    kw: 'molarity calculator, molarity formula, dilution calculator, C1V1 = C2V2',
+    wiki: 'Molar_concentration',
+    use: [
+      'Lab work — Prepare solutions of a set concentration.',
+      'Homework — Check molarity and dilution problems.',
+      'Dilutions — Find how much stock to dilute.',
+    ],
+    read: 'Dissolving 5.844 g of a solute with a molar mass of 58.44 g/mol (sodium chloride) in 100 mL gives 0.1 mol and a molarity of 1 mol/L, which is 58.44 g/L or 1,000 millimolar. For a dilution, C₁V₁ = C₂V₂ lets you find any one of the four values.',
+    mist: [
+      'Using the wrong volume — Molarity uses the final volume of the solution.',
+      'Mixing mL and L — Convert before dividing.',
+      'Forgetting hydrates — Water of crystallisation changes the molar mass.',
+    ],
+    tips: [
+      'Find the molar mass first with the {{molecular-weight-calculator}}.',
+      'For density of the solution, use the {{density-calculator}}.',
+      'Follow lab safety rules and the supplier\'s data sheet.',
+    ],
+    faq: [
+      ['What is molarity?', 'Moles of solute per litre of solution, written in mol/L or M.'],
+      ['What is the dilution formula?', 'C₁V₁ = C₂V₂, where C is concentration and V is volume before and after dilution.'],
+    ],
+  },
+  'molecular-weight-calculator': {
+    h: 'Molecular Weight Calculator: Molar Mass From Any Formula',
+    lede: 'Type a formula like C6H12O6 and get its molar mass, the number of atoms and the mass percent of each element. It is the first step in most chemistry calculations.',
+    kw: 'molecular weight calculator, molar mass calculator, formula mass, mass percent composition',
+    wiki: 'Molar_mass',
+    fb: null,
+    use: [
+      'Chemistry homework — Compute molar mass in seconds.',
+      'Lab preparation — Convert grams to moles.',
+      'Composition — See the percentage of each element.',
+    ],
+    read: 'Glucose, C₆H₁₂O₆, has a molar mass of 180.156 g/mol and 24 atoms from 3 elements (6 carbon, 12 hydrogen and 6 oxygen). Enter a sample mass and the calculator also gives moles. Brackets and hydrates are supported, such as Ca(OH)2 or CuSO4·5H2O.',
+    mist: [
+      'Wrong capitalisation — Co is cobalt, CO is carbon monoxide.',
+      'Forgetting subscripts — H2O and H2O2 are different.',
+      'Ignoring hydrates — Water of crystallisation adds mass.',
+    ],
+    tips: [
+      'Use **proper element symbols** with a capital first letter.',
+      'Use the result in the {{molarity-calculator}}.',
+      'Convert mass with the {{mass-calculator}}.',
+    ],
+    faq: [
+      ['What is molar mass?', 'The mass of one mole of a substance, in grams per mole.'],
+      ['How do I calculate molecular weight?', 'Add up the atomic masses of every atom in the formula.'],
+    ],
+  },
+  'ohms-law-calculator': {
+    h: "Ohm's Law Calculator: Voltage, Current, Resistance and Power",
+    lede: "V = I × R. Four quantities, one triangle, and the foundation of every circuit. Give this calculator any two values and it works out the other two, including power in watts.",
+    kw: "ohms law calculator, V = IR, voltage current resistance, electrical power calculator",
+    wiki: "Ohm's_law",
+    use: [
+      'Electronics projects — Choose a resistor for an LED.',
+      'Homework — Solve circuit problems.',
+      'Troubleshooting — Check whether a current is in range.',
+    ],
+    read: 'With 12 V across a circuit drawing 2 A, the resistance is 6 Ω and the power is 24 W (2,000 mA). Voltage is current times resistance, and power is voltage times current. Double the voltage across the same resistor and the current doubles, but the power quadruples.',
+    mist: [
+      'Mixing units — Use volts, amps and ohms, or convert milli units.',
+      'Ignoring power ratings — A resistor must handle the watts.',
+      'Applying it to non-ohmic parts — Diodes do not follow a straight line.',
+    ],
+    tips: [
+      'Use the **Ohm\'s law triangle**: cover the unknown to see the formula.',
+      'Choose a resistor with the {{resistor-calculator}}.',
+      'Check wire runs with the {{voltage-drop-calculator}}.',
+    ],
+    faq: [
+      ["What is Ohm's law?", 'Voltage equals current times resistance (V = I × R).'],
+      ['How do you calculate electrical power?', 'Power in watts equals voltage times current, or I²R, or V²÷R.'],
+    ],
+  },
+  'resistor-calculator': {
+    h: 'Resistor Color Code Calculator: Read the Bands, Get the Ohms',
+    lede: 'Brown, black, red, gold: is that 1 kΩ or 10 Ω? Resistors wear their value as coloured bands, and this calculator reads four or five bands and gives the resistance, tolerance and range.',
+    kw: 'resistor color code calculator, resistor band calculator, 4 band resistor, resistor tolerance',
+    wiki: 'Electronic_color_code',
+    use: [
+      'Electronics projects — Identify a resistor quickly.',
+      'Repairs — Check a value before replacing.',
+      'Learning — Practise the color code.',
+    ],
+    read: 'Brown, black, red and gold on a 4-band resistor means digits 1 and 0, a multiplier of ×100 and a ±5% tolerance, so 1,000 Ω or 1 kΩ, with an actual value between 950 Ω and 1.05 kΩ. The gold band always sits at the end and is read last.',
+    mist: [
+      'Reading it backwards — The tolerance band (gold or silver) goes on the right.',
+      'Confusing similar colours — Brown, red and orange are easy to mix up in poor light.',
+      'Ignoring tolerance — A 5% resistor can be off by 5%.',
+    ],
+    tips: [
+      'Always **verify with a multimeter** for critical circuits.',
+      'Use values with the {{ohms-law-calculator}}.',
+      'Check power with the {{electricity-calculator}}.',
+    ],
+    faq: [
+      ['How do you read a 4-band resistor?', 'The first two bands are digits, the third is the multiplier and the fourth is the tolerance.'],
+      ['What does the gold band mean?', 'A tolerance of ±5%.'],
+    ],
+  },
+  'speed-calculator': {
+    h: 'Speed Calculator: Speed, Distance or Time With Unit Conversion',
+    lede: 'Speed, distance and time are three sides of one triangle: know two and you can find the third. This calculator solves any of them and converts the result into km/h, mph, m/s and knots.',
+    kw: 'speed calculator, speed distance time calculator, km/h to mph, average speed calculator',
+    wiki: 'Speed',
+    use: [
+      'Trip planning — Find your travel time.',
+      'Running and cycling — Work out your average speed.',
+      'Homework — Solve speed-distance-time problems.',
+    ],
+    read: 'Covering 150 km in 2 hours 30 minutes is an average speed of 60 km/h, which is 37.28 mph, 16.67 m/s or 32.4 knots. The distance is also 93.2 miles. Average speed is total distance divided by total time, not the average of different speeds.',
+    mist: [
+      'Averaging speeds — Use total distance over total time.',
+      'Mixing units — Convert minutes to hours.',
+      'Ignoring stops — Include breaks if you want door-to-door speed.',
+    ],
+    tips: [
+      'Use the triangle: **distance = speed × time**.',
+      'Plan fuel for the trip with the {{fuel-cost-calculator}}.',
+      'For running, use the {{pace-calculator}}.',
+    ],
+    faq: [
+      ['How do you calculate speed?', 'Divide the distance by the time taken.'],
+      ['How do I convert km/h to mph?', 'Multiply by 0.6214.'],
+    ],
+  },
+  'voltage-drop-calculator': {
+    h: 'Voltage Drop Calculator: Is Your Wire Big Enough for the Run?',
+    lede: 'Long cable runs lose voltage along the way, so motors run hot and lights dim. Voltage drop depends on wire size, length, current and material, and this calculator shows whether your circuit stays within the limit.',
+    kw: 'voltage drop calculator, wire size calculator, AWG voltage drop, copper vs aluminum wire',
+    wiki: 'Voltage_drop',
+    use: [
+      'Long runs — Garages, sheds and outdoor lighting.',
+      'Choosing wire — Find the smallest AWG that stays within the limit.',
+      'Checking an install — Compare copper and aluminium.',
+    ],
+    read: 'A 20 A load on 10 AWG copper over 75 ft one way at 120 V drops 2.997 V, which is 2.5% and within the 3% limit, leaving 117 V at the load. The wire wastes about 60 W as heat. The round-trip resistance is 0.15 Ω, and 10 AWG is the smallest size that meets the limit.',
+    mist: [
+      'Measuring only one way — Voltage drop counts the full round trip. The calculator does this.',
+      'Using aluminium numbers for copper — They differ a lot.',
+      'Ignoring code — Wire size also has ampacity and code rules.',
+    ],
+    tips: [
+      'A drop under about **3%** is a common target for branch circuits.',
+      'Work out the power with the {{ohms-law-calculator}}.',
+      'See running cost with the {{electricity-calculator}}.',
+    ],
+    faq: [
+      ['What is an acceptable voltage drop?', 'Many guidelines suggest 3 percent or less on a branch circuit and 5 percent total, but follow your local code.'],
+      ['Does wire size reduce voltage drop?', 'Yes. Thicker wire has lower resistance and loses less voltage.'],
+    ],
+  },
+  'wind-chill-calculator': {
+    h: 'Wind Chill Calculator: How Cold Does It Really Feel?',
+    lede: 'At 20 °F with a 15 mph wind, exposed skin loses heat as if it were 6 °F. Wind chill is not a real temperature, but it is the better guide to frostbite and what to wear.',
+    kw: 'wind chill calculator, wind chill chart, feels like temperature in winter, frostbite risk',
+    wiki: 'Wind_chill',
+    by: 'Written by the Easytoolkit team. This guide is general information, not medical advice. Dress in layers, cover exposed skin and come indoors if you feel numbness or pain.',
+    use: [
+      'Winter walks and sport — Decide how to dress.',
+      'Work outside — Know when frostbite becomes a risk.',
+      'Travel — Check the feels-like at your destination.',
+    ],
+    read: 'At 20 °F with a 15 mph wind the wind chill is 6.2 °F (−14.3 °C), which feels 13.8 degrees colder than the air, with a low risk of frostbite. The wind chill index applies to exposed skin and only works for temperatures at or below 50 °F and winds above 3 mph.',
+    mist: [
+      'Treating it as the air temperature — Wind chill does not change objects like car engines.',
+      'Ignoring exposed skin — Ears, nose and fingers freeze first.',
+      'Skipping layers — Layers trap warm air.',
+    ],
+    tips: [
+      'Cover **ears, nose and hands** first when the wind chill falls below about −15 °F.',
+      'For summer, see the {{heat-index-calculator}}.',
+      'For humidity, use the {{dew-point-calculator}}.',
+    ],
+    faq: [
+      ['What is wind chill?', 'An index of how cold the air feels on exposed skin when the wind is blowing.'],
+      ['At what wind chill does frostbite start?', 'Around −18 °F (−28 °C), frostbite can occur on exposed skin in about 30 minutes.'],
+    ],
+  },
+  'weight-calculator': {
+    h: 'Weight Calculator: What Would You Weigh on Mars?',
+    lede: 'Your mass never changes, but your weight does. Step on the Moon and you feel six times lighter. This calculator turns a mass into weight on Earth and other planets, in newtons and pounds-force.',
+    kw: 'weight calculator, weight on the moon, weight on mars, mass vs weight',
+    wiki: 'Weight',
+    use: [
+      'Science homework — Convert mass to weight in newtons.',
+      'Space curiosity — Compare Earth, Moon and Mars.',
+      'Engineering — Estimate loads.',
+    ],
+    read: 'A mass of 70 kg weighs 686.5 N on Earth (g = 9.80665 m/s²), which is 154.3 lbf or 70 kgf. Weight is mass times gravity. Choose another planet and the mass stays the same at 70 kg while the weight changes with the local gravity.',
+    mist: [
+      'Calling kilograms weight — Kilograms measure mass.',
+      'Mixing pounds-mass and pounds-force — They are different quantities.',
+      'Forgetting altitude — Gravity varies slightly with height.',
+    ],
+    tips: [
+      'Weight = **mass × gravity**. Newton is the SI unit of force.',
+      'Get mass from volume with the {{mass-calculator}}.',
+      'Check density with the {{density-calculator}}.',
+    ],
+    faq: [
+      ['What is the difference between mass and weight?', 'Mass is the amount of matter. Weight is the gravitational force on that mass.'],
+      ['How much would I weigh on the Moon?', 'About one sixth of your Earth weight.'],
+    ],
+  },
+};

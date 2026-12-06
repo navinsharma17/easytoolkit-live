@@ -137,7 +137,9 @@ const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id
 
 // ---------- 3a. calculators + homepage ----------
 import { buildCalcs } from './calc-build.mjs';
-const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT });
+import { loadCopy } from './blog-calc.mjs';
+const guides = new Set(Object.keys(await loadCopy(ROOT)));
+const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides });
 console.log('calculators:', CALC.count);
 {
   const L = CALC.list, by = Object.fromEntries(L.map(c => [c.slug, c]));
@@ -197,7 +199,8 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
 }
 
 import { buildBlog } from './blog.mjs';
-const BLOG = buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT });
+import { calcPosts } from './blog-calc.mjs';
+const BLOG = await buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extra: async ({ ico }) => { const r = await calcPosts({ ROOT, esc, today, write, ico }); for (const m of r.problems) console.warn('blog:', m); return r.posts; } });
 
 // ---------- 4. sitemap, robots, ads.txt, manifest ----------
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages, ...BLOG.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);

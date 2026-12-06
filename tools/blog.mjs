@@ -1,7 +1,7 @@
 // Blog posts. Each post is a static, dark page in the Temp Email page's look, with Article + FAQ + Breadcrumb JSON-LD.
 // Called from build.mjs. Add a post by pushing another object into POSTS.
 import fs from 'node:fs';
-export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extraPosts = [] }) {
+export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extraPosts = [], extra = null }) {
   fs.mkdirSync(ROOT + 'blog', { recursive: true });
 
   const IC = {
@@ -117,7 +117,9 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
     related: [['/temp-mail', 'Temp Email', 'Free disposable inbox that deletes itself'], ['/resume-maker', 'Resume Maker', 'ATS-friendly resume in PDF or Word'], ['/invoice-maker', 'Invoice Maker', 'Invoices, quotes and receipts with PDF download'], ['/password-generator', 'Password Generator', 'Strong random passwords, made in your browser']],
   }];
 
-  POSTS.push(...extraPosts); // used only by tests to try a big list
+  const moreBlock = (related, by) => `<h2>More free tools</h2>\n<div class="rel">${related.map(([u, n, d]) => `<a href="${u}">${esc(n)}<small>${esc(d)}</small></a>`).join('')}</div>\n<p class="by">${by}</p>`;
+  Object.assign(POSTS[0], { preload: '/assets/blog/temp-email-hero.svg', pre: "<figure class=\"fig hero\"><img src=\"/assets/blog/temp-email-hero.svg\" width=\"960\" height=\"480\" alt=\"A temporary inbox receiving a verification code with a 9 minute countdown timer\" fetchpriority=\"high\" decoding=\"async\"></figure>\n<figure class=\"fig\"><img src=\"/assets/blog/temp-email-at-a-glance.svg\" width=\"960\" height=\"300\" alt=\"Temp email at a glance: good for one-time codes, free trials, sign-up walls and spam; not for banking, accounts you keep, private data or refunds\" loading=\"lazy\" decoding=\"async\"><figcaption>Temp email at a glance.</figcaption></figure>", after: moreBlock(POSTS[0].related, 'Written by the Easytoolkit team. This guide is general information. Temp email is not suitable for banking or private data.') });
+  POSTS.push(...extraPosts, ...(extra ? await extra({ ico }) : [])); // used only by tests to try a big list
 
   const css = `
 :root{--ink:#fff;--mut:rgba(255,255,255,.72)}
@@ -153,6 +155,7 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
 .note{border-left:3px solid #36A4FF;background:rgba(5,105,255,.1);border-radius:0 14px 14px 0;padding:14px 18px}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:30px 0;padding:20px 22px;border-radius:20px;border:1px solid rgba(54,164,255,.35);background:radial-gradient(80% 160% at 0 0,rgba(5,105,255,.35),transparent 70%),rgba(255,255,255,.03)}
 .cta b{display:block;font-weight:500;font-size:19px}.cta span{color:var(--mut);font-size:15px}.cta>div{flex:1 1 260px}
+.note,.cta,.ans,article p,article li{overflow-wrap:anywhere}.cta .btn{max-width:100%;white-space:normal}.cta>div{min-width:0}
 .tw{overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:16px;margin:0 0 16px}
 .tw table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}.tw th,.tw td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;color:rgba(255,255,255,.8)}
 .tw thead th{background:#0b1424;color:#fff;font-weight:500}.tw tbody th{color:#fff;font-weight:500}.tw tr:last-child>*{border-bottom:0}
@@ -162,6 +165,21 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 10px}
 .rel a{display:block;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);text-decoration:none;color:#fff;font-weight:500;transition:.15s}.rel a:hover{border-color:rgba(54,164,255,.45);background:rgba(5,105,255,.1);transform:translateY(-2px)}.rel small{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
 .by{margin:36px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--mut)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:6px 0 12px}
+@media(max-width:980px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bcard{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.11);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.035);text-decoration:none;color:#fff!important;transition:border-color .25s,transform .3s,box-shadow .3s}
+.bcard:hover{border-color:rgba(54,164,255,.5);transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(5,105,255,.9)}
+.bcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#04080f}
+.bb{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}.bm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut)}
+.tg{padding:3px 10px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);color:#BFE0FF;font-size:12px}
+article .bgrid .tg{white-space:nowrap;line-height:1.4;padding:3px 10px;font-size:12px}article .bgrid .bm time{display:none}article .bgrid .bm{justify-content:flex-start}
+.bcard h2{font:500 17.5px/1.3 Inter,sans-serif;letter-spacing:-.02em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bcard p{margin:0;font-size:14px;line-height:1.55;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bcard .rd{margin-top:auto;padding-top:4px;font-size:13.5px;color:#7DBBFF;font-weight:500}
+.grid2 .pc:last-child:nth-child(odd){grid-column:1/-1}.nx{margin:44px 0 0;padding-top:8px}.nx h2{margin-top:30px}.nx .bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.nx .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.nx .bgrid{grid-template-columns:minmax(0,1fr)}}
+.fx{margin:0 0 18px;padding:16px 18px;border-radius:16px;border:1px solid rgba(54,164,255,.28);background:rgba(5,105,255,.08);font:500 15.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#EAF4FF;white-space:pre-wrap;overflow-wrap:anywhere}
+.src{font-size:14.5px;color:var(--mut)}
+.rel small{display:block}.rel a b{display:block;font-weight:500}
 header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}footer{max-width:1180px;margin:30px auto 0;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}
 `;
 
@@ -181,75 +199,27 @@ ${css}
   const backBtn = (href, label) => `<a class="back" href="${href}" aria-label="Back to ${label}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${label}</span></a>`;
   const hdr = (href, label) => `<header><div class="hbk">${backBtn(href, label)}<a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div><span class="free">100% free · no sign-up</span></header>`;
   const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer>`;
-  const out = [];
-  for (const p of POSTS) {
-    const path = '/blog/' + p.slug;
-    const faq = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-    const body = p.body.replace('${FAQ}', faq);
-    const ld = [
-      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: today, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og)], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    ];
-    const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(p.title)}</title>
-<meta name="description" content="${esc(p.desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="${abs(path)}">
-<link rel="preload" as="image" href="/assets/blog/temp-email-hero.svg">
-<meta name="theme-color" content="#000103">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="article"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
-<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${abs(path)}">
-<meta property="og:image" content="${abs(p.og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.h1)}">
-<meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${today}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${abs(p.og)}">
-${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
-<style>
-${baseStyle}</style>
-<link rel="stylesheet" href="/assets/dark.css">
-${adsCss}${adsHead ? '\n' + adsHead : ''}
-</head>
-<body><div class="aur" aria-hidden="true"></div>
-${hdr('/blog', 'Blog')}
-${bnav('')}
-<main class="art">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › Guide</nav>
-<article>
-<h1>${esc(p.h1)}</h1>
-<p class="meta"><span>By the Easytoolkit team</span><span>Updated <time datetime="${today}">${new Date(today).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
-<p class="lede">${esc(p.lede)}</p>
-<figure class="fig hero"><img src="/assets/blog/temp-email-hero.svg" width="960" height="480" alt="A temporary inbox receiving a verification code with a 9 minute countdown timer" fetchpriority="high" decoding="async"></figure>
-<figure class="fig"><img src="/assets/blog/temp-email-at-a-glance.svg" width="960" height="300" alt="Temp email at a glance: good for one-time codes, free trials, sign-up walls and spam; not for banking, accounts you keep, private data or refunds" loading="lazy" decoding="async"><figcaption>Temp email at a glance.</figcaption></figure>
-<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
-${body}
-<h2>More free tools</h2>
-<div class="rel">${p.related.map(([u, n, d]) => `<a href="${u}">${esc(n)}<small>${esc(d)}</small></a>`).join('')}</div>
-<p class="by">Written by the Easytoolkit team. This guide is general information. Temp email is not suitable for banking or private data.</p>
-</article>
-</main>
-${foot}
-${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
-</body>
-</html>
-`;
-    write('blog/' + p.slug + '.html', html);
-    out.push({ path, pri: '0.8' });
-  }
-
   // ---- blog listing: category chips, 3-column card grid, static pagination, auto thumbnails ----
   const CATS = {
     'temp-email': { name: 'Temp Email', icon: 'mail', c1: '#0569FF', c2: '#36A4FF' },
-    'resume': { name: 'Resume Maker', icon: 'file', c1: '#6A4DFF', c2: '#A08BFF' },
+    'resume': { name: 'Resume Maker', icon: 'file', c1: '#C9902A', c2: '#FFD27A' },
     'invoice': { name: 'Invoice Maker', icon: 'rcpt', c1: '#0A9FB5', c2: '#3FD6EA' },
+    'finance': { name: 'Money & Finance', icon: 'bank', c1: '#1FA971', c2: '#4BE8A0' },
+    'health': { name: 'Health & Fitness', icon: 'heart', c1: '#E0457B', c2: '#FF8FB3' },
+    'math': { name: 'Math', icon: 'sigma', c1: '#7A52F4', c2: '#B79BFF' },
+    'time': { name: 'Date & Time', icon: 'clock', c1: '#0A9FB5', c2: '#3FD6EA' },
+    'home': { name: 'Home & Construction', icon: 'house', c1: '#D9822B', c2: '#FFC27A' },
+    'science': { name: 'Science & Engineering', icon: 'flask', c1: '#0569FF', c2: '#36A4FF' },
+    'auto': { name: 'Auto & Travel', icon: 'car', c1: '#D64545', c2: '#FF8A8A' },
+    'tech': { name: 'Tech & Developer', icon: 'code', c1: '#2F6BFF', c2: '#7DA8FF' },
+    'life': { name: 'Everyday & Lifestyle', icon: 'calc', c1: '#A33FD9', c2: '#D58CFF' },
     'calculators': { name: 'Calculators', icon: 'calc', c1: '#1FA971', c2: '#4BE8A0' },
   };
+  IC.heart = `<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>`;
+  IC.sigma = `<path d="M18 5H6l6 7-6 7h12"/>`;
+  IC.house = `<path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/>`;
+  IC.flask = `<path d="M9 3h6M10 3v6L4.5 19a1.6 1.6 0 0 0 1.4 2.4h12.2a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.5 15h9"/>`;
+  IC.car = `<path d="M4 16V12l2-5h12l2 5v4M3 16h18v3H3zM7 16v3M17 16v3M6 12h12"/>`;
   IC.mail = `<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/>`;
   IC.calc = `<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h1M12 11h1M16 11h0M8 15h1M12 15h1M16 15h0M8 18h8"/>`;
   const PER_PAGE = 12; // 4 rows of 3
@@ -269,6 +239,74 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
   };
   const card = p => `<a class="bcard" href="/blog/${p.slug}"><img src="${thumbFor(p)}" width="640" height="360" alt="${esc(p.h1)}" loading="lazy" decoding="async"><div class="bb"><div class="bm"><span class="tg">${esc((CATS[p.cat] || CATS.calculators).name)}</span><time datetime="${p.published}">${fmt(p.published)}</time></div><h2>${esc(p.h1)}</h2><p>${esc(p.desc)}</p><span class="rd">${esc(p.read)} · Read →</span></div></a>`;
   const usedCats = Object.keys(CATS).filter(k => sorted.some(p => p.cat === k));
+  const bySlug = new Map(POSTS.map(p => [p.slug, p]));
+  const afterFor = p => {
+    if (p.after) return p.after;
+    const rp = (p.relPosts || []).map(s => bySlug.get(s)).filter(Boolean);
+    const sug = rp.length ? `<h2>Keep reading</h2>\n<div class="bgrid">${rp.map(card).join('')}</div>` : '';
+    const rt = (p.relTools || []).length ? `<h2>More free tools you might need</h2>\n<div class="rel">${p.relTools.map(([u, n, d]) => `<a href="${u}"><b>${esc(n)}</b><small>${esc(d.length > 92 ? d.slice(0, 90).replace(/\s+\S*$/, '') + '…' : d)}</small></a>`).join('')}</div>` : '';
+    const hub = p.hub ? `<div class="cta"><div><b>Explore more ${esc(p.hub[1])}</b><span>Every tool is free, private and needs no sign-up.</span></div><a class="btn pri" href="${p.hub[0]}">Browse all ${esc(p.hub[1])} <span aria-hidden="true">↗</span></a></div>\n<p class="src">More reading: <a href="/blog/category/${p.cat}">all ${esc((CATS[p.cat] || CATS.calculators).name)} guides</a> · <a href="/blog">full blog</a></p>` : '';
+    return `<section class="nx" aria-label="Suggestions">${sug}${rt}${hub}<p class="by">${esc(p.by || '')}</p></section>`;
+  };
+  const out = [];
+  for (const p of POSTS) {
+    const path = '/blog/' + p.slug;
+    const faq = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+    const body = p.body.replace('${FAQ}', faq);
+    const ld = [
+      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: today, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og)], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ];
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${abs(path)}">
+${p.preload ? `<link rel="preload" as="image" href="${p.preload}">` : ''}
+<meta name="theme-color" content="#000103">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
+<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${abs(path)}">
+<meta property="og:image" content="${abs(p.og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.h1)}">
+<meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${today}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${abs(p.og)}">
+${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+${baseStyle}</style>
+<link rel="stylesheet" href="/assets/dark.css">
+${adsCss}${adsHead ? '\n' + adsHead : ''}
+</head>
+<body><div class="aur" aria-hidden="true"></div>
+${hdr('/blog', 'Blog')}
+${bnav('')}
+<main class="art">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ${esc(p.crumb || 'Guide')}</nav>
+<article>
+<h1>${esc(p.h1)}</h1>
+<p class="meta"><span>By the Easytoolkit team</span><span>Updated <time datetime="${today}">${new Date(today).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
+<p class="lede">${p.ledeHtml || esc(p.lede)}</p>
+${p.pre}
+<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
+${body}
+${afterFor(p)}
+</article>
+</main>
+${foot}
+${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
+</body>
+</html>
+`;
+    write('blog/' + p.slug + '.html', html);
+    out.push({ path, pri: '0.8' });
+  }
+
   const listing = (list, base, name, extraTitle, cur) => {
     const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     for (let n = 1; n <= pages; n++) {
@@ -309,16 +347,6 @@ ${baseStyle}
 .bcats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}.bcats::-webkit-scrollbar{display:none}
 .bcats a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:.15s}.bcats a:hover{background:rgba(255,255,255,.09)}.bcats a span{font-size:12px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.1)}
 .bcats a[aria-current=page]{background:linear-gradient(180deg,#0569FF,#36A4FF);border-color:transparent}
-.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:6px 0 12px}
-@media(max-width:980px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.bgrid{grid-template-columns:minmax(0,1fr)}}
-.bcard{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.11);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.035);text-decoration:none;color:#fff!important;transition:border-color .25s,transform .3s,box-shadow .3s}
-.bcard:hover{border-color:rgba(54,164,255,.5);transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(5,105,255,.9)}
-.bcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#04080f}
-.bb{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}.bm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut)}
-.tg{padding:3px 10px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);color:#BFE0FF;font-size:12px}
-.bcard h2{font:500 17.5px/1.3 Inter,sans-serif;letter-spacing:-.02em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bcard p{margin:0;font-size:14px;line-height:1.55;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bcard .rd{margin-top:auto;padding-top:4px;font-size:13.5px;color:#7DBBFF;font-weight:500}
 .pg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:28px 0 6px}
 .pg a,.pg .off,.pg .dots{min-width:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500}.pg .off{opacity:.4}.pg .dots{border:0;background:none;min-width:auto;padding:0 4px}
 .pg a:hover{background:rgba(255,255,255,.09)}.pg a[aria-current=page]{background:linear-gradient(180deg,#0569FF,#36A4FF);border-color:transparent}
@@ -350,7 +378,7 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
       out.push({ path, pri: n === 1 ? '0.7' : '0.4' });
     }
   };
-  listing(sorted, '/blog', 'Easytoolkit Blog', 'Free Guides on Temp Email, Resumes, Invoices and Calculators', null);
+  listing(sorted, '/blog', 'Easytoolkit Blog', 'Free Guides to Calculators, Resumes and Invoices', null);
   for (const k of usedCats) listing(sorted.filter(p => p.cat === k), `/blog/category/${k}`, `${CATS[k].name} Guides`, 'Free How-To Articles | Easytoolkit', k);
   return { pages: out, posts: POSTS };
 }

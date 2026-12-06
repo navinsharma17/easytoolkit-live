@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { CATMETA } from '../src/calcs/kit.mjs';
 
 export async function buildCalcs(ctx) {
-  const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT } = ctx;
+  const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides = new Set() } = ctx;
   const dir = ROOT + 'src/calcs/';
   const defFiles = fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !['lib.mjs', 'kit.mjs'].includes(f) && !f.startsWith('_') && !f.endsWith('.test.mjs')).sort();
   const calcs = []; const constNames = [];
@@ -79,6 +79,7 @@ ${ad}
 <h2>Formula</h2><div class="formula">${esc(c.formula).replace(/\n/g, '<br>')}</div>
 ${c.about ? `<h2>About ${esc(c.name.replace(/ Calculator$/, '').toLowerCase())}</h2>${c.about.map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
 <h2>Frequently asked questions</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+${guides.has(c.slug) ? `<h2>Learn more</h2><p class="guidelink">Want worked examples, common mistakes and pro tips? Read the guide: <a href="/blog/${c.slug}-guide">${esc(c.name)} explained</a>.</p>` : ''}
 ${rel.length ? `<h2>Related calculators</h2><div class="rel">${rel.map(r => `<a href="/${r.slug}">${esc(r.name)}<small>${esc(r.short || '')}</small></a>`).join('')}</div>` : ''}
 <p class="disc">${esc(DISC[c.cat] || DISC.default)}</p>
 </div>

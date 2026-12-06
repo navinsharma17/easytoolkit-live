@@ -1,0 +1,392 @@
+export default {
+  'area-calculator': {
+    h: 'Area Calculator: Area and Perimeter of 11 Common Shapes',
+    lede: 'Painting a wall, laying a floor or sizing a garden bed all start with the same question: how much area? This calculator handles eleven shapes and gives both area and perimeter in the unit you choose.',
+    kw: 'area calculator, area and perimeter, area of a rectangle, how to calculate area of a shape',
+    wiki: 'Area',
+    use: [
+      'Home projects — Flooring, paint, turf and tiles all depend on area.',
+      'Homework — Check the formula for each shape.',
+      'Land and plans — Work out plot sizes from measurements.',
+    ],
+    read: 'A rectangle 8 cm long and 5 cm wide has an area of 40 cm² (length × width) and a perimeter of 26 cm. Area is measured in square units, which is why doubling both sides makes the area four times bigger, not twice.',
+    mist: [
+      'Mixing units — Convert everything to one unit first.',
+      'Confusing area and perimeter — Area covers the surface, perimeter is the distance around.',
+      'Forgetting waste — Add 5 to 10 percent when buying material.',
+    ],
+    tips: [
+      'Break odd shapes into **rectangles and triangles**, then add the areas.',
+      'For circles, use the {{circle-calculator}}.',
+      'For right triangles, use the {{right-triangle-calculator}}.',
+    ],
+    faq: [
+      ['What is the formula for the area of a rectangle?', 'Area = length × width.'],
+      ['What is the difference between area and perimeter?', 'Area is the space inside a shape, in square units. Perimeter is the distance around its edge, in plain units.'],
+    ],
+  },
+  'binary-calculator': {
+    h: 'Binary Calculator: Add, Subtract and Convert Base 2',
+    lede: 'Everything a computer does comes down to ones and zeros. This binary calculator adds, subtracts, multiplies and divides binary numbers, and converts them to decimal, hex and octal in one go.',
+    kw: 'binary calculator, binary to decimal, binary addition, base 2 calculator',
+    wiki: 'Binary_number',
+    use: [
+      'Computer science homework — Add and multiply binary numbers and check the steps.',
+      'Conversions — Switch between binary, decimal, hexadecimal and octal.',
+      'Networking and code — Understand bit patterns and masks.',
+    ],
+    read: 'The binary number 1011 equals 11 in decimal, B in hexadecimal and 13 in octal, and it needs 4 bits. Each position is a power of two: 8 + 0 + 2 + 1 = 11. Seeing the same value in four bases is the quickest way to learn how they relate.',
+    mist: [
+      'Using digits other than 0 and 1 — Binary has only two digits.',
+      'Forgetting the carry — 1 + 1 = 10 in binary.',
+      'Mixing signed and unsigned — Negative numbers use two\'s complement.',
+    ],
+    tips: [
+      'Group bits in **fours** to read them as hexadecimal quickly.',
+      'Work in base 16 with the {{hex-calculator}}.',
+      'See large powers with the {{exponent-calculator}}.',
+    ],
+    faq: [
+      ['How do you convert binary to decimal?', 'Multiply each bit by its power of two, starting from 1 at the right, and add the results.'],
+      ['Why do computers use binary?', 'Electronic circuits are most reliable with two states, on and off, which map to 1 and 0.'],
+    ],
+  },
+  'circle-calculator': {
+    h: 'Circle Calculator: Radius, Diameter, Circumference and Area',
+    lede: 'Know any one measurement of a circle and you can find all the others. This calculator takes the radius, diameter, circumference or area and returns the rest, plus arc length for a sector.',
+    kw: 'circle calculator, area of a circle, circumference calculator, radius from diameter',
+    wiki: 'Circle',
+    use: [
+      'Homework and design — Find area and circumference from any one value.',
+      'DIY — Round tables, pipes, pots and circular beds.',
+      'Sectors and arcs — Find the length of an arc for a given angle.',
+    ],
+    read: 'A circle with a radius of 5 has a diameter of 10, a circumference of 31.4159 and an area of 78.5398. A 90° sector has an arc length of 7.854. Notice the circumference is a little over three times the diameter, which is where π comes from.',
+    mist: [
+      'Mixing radius and diameter — The radius is half the diameter.',
+      'Forgetting to square the radius — Area = πr², not πr.',
+      'Using 3.14 too early — Keep more digits of π until the end.',
+    ],
+    tips: [
+      'Remember: **C = 2πr** and **A = πr²**.',
+      'For other shapes, use the {{area-calculator}}.',
+      'For distances between points, use the {{distance-calculator}}.',
+    ],
+    faq: [
+      ['What is the formula for the area of a circle?', 'A = πr², where r is the radius.'],
+      ['What is pi?', 'The ratio of a circle\'s circumference to its diameter, about 3.14159.'],
+    ],
+  },
+  'common-factor-calculator': {
+    h: 'Common Factor Calculator: Every Factor Two Numbers Share',
+    lede: 'Common factors let you simplify fractions and split things into equal groups. This calculator lists every factor shared by two or more numbers and points out the greatest one.',
+    kw: 'common factor calculator, common factors of two numbers, greatest common factor, factors of 48 and 180',
+    wiki: 'Divisor',
+    use: [
+      'Simplifying fractions — Divide top and bottom by a common factor.',
+      'Grouping — Split items into equal teams with nothing left over.',
+      'Homework — List common factors and check your own.',
+    ],
+    read: '48 and 180 share six common factors: 1, 2, 3, 4, 6 and 12, so the greatest common factor is 12. They are not coprime, since they share more than the factor 1. Dividing both numbers by 12 gives 4 and 15, the simplest form of the ratio.',
+    mist: [
+      'Mixing up factors and multiples — Factors divide a number, multiples are what you get by multiplying it.',
+      'Missing 1 — 1 is a factor of every number.',
+      'Stopping early — List factors in pairs to avoid gaps.',
+    ],
+    tips: [
+      'The **largest common factor** is the GCF. See the {{gcf-calculator}}.',
+      'Find all factors of one number with the {{factor-calculator}}.',
+      'For multiples, use the {{lcm-calculator}}.',
+    ],
+    faq: [
+      ['What is a common factor?', 'A number that divides two or more numbers exactly.'],
+      ['What does coprime mean?', 'Two numbers are coprime if their only common factor is 1.'],
+    ],
+  },
+  'distance-calculator': {
+    h: 'Distance Calculator: Between Two Points in 2D, 3D or on Earth',
+    lede: 'Straight-line distance sounds simple, and in 2D it is just the Pythagorean theorem. In 3D it adds a term, and on Earth it needs the curve of the planet. This calculator covers all three.',
+    kw: 'distance calculator, distance between two points, distance formula, latitude longitude distance',
+    wiki: 'Euclidean_distance',
+    use: [
+      'Geometry homework — Distance and midpoint between two points.',
+      'Maps and travel — Straight-line distance between two coordinates.',
+      'Graphics and games — 2D and 3D distances in code.',
+    ],
+    read: 'The distance between (1, 2) and (4, 6) is 5, from √(3² + 4²) with Δx = 3 and Δy = 4. The midpoint is (2.5, 4). A 3-4-5 triangle is the classic right triangle, which makes this an easy check.',
+    mist: [
+      'Using flat maths on a globe — Long distances on Earth need great-circle formulas.',
+      'Swapping latitude and longitude — Latitude comes first.',
+      'Forgetting the square root — The squared distance is not the distance.',
+    ],
+    tips: [
+      'The distance formula is **Pythagoras in disguise**. See the {{pythagorean-theorem-calculator}}.',
+      'For right triangles, try the {{right-triangle-calculator}}.',
+      'Planning a trip? Use the {{fuel-cost-calculator}}.',
+    ],
+    faq: [
+      ['What is the distance formula?', 'd = √((x₂ − x₁)² + (y₂ − y₁)²) in two dimensions.'],
+      ['How do you find the distance between two coordinates on Earth?', 'Use the great-circle (haversine) formula, which accounts for the curve of the Earth.'],
+    ],
+  },
+  'factor-calculator': {
+    h: 'Factor Calculator: All Factors and Factor Pairs of a Number',
+    lede: 'The number 360 has 24 factors, which is why it is the basis of the circle and a favourite of anyone who needs to divide things evenly. Enter any number and see every factor, the pairs and the prime breakdown.',
+    kw: 'factor calculator, factors of 360, factor pairs, is it prime or composite',
+    wiki: 'Divisor',
+    use: [
+      'Homework — List factors and check whether a number is prime.',
+      'Dividing evenly — See how many ways you can split a total.',
+      'Puzzles — Find perfect numbers and highly composite numbers.',
+    ],
+    read: '360 has 24 factors, from 1 up to 360, a sum of factors of 1,170 and the prime factorization 2³ × 3² × 5. It is a composite number and not a perfect number. Numbers with many factors, like 360, are easy to divide into equal parts.',
+    mist: [
+      'Forgetting 1 and the number itself — Both are factors.',
+      'Confusing factors with prime factors — Prime factors are the primes that multiply to the number.',
+      'Missing pairs — Each factor below the square root has a partner.',
+    ],
+    tips: [
+      'Test only up to the **square root** to find all factor pairs.',
+      'Get just the primes with the {{prime-factorization-calculator}}.',
+      'Find shared factors with the {{common-factor-calculator}}.',
+    ],
+    faq: [
+      ['What is a factor?', 'A number that divides another number exactly, leaving no remainder.'],
+      ['What is a perfect number?', 'A number equal to the sum of its proper factors, like 6 (1 + 2 + 3) or 28.'],
+    ],
+  },
+  'gcf-calculator': {
+    h: 'GCF Calculator: Greatest Common Factor With Steps',
+    lede: 'The GCF, also called GCD or HCF, is the biggest number that divides all your numbers. It is the key to simplifying fractions fast, and this calculator works for two numbers or twenty.',
+    kw: 'GCF calculator, greatest common factor, GCD calculator, HCF calculator',
+    wiki: 'Greatest_common_divisor',
+    use: [
+      'Simplifying fractions — Divide top and bottom by the GCF in one step.',
+      'Grouping — Find the largest equal group size.',
+      'Homework — See the Euclidean steps.',
+    ],
+    read: 'The GCF of 48, 180 and 300 is 12. The numbers are not coprime, since they share more than 1. Dividing each by 12 gives 4, 15 and 25, the smallest whole-number ratio of the three.',
+    mist: [
+      'Confusing GCF and LCM — GCF is the biggest divisor, LCM the smallest multiple.',
+      'Forgetting extra numbers — The GCF must divide all of them.',
+      'Stopping at a common factor — Keep going to the greatest.',
+    ],
+    tips: [
+      'The **Euclidean algorithm** finds the GCF without listing factors.',
+      'See all shared factors with the {{common-factor-calculator}}.',
+      'For multiples, use the {{lcm-calculator}}.',
+    ],
+    faq: [
+      ['Are GCF, GCD and HCF the same?', 'Yes. They are three names for the greatest number that divides all the given numbers.'],
+      ['How do you find the GCF?', 'List the factors, use prime factorization, or apply the Euclidean algorithm.'],
+    ],
+  },
+  'half-life-calculator': {
+    h: 'Half-Life Calculator: How Much Is Left After Time Passes?',
+    lede: 'Radioactive atoms, medicines and even caffeine fade by half in fixed steps. This calculator finds how much remains, how long it takes or what the half-life is, from any two of the facts.',
+    kw: 'half life calculator, radioactive decay calculator, exponential decay, how many half lives',
+    wiki: 'Half-life',
+    use: [
+      'Physics and chemistry — Decay problems for homework or labs.',
+      'Medicine — How long a drug stays in the body.',
+      'Dating — Carbon dating uses half-life.',
+    ],
+    read: 'Starting with 100 units and a half-life of 5 years, after 10 years two half-lives have passed and 25 remain, so 75% has decayed. The decay constant is about 0.1386 per year, and the mean lifetime is about 7.21 years.',
+    mist: [
+      'Thinking all decays by half every time — The fraction halves, not the amount lost.',
+      'Mixing time units — Use the same unit for time and half-life.',
+      'Expecting zero — Decay approaches zero but never reaches it.',
+    ],
+    tips: [
+      'After **n half-lives**, 1 ÷ 2ⁿ remains.',
+      'Check powers with the {{exponent-calculator}}.',
+      'For logs in decay problems, use the {{log-calculator}}.',
+    ],
+    faq: [
+      ['What is a half-life?', 'The time it takes for half of a quantity to decay.'],
+      ['How many half-lives until something is gone?', 'It never reaches exactly zero, but after about 10 half-lives less than 0.1 percent remains.'],
+    ],
+  },
+  'hex-calculator': {
+    h: 'Hex Calculator: Hexadecimal Maths and Conversions',
+    lede: 'Colours, memory addresses and error codes all speak hexadecimal. This calculator adds, subtracts, multiplies and divides base-16 numbers and converts them to decimal, binary and octal.',
+    kw: 'hex calculator, hexadecimal calculator, hex to decimal, hex to binary',
+    wiki: 'Hexadecimal',
+    use: [
+      'Programming — Work with addresses, masks and colours.',
+      'Web design — Convert hex colour channels to decimal.',
+      'Homework — Learn base conversions step by step.',
+    ],
+    read: 'The hex value FF equals 255 in decimal, 11111111 in binary and 377 in octal, using 8 bits. FF is the largest value one byte can hold, which is why it appears in colours like #FFFFFF.',
+    mist: [
+      'Forgetting letters A to F — They stand for 10 to 15.',
+      'Mixing cases — The value is the same in upper and lower case.',
+      'Treating 10 as ten — In hex, 10 equals 16.',
+    ],
+    tips: [
+      'Each hex digit equals **four bits**, which makes binary conversion easy.',
+      'Try base 2 with the {{binary-calculator}}.',
+      'Encode data in another format with the {{base64-encode-decode}}.',
+    ],
+    faq: [
+      ['What is hexadecimal?', 'A base-16 number system using digits 0 to 9 and letters A to F.'],
+      ['Why is hex used in programming?', 'It is a compact way to write binary. One hex digit represents exactly four bits.'],
+    ],
+  },
+  'lcm-calculator': {
+    h: 'LCM Calculator: Least Common Multiple of Two or More Numbers',
+    lede: 'When will two buses leave the stop together again? How do you add fractions with different denominators? Both are LCM questions, and this calculator gives the answer with the prime factor method.',
+    kw: 'LCM calculator, least common multiple, lowest common multiple, LCM of 12 18 30',
+    wiki: 'Least_common_multiple',
+    use: [
+      'Adding fractions — The LCM is the least common denominator.',
+      'Scheduling — Find when repeating events line up.',
+      'Homework — See the prime method behind the answer.',
+    ],
+    read: 'The LCM of 12, 18 and 30 is 180, found from the prime factors 2² × 3² × 5 using the highest power of each prime. The GCF of the same numbers is 6, and the two are linked: for two numbers, LCM × GCF equals their product.',
+    mist: [
+      'Multiplying the numbers — The product is a common multiple, but usually not the least.',
+      'Mixing up with GCF — LCM is bigger, GCF is smaller.',
+      'Skipping a number — The LCM must be divisible by all of them.',
+    ],
+    tips: [
+      'Take the **highest power of each prime** across all numbers.',
+      'See the other side with the {{gcf-calculator}}.',
+      'Add fractions with the {{fraction-calculator}}.',
+    ],
+    faq: [
+      ['What is the LCM?', 'The smallest positive number that is a multiple of all the given numbers.'],
+      ['How are LCM and GCF related?', 'For two numbers, LCM × GCF = the product of the two numbers.'],
+    ],
+  },
+  'matrix-calculator': {
+    h: 'Matrix Calculator: Add, Multiply, Invert and Find Determinants',
+    lede: 'Matrices power graphics, machine learning and engineering, and doing the arithmetic by hand is slow and error-prone. Enter your matrices and get the sum, product, inverse or determinant, with the working.',
+    kw: 'matrix calculator, matrix multiplication, determinant calculator, inverse matrix',
+    wiki: 'Matrix_(mathematics)',
+    use: [
+      'Linear algebra homework — Check each operation.',
+      'Graphics and code — Transformations are matrix products.',
+      'Systems of equations — Use inverse and determinant.',
+    ],
+    read: 'Multiplying A = [[1, 2], [3, 4]] by B = [[5, 6], [7, 8]] gives [[19, 22], [43, 50]]. The determinant of A is −2, which is non-zero, so A has an inverse. Matrix multiplication is not commutative: B × A gives a different answer.',
+    mist: [
+      'Multiplying in the wrong order — A × B is not B × A.',
+      'Mismatched sizes — Columns of A must equal rows of B.',
+      'Inverting a singular matrix — A zero determinant means no inverse.',
+    ],
+    tips: [
+      'Check that the **dimensions match** before multiplying.',
+      'Solve equations of two variables with the {{quadratic-formula-calculator}} when it is a quadratic.',
+      'Use the {{scientific-calculator}} for quick arithmetic.',
+    ],
+    faq: [
+      ['How do you multiply matrices?', 'Each entry is the dot product of a row of the first matrix and a column of the second.'],
+      ['What does a determinant tell you?', 'Whether a square matrix is invertible. A determinant of zero means it is not.'],
+    ],
+  },
+  'prime-factorization-calculator': {
+    h: 'Prime Factorization Calculator: Break Any Number Into Primes',
+    lede: 'Every whole number above 1 is either prime or a unique product of primes. That fact underpins fractions, cryptography and a lot of school maths, and this calculator finds the factors in a click.',
+    kw: 'prime factorization calculator, prime factors, factor tree, divisors of a number',
+    wiki: 'Integer_factorization',
+    use: [
+      'Homework — See the prime factors and the factor tree.',
+      'Finding GCF and LCM — Prime factors make both easy.',
+      'Number theory — See divisors, totient and sum of divisors.',
+    ],
+    read: '360 breaks into 2 × 2 × 2 × 3 × 3 × 5, written 2³ × 3² × 5. It has 3 distinct primes and 6 prime factors with repeats, 24 divisors summing to 1,170 and an Euler totient of 96. Those exponents (3, 2, 1) give the divisor count: (3+1)(2+1)(1+1) = 24.',
+    mist: [
+      'Calling 1 prime — 1 is neither prime nor composite.',
+      'Stopping too soon — Keep dividing until every factor is prime.',
+      'Missing repeats — Count each prime as many times as it divides.',
+    ],
+    tips: [
+      'Divide by **2, then 3, then 5** and keep going.',
+      'See all factors with the {{factor-calculator}}.',
+      'Find the GCF with the {{gcf-calculator}}.',
+    ],
+    faq: [
+      ['What is prime factorization?', 'Writing a number as a product of prime numbers.'],
+      ['Is the factorization unique?', 'Yes. By the fundamental theorem of arithmetic, every whole number above 1 has exactly one prime factorization, apart from order.'],
+    ],
+  },
+  'pythagorean-theorem-calculator': {
+    h: 'Pythagorean Theorem Calculator: Find the Missing Side',
+    lede: 'a² + b² = c². Three small symbols have been used for 2,500 years to build, navigate and survey. Give two sides of a right triangle and this calculator finds the third, with the angles and area.',
+    kw: 'Pythagorean theorem calculator, a squared plus b squared, find hypotenuse, right triangle side',
+    wiki: 'Pythagorean_theorem',
+    use: [
+      'Construction and DIY — Check that a corner is square with a 3-4-5 triangle.',
+      'Geometry homework — Find a missing side.',
+      'Screen and ladder sizes — Diagonals, ramps and ladders.',
+    ],
+    read: 'With sides a = 3 and b = 4, the hypotenuse is c = 5, since 9 + 16 = 25. The area is 6, the perimeter 12, the angles 36.87° and 53.13° and it is a Pythagorean triple (3, 4, 5). A 3-4-5 triangle is the carpenter\'s trick for a perfect right angle.',
+    mist: [
+      'Applying it to non-right triangles — It only works with a 90° angle.',
+      'Adding instead of squaring — c is not a + b.',
+      'Mixing up the hypotenuse — It is always the longest side, opposite the right angle.',
+    ],
+    tips: [
+      'Use a **3-4-5 triangle** to check right angles on site. Scale it by any factor.',
+      'Get angles too with the {{right-triangle-calculator}}.',
+      'Distance between points: the {{distance-calculator}}.',
+    ],
+    faq: [
+      ['What is the Pythagorean theorem?', 'In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.'],
+      ['What is a Pythagorean triple?', 'Three whole numbers that satisfy a² + b² = c², like 3, 4, 5 or 5, 12, 13.'],
+    ],
+  },
+  'quadratic-formula-calculator': {
+    h: 'Quadratic Formula Calculator: Roots, Discriminant and Vertex',
+    lede: 'Every quadratic equation has a story told by its discriminant: two roots, one root or none. This calculator solves ax² + bx + c = 0, shows the vertex and axis, and explains what the graph does.',
+    kw: 'quadratic formula calculator, solve quadratic equation, discriminant, vertex of a parabola',
+    wiki: 'Quadratic_formula',
+    use: [
+      'Algebra homework — Solve and check each step.',
+      'Physics — Projectile motion often ends in a quadratic.',
+      'Graphing — Find the vertex, axis and intercepts.',
+    ],
+    read: 'For x² − 3x − 4 = 0, the discriminant is 25, so there are two real roots: x = 4 and x = −1. The parabola opens upward with its vertex (minimum) at (1.5, −6.25), its axis at x = 1.5 and its y-intercept at −4.',
+    mist: [
+      'Forgetting the ± — A quadratic usually has two roots.',
+      'Sign errors with b — When b is negative, −b becomes positive.',
+      'Ignoring the discriminant — A negative one means no real roots.',
+    ],
+    tips: [
+      'Check **Δ = b² − 4ac** first. Positive means two roots, zero one and negative none.',
+      'Use the {{root-calculator}} for the square root step.',
+      'Check results with the {{scientific-calculator}}.',
+    ],
+    faq: [
+      ['What is the quadratic formula?', 'x = (−b ± √(b² − 4ac)) ÷ 2a.'],
+      ['What does the discriminant tell you?', 'Whether the equation has two real roots (positive), one repeated root (zero) or no real roots (negative).'],
+    ],
+  },
+  'right-triangle-calculator': {
+    h: 'Right Triangle Calculator: Solve It From Any Two Values',
+    lede: 'A right triangle has six facts: three sides and three angles. Give any two (one being a side) and this calculator finds the rest, plus the area, perimeter and the radius of its circles.',
+    kw: 'right triangle calculator, solve right triangle, trigonometry calculator, hypotenuse and angles',
+    wiki: 'Right_triangle',
+    use: [
+      'Trigonometry homework — Solve for angles and sides.',
+      'Roofs, ramps and stairs — Rise, run and slope length.',
+      'Surveying and design — Heights and distances from one angle.',
+    ],
+    read: 'Legs of 3 and 4 give a hypotenuse of 5 and angles of 36.87°, 53.13° and 90°. The area is 6, the perimeter 12, the altitude to the hypotenuse 2.4, the inradius 1 and the circumradius 2.5, which is always half the hypotenuse.',
+    mist: [
+      'Using the wrong angle mode — Be consistent with degrees.',
+      'Choosing two angles only — You need at least one side.',
+      'Mixing the hypotenuse with a leg — The hypotenuse is opposite the right angle.',
+    ],
+    tips: [
+      'Remember **SOH CAH TOA** for sine, cosine and tangent.',
+      'Use the {{pythagorean-theorem-calculator}} for sides only.',
+      'Compute areas of other shapes with the {{area-calculator}}.',
+    ],
+    faq: [
+      ['How do you solve a right triangle?', 'Use the Pythagorean theorem for sides and sine, cosine and tangent for angles, given any two values including one side.'],
+      ['What are SOH CAH TOA?', 'A memory aid: sine = opposite ÷ hypotenuse, cosine = adjacent ÷ hypotenuse, tangent = opposite ÷ adjacent.'],
+    ],
+  },
+};
