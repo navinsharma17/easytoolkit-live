@@ -1,1 +1,9 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/tools-hub", "destination": "/", "permanent": true },
+    { "source": "/feedback", "destination": "/contact", "permanent": true },
+    { "source": "/disclaimer", "destination": "/terms", "permanent": true },
+    { "source": "/category/calculators-finance", "destination": "/", "permanent": true }
+  ]
+}

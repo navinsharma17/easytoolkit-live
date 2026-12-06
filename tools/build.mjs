@@ -106,6 +106,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14
 </html>
 `;
 for (const [f, [h, body]] of Object.entries(LEGAL)) write(f, legalTpl(h, body));
+write('404.html', legalTpl('Page not found', `<p>This page moved or doesn't exist. Easytoolkit has a new home, and some older tools are being rebuilt.</p><form action="/" method="get" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><label for="q404" style="position:absolute;left:-9999px">Search tools</label><input id="q404" name="q" placeholder="Search calculators and tools" style="flex:1 1 240px;min-height:48px;border-radius:14px;border:1px solid #D5DBE7;padding:0 14px;font:inherit"><button style="min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#0B1220;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer">Search</button></form><p><a href="/">Go to the homepage</a></p>`).replace('<meta name="description" content="">','<meta name="description" content="Page not found."><meta name="robots" content="noindex">'));
 
 // ---------- 3. SEO + ads injection into every page ----------
 const adsHead = SITE.adsenseClient
