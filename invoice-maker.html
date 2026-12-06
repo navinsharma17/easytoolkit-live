@@ -64,7 +64,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .tpls{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
 .tp{flex:none;scroll-snap-align:start;width:128px;text-align:left;padding:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.8);font-size:13px;font-weight:700;transition:transform .2s var(--spring),box-shadow .2s,border-color .2s}
 .tp:hover{transform:translateY(-2px)}.tp[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,87,245,.16)}
-.tp i{display:block;height:58px;border-radius:8px;margin-bottom:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.th{display:block;aspect-ratio:100/130;border-radius:7px;background:#fff;box-shadow:0 8px 18px -8px rgba(15,30,70,.45),0 0 0 1px rgba(15,30,70,.1);margin-bottom:9px;overflow:hidden;transition:transform .25s var(--spring)}.th svg{display:block;width:100%;height:100%}.tp:hover .th{transform:translateY(-3px) rotate(-1deg)}.tp{width:124px!important}
 .tp small{display:block;font-weight:600;font-size:11px;margin-top:2px}
 .b-free{color:#047857}.b-pro{background:linear-gradient(100deg,#6236D9,#E8452F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .drow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -411,7 +411,19 @@ function trim(c){const x=c.getContext('2d'),{width:w,height:h}=c,d=x.getImageDat
  if(cc<a)return'';const o=document.createElement('canvas');o.width=cc-a+8;o.height=dd-b+8;o.getContext('2d').drawImage(c,a-4,b-4,o.width,o.height,0,0,o.width,o.height);return o.toDataURL('image/png')}
 document.addEventListener('toggle',e=>{if(e.target.id==='s_sign'&&e.target.open)initPad()},true);
 /* design */
-function renderDesign(){$('#tpls').innerHTML=TPL.map(([id,n,k,bg])=>`<button type="button" class="tp" data-t="${id}" aria-pressed="${D.tpl===id}"><i style="background:${bg}"></i>${n}<small class="${k==='pro'?'b-pro':'b-free'}">${k==='pro'?'Premium · Free':'Free'}</small></button>`).join('');
+const R=(x,y,w,h,f,rx=1.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
+function thumb(id,a){const g='#D5DCE9',d='#1F2937',m='#9CA3AF',L=(x,y,w,c=g,h=2.2)=>R(x,y,w,h,c,1.1);
+ const rows=(y,hd)=>hd+[0,8,16].map(k=>L(9,y+k+3,38,d,2.2)+L(52,y+k+3,8)+L(78,y+k+3,13,d,2.2)+R(9,y+k+8,82,.5,'#E5E9F2',0)).join('');
+ const biz=(c)=>R(9,10,9,9,c,2.2)+R(9,22,28,2.6,d,1.2)+L(9,27,36,m,1.8)+L(9,31,30,m,1.8);
+ const bill=(c)=>R(9,40,14,2,c,1)+L(9,45,30,d,2.4)+L(9,50,26,m,1.8);
+ const tot=(bg,fg)=>L(56,92,16,m,2)+L(80,92,11,d,2)+L(56,97,16,m,2)+L(80,97,11,d,2)+R(54,103,37,9,bg,2.5)+R(58,106,15,3,fg,1)+R(79,106,10,3,fg,1)+L(9,118,44)+L(9,123,34);
+ let s='';
+ if(id==='classic'){s=biz(a)+R(58,10,33,6.5,a,1.5)+L(65,20,26,m,1.8)+L(69,24,22,m,1.8)+bill(a)+R(60,38,31,14,a+'1f',3)+rows(62,L(9,58.5,16,m,1.8)+L(56,58.5,8,m,1.8)+L(78,58.5,13,m,1.8)+R(9,62,82,1,a,0))+tot(a+'22',d)}
+ else if(id==='modern'){s=R(0,0,100,26,a,0)+R(9,9,36,6.5,'#fff',1.5)+R(64,7,27,2,'#ffffffcc',1)+R(68,12,23,2,'#ffffffcc',1)+R(66,17,25,2,'#ffffffcc',1)+bill(a)+R(60,36,31,17,a+'1f',3)+rows(66,R(9,60,82,5.5,a+'26',0)+L(12,61.8,16,m,1.8)+L(56,61.8,8,m,1.8)+L(78,61.8,13,m,1.8))+tot(a+'22',d)}
+ else if(id==='minimal'){s=biz(d)+R(56,10,35,3.6,d,1.8)+L(66,18,25,m,1.8)+L(70,22,21,m,1.8)+bill('#94A3B8')+`<rect x="60.5" y="38.5" width="30" height="13" rx="3" fill="none" stroke="#CBD5E1"/>`+rows(62,L(9,58.5,16,m,1.8)+L(56,58.5,8,m,1.8)+L(78,58.5,13,m,1.8)+R(9,62,82,.7,'#CBD5E1',0))+tot('#fff',d).replace('<rect x="54" y="103" width="37" height="9" rx="2.5" fill="#fff"/>',R(54,103,37,.9,d,0))}
+ else{s=R(0,0,6,130,a,0)+biz(a).replace(/x="9"/g,'x="14"')+R(58,10,33,8,a,1.5)+L(65,21,26,m,1.8)+L(69,25,22,m,1.8)+R(14,40,14,2,a,1)+L(14,45,28,d,2.4)+L(14,50,24,m,1.8)+R(60,38,31,14,'#0F172A',3)+rows(62,R(12,57,79,6,a,0)+R(15,59.2,14,1.8,'#fff',.9)+R(56,59.2,8,1.8,'#fff',.9)+R(78,59.2,11,1.8,'#fff',.9))+tot(a,'#fff')}
+ return `<svg viewBox="0 0 100 130" aria-hidden="true"><rect width="100" height="130" fill="#fff"/>${s}</svg>`}
+function renderDesign(){$('#tpls').innerHTML=TPL.map(([id,n,k,bg])=>`<button type="button" class="tp" data-t="${id}" aria-pressed="${D.tpl===id}"><span class="th">${thumb(id,D.accent)}</span>${n}<small class="${k==='pro'?'b-pro':'b-free'}">${k==='pro'?'Premium · Free':'Free'}</small></button>`).join('');
  $('#sw').innerHTML=ACC.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Accent ${c}" aria-pressed="${D.accent===c}"></button>`).join('');
  $$('#fnt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===D.font));$('#paid').checked=D.paid}
 $('#tpls').onclick=e=>{const b=e.target.closest('[data-t]');if(b){D.tpl=b.dataset.t;renderDesign();changed()}};
