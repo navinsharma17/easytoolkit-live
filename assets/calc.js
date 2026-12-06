@@ -34,7 +34,7 @@ function build(){
   if(f.type==='select'){inner='<select id="'+id+'">'+f.opts.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(vals[f.id])?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'}
   else if(f.type==='area'){inner='<textarea id="'+id+'" rows="4" spellcheck="false">'+String(vals[f.id]).replace(/</g,'&lt;')+'</textarea>'}
   else if(f.type==='text'){inner='<input id="'+id+'" type="text" autocomplete="off" spellcheck="false" value="'+String(vals[f.id]).replace(/"/g,'&quot;')+'"'+(f.ph?' placeholder="'+f.ph+'"':'')+'>'}
-  else if(f.type==='date'){inner='<input id="'+id+'" type="date" value="'+vals[f.id]+'">'}
+  else if(f.type==='date'||f.type==='time'||f.type==='datetime'){inner='<input id="'+id+'" type="'+(f.type==='datetime'?'datetime-local':f.type)+'" value="'+vals[f.id]+'">'}
   else{
    var pre=f.type==='money'?'<span class="u l" data-sym>'+sym()+'</span>':'';
    var post=f.type==='pct'?'<span class="u">%</span>':(f.unit?'<span class="u">'+f.unit+'</span>':'');
@@ -56,7 +56,7 @@ function read(){
  C.fields.forEach(function(f){
   var w=els[f.id],i=$('#f-'+f.id),em=$('.em',w);
   if(f.show){w.style.display=f.show(vals)?'':'none'}
-  if(f.type==='select'||f.type==='area'||f.type==='date'||f.type==='text'||f.type==='time'){vals[f.id]=i.value;return}
+  if(f.type==='select'||f.type==='area'||f.type==='date'||f.type==='text'||f.type==='time'||f.type==='datetime'){vals[f.id]=i.value;return}
   var n=parse(i.value);vals[f.id]=n;var msg='';
   if(f.show&&!f.show(vals)){w.classList.remove('bad');em.style.display='none';return}
   if(isNaN(n)){msg=f.opt?'':'Enter a number'}

@@ -68,7 +68,7 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
     const html = `${head(c.title, c.desc, path, ld)}
 <body data-calc="${c.slug}">
 ${top}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="${CM.path}">${esc(CM.name).replace(/&/g, '&amp;')}</a> › ${esc(c.name)}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="${CM.path}">${esc(CM.name)}</a> › ${esc(c.name)}</nav>
 <h1>${esc(c.h1)}</h1><p class="lead">${esc(c.intro)}</p>
 <div class="grid"><section class="card" aria-label="Inputs"><h2 class="ct">Your numbers</h2><form id="form" onsubmit="return false" autocomplete="off"></form></section>
 <section class="card" aria-label="Results"><h2 class="ct">Your result</h2><div id="out" aria-live="polite"><noscript>This calculator needs JavaScript.</noscript></div></section></div>

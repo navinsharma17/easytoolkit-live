@@ -128,5 +128,78 @@ near('exponent', run('exponent-calculator', { b: 2, e: 10 }).raw.r, 1024);
 near('rng in range', (() => { const o = run('random-number-generator', { lo: 5, hi: 9, n: 50, t: 'int', u: 'yes', s: 'none', dp: 2 }).raw.out; return o.length === 50 && o.every(x => x >= 5 && x <= 9 && Number.isInteger(x)) ? 1 : 0; })(), 1);
 near('rng unique', (() => { const o = run('random-number-generator', { lo: 1, hi: 10, n: 10, t: 'int', u: 'no', s: 'asc', dp: 2 }).raw.out; return new Set(o).size === 10 ? 1 : 0; })(), 1);
 { const ev = (await import('../src/calcs/math.mjs')).evalExpr; near('eval precedence', ev('2+3*4'), 14); near('eval neg pow', ev('-2^2'), -4); near('eval sin deg', ev('sin(30)', true), 0.5); near('eval pct', ev('120×15%'), 18); near('eval fact', ev('5!'), 120); near('eval pi', ev('2pi'), 2 * Math.PI); near('eval right assoc', ev('2^3^2'), 512); near('eval sqrt', ev('√16+√(9)'), 7); near('eval mod', ev('17 mod 5'), 2); }
+// ---- date & time
+{ const a = run('age-calculator', { b: '1990-06-15', t: '2026-12-06' }).raw.a; near('age y', a.y, 36); near('age m', a.m, 5); near('age d', a.d, 21); }
+near('age days', run('age-calculator', { b: '2000-01-01', t: '2000-12-31' }).raw.days, 365);
+near('date add', run('date-calculator', { m: 'add', s: '2026-01-15', y: 0, mo: 3, w: 0, d: 10, bd: 'cal' }).raw.r.getTime(), Date.UTC(2026, 3, 25));
+near('date month clamp', run('date-calculator', { m: 'add', s: '2026-01-31', y: 0, mo: 1, w: 0, d: 0, bd: 'cal' }).raw.r.getTime(), Date.UTC(2026, 1, 28));
+near('date business days', run('date-calculator', { m: 'add', s: '2026-12-04', y: 0, mo: 0, w: 0, d: 1, bd: 'bus' }).raw.r.getTime(), Date.UTC(2026, 11, 7));
+near('date diff', run('date-calculator', { m: 'diff', s: '2026-01-01', e: '2026-12-25' }).raw.days, 358);
+near('day counter incl', run('day-counter', { s: '2026-01-01', e: '2026-01-10', inc: 'yes' }).raw.days, 10);
+near('weekday xmas 2026 (Friday=5)', run('day-of-the-week-calculator', { d: '2026-12-25' }).raw.wd, 5);
+near('weekday 2000-01-01 (Sat=6)', run('day-of-the-week-calculator', { d: '2000-01-01' }).raw.wd, 6);
+near('time add', run('time-calculator', { m: 'dur', e: '2:45 + 1h 30m - 0:20' }).raw.sec, 3 * 3600 + 55 * 60);
+near('time units', run('time-calculator', { m: 'dur', e: '1d 2h 30m' }).raw.sec, 95400);
+near('clock add', run('time-calculator', { m: 'clk', t: '22:30', op: '+', du: '3:45' }).raw.end % 86400, 2 * 3600 + 15 * 60);
+near('hours worked', run('hours-calculator', { s: '09:00', e: '17:30', br: 30, rate: 0 }).raw.h, 8);
+near('overnight', run('hours-calculator', { s: '22:00', e: '06:00', br: 0, rate: 0 }).raw.h, 8);
+near('time card total', run('time-card-calculator').raw.tot, 38.75);
+near('time card overtime', run('time-card-calculator', { wk: 35 }).raw.ot, 3.75);
+near('duration', run('time-duration-calculator', { a: '2026-01-01T08:00', b: '2026-01-03T17:45' }).raw.sec, 207900);
+near('tz NY to India', run('time-zone-calculator', { dt: '2026-12-06T09:00', from: 'America/New_York', to: 'Asia/Kolkata' }).raw.diff, 10.5);
+near('tz summer diff', run('time-zone-calculator', { dt: '2026-07-06T09:00', from: 'America/New_York', to: 'Asia/Kolkata' }).raw.diff, 9.5);
+near('tz instant', run('time-zone-calculator', { dt: '2026-12-06T09:00', from: 'America/New_York', to: 'UTC' }).raw.inst, Date.UTC(2026, 11, 6, 14, 0));
+near('sleep wake 7:00 6 cycles', run('sleep-calculator', { m: 'wake', t: '07:00', age: 'adult' }).raw.rows[0].t, 7 * 3600 - 9 * 3600 - 14 * 60);
+// ---- home
+near('concrete 10x10x4in', run('concrete-calculator', { s: 'slab', u: 'ft', l: 10, w: 10, di: 4, q: 1, waste: 0, price: 0 }).raw.yd, 1.2346, 0.001);
+near('concrete column', run('concrete-calculator', { s: 'col', u: 'ft', dia: 12, h: 4, q: 1, waste: 0, price: 0 }).raw.cf, Math.PI * 0.25 * 4, 0.001);
+near('concrete metric', run('concrete-calculator', { s: 'slab', u: 'm', l: 3, w: 3, dc: 10, q: 1, waste: 0, price: 0 }).raw.m3, 0.9, 0.01);
+near('sqft room', run('square-footage-calculator', { s: 'rect', u: 'ft', l: 14, w: 12, price: 0 }).raw.ft2, 168);
+near('sqft list', run('square-footage-calculator', { s: 'list', u: 'ft', rl: '10 x 10\n5x4', price: 0 }).raw.ft2, 120);
+near('stair steps', run('stair-calculator', { rise: 108, rh: 7.5, tread: 10, wd: 36 }).raw.n, 14);
+near('stair riser', run('stair-calculator', { rise: 108, rh: 7.5, tread: 10, wd: 36 }).raw.r, 7.714, 0.001);
+near('roof flat pitch 12/12 factor', run('roofing-calculator', { u: 'ft', l: 10, w: 10, ov: 0, p: '12', waste: 0, bund: 3, price: 0 }).raw.area, 100 * Math.SQRT2, 0.01);
+near('tile count', run('tile-calculator', { u: 'ft', l: 10, w: 10, tl: 12, tw: 12, g: 0, waste: 10, box: 0, price: 0 }).raw.need, 110);
+near('btu 200sqft', run('btu-calculator', { u: 'ft', l: 20, w: 10, ch: 8, sun: 'avg', ins: 'avg', occ: 2, kit: 'no', z: '4' }).raw.c, 4000);
+near('mulch 100sqft 3in', run('mulch-calculator', { u: 'ft', l: 20, w: 5, di: 3, bag: 2, price: 0, pyd: 0 }).raw.yd, 0.926, 0.001);
+near('gravel tons', run('gravel-calculator', { u: 'ft', l: 27, w: 10, di: 12, mat: '1.4', waste: 0, price: 0 }).raw.tons, 14, 0.01);
+// ---- science
+{ const o = run('ohms-law-calculator', { k: 'vi', V: 12, I: 2 }).raw; near('ohm R', o.R, 6); near('ohm P', o.P, 24); }
+near('ohm rp', run('ohms-law-calculator', { k: 'rp', R: 4, P: 100 }).raw.V, 20);
+near('voltage drop', run('voltage-drop-calculator', { mat: 'cu', awg: '10', ph: '1', V: 120, I: 20, L: 75, lu: 'ft', lim: 3 }).raw.d, 2.9967, 0.001);
+near('resistor 1k', run('resistor-calculator', { n: '4', b1: 'brown', b2: 'black', bm: 'red', bt: 'gold' }).raw.r, 1000);
+near('resistor 4.7k', run('resistor-calculator', { n: '4', b1: 'yellow', b2: 'violet', bm: 'red', bt: 'gold' }).raw.r, 4700);
+near('resistor 5 band', run('resistor-calculator', { n: '5', b1: 'brown', b2: 'black', b3: 'black', bm: 'orange', bt: 'brown' }).raw.r, 100000);
+near('electricity month', run('electricity-calculator', { w: 1500, h: 4, d: 30, p: 0.16, co2: 0.39 }).raw.mk, 180);
+near('density', run('density-calculator', { f: 'd', m: 500, mu: 'g', v: 200, vu: 'cm3' }).raw.d, 2500);
+near('mass steel 10 L', run('mass-calculator', { mat: '7850', v: 10, vu: 'L' }).raw.m, 78.5);
+near('weight earth', run('weight-calculator', { m: 70, mu: 'kg', b: 'Earth' }).raw.W, 686.4655, 0.001);
+near('speed', run('speed-calculator', { f: 's', d: 150, du: 'km', h: 2, mi: 30, se: 0 }).raw.ms, 150000 / 9000, 0.001);
+near('speed distance', run('speed-calculator', { f: 'd', s: 60, su: 'mph', du: 'mi', h: 5, mi: 0, se: 0 }).raw.dm, 300 * 1609.344, 0.1);
+near('MW glucose', run('molecular-weight-calculator', { f: 'C6H12O6', g: 0 }).raw.mass, 180.156, 0.01);
+near('MW water', run('molecular-weight-calculator', { f: 'H2O', g: 0 }).raw.mass, 18.015, 0.01);
+near('MW Ca(OH)2', run('molecular-weight-calculator', { f: 'Ca(OH)2', g: 0 }).raw.mass, 74.092, 0.01);
+near('MW hydrate', run('molecular-weight-calculator', { f: 'CuSO4·5H2O', g: 0 }).raw.mass, 249.677, 0.01);
+near('molarity', run('molarity-calculator', { m: 'mol', mw: 58.44, g: 5.844, vol: 100, vu: 'mL' }).raw.M, 1, 0.0001);
+near('dilution', run('molarity-calculator', { m: 'dil', c1: 12, c2: 1, v2: 250 }).raw.v1, 20.8333, 0.001);
+near('wind chill 20F 15mph', run('wind-chill-calculator', { u: 'us', t: 20, w: 15 }).raw.wcF, 6.2, 0.2);
+near('heat index 90F/70%', run('heat-index-calculator', { u: 'us', t: 90, rh: 70 }).raw.hi, 106, 1.5);
+near('dew point 75F/60%', run('dew-point-calculator', { m: 'dp', u: 'us', t: 75, rh: 60 }).raw.Td * 1.8 + 32, 60.1, 0.6);
+near('rh from dew point', run('dew-point-calculator', { m: 'rh', u: 'me', t: 20, d: 20 }).raw.RH, 100, 0.01);
+// ---- auto
+near('fuel cost us', run('fuel-cost-calculator', { u: 'us', d: 300, rt: '1', e: 30, p: 3.5, n: 1, fuel: 'g' }).raw.cost, 35, 0.01);
+near('fuel cost metric', run('fuel-cost-calculator', { u: 'me', d: 100, rt: '2', e: 8, p: 1.5, n: 1, fuel: 'g' }).raw.cost, 24, 0.01);
+near('mpg', run('gas-mileage-calculator', { u: 'us', a: 1000, b: 1300, f: 10, p: 0 }).raw.mpgUs, 30);
+near('mpg to L/100km', run('gas-mileage-calculator', { u: 'us', a: 1000, b: 1300, f: 10, p: 0 }).raw.l100, 7.84, 0.01);
+near('mpg uk', run('gas-mileage-calculator', { u: 'us', a: 1000, b: 1300, f: 10, p: 0 }).raw.mpgUk, 36.03, 0.05);
+near('irs 2026b business', run('mileage-calculator', { y: '26b', t: 'b', mi: 1000, cr: 0, pk: 0 }).raw.d, 760);
+near('irs 2026a business', run('mileage-calculator', { y: '26a', t: 'b', mi: 1000, cr: 0, pk: 0 }).raw.d, 725);
+near('irs charity', run('mileage-calculator', { y: '26b', t: 'c', mi: 1000, cr: 0, pk: 0 }).raw.d, 140);
+near('tire diameter 225/45R17', run('tire-size-calculator', { a: '225/45R17', b: '235/40R18', sp: 60 }).raw.A.dia, 24.972, 0.01);
+near('tire ratio', run('tire-size-calculator', { a: '225/45R17', b: '235/40R18', sp: 60 }).raw.ratio, 25.402 / 24.972, 0.01);
+near('hp torque', run('horsepower-calculator', { m: 'trq', t: 300, rpm: 5252 }).raw.hp, 300, 0.001);
+near('hp et', run('horsepower-calculator', { m: 'et', wt: 3400, et: 13.5 }).raw.hp, 3400 / Math.pow(13.5 / 5.825, 3), 0.01);
+near('hp whp', run('horsepower-calculator', { m: 'whp', w: 255, dl: '0.15' }).raw.hp, 300, 0.01);
+near('engine hp', run('engine-horsepower-calculator', { d: 2.0, du: 'L', rpm: 6000, b: '150' }).raw.hp, 150 * 122.0474882 * 6000 / 792000, 0.01);
 console.log(`\n${pass} passed, ${fail} failed, ${Object.keys(all).length} calculators`);
 process.exit(fail ? 1 : 0);
