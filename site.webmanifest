@@ -1,0 +1,20 @@
+{
+ "name": "Easytoolkit",
+ "short_name": "Easytoolkit",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#FBFCFF",
+ "theme_color": "#2457F5",
+ "icons": [
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

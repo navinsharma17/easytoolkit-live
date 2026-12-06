@@ -1,0 +1,167 @@
+// Easytoolkit static build. No dependencies. Run from the repo root: node tools/build.mjs
+// - builds index.html from src/tpl2.html + src/data2.js
+// - writes SEO tags, structured data, FAQ blocks and ad support into every page (idempotent)
+// - writes legal pages, sitemap.xml, robots.txt, ads.txt, site.webmanifest
+import fs from 'node:fs';
+import { SITE } from './site.config.mjs';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const read = f => fs.readFileSync(ROOT + f, 'utf8');
+const write = (f, s) => { fs.writeFileSync(ROOT + f, s); console.log('wrote', f); };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const today = new Date().toISOString().slice(0, 10);
+const abs = p => SITE.url.replace(/\/$/, '') + p;
+const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
+
+// ---------- page registry ----------
+const FAQ = {
+  'temp-mail': [
+    ['What is a temp email?', 'A temp email is a disposable address that works like a normal inbox for a short time. Use it to sign up, receive a one-time code or a verification link, and then let it delete itself.'],
+    ['Is Easytoolkit Temp Email really free?', 'Yes. It is 100% free for lifetime. There is no sign-up, no login and no limit on how many addresses you create.'],
+    ['How long does my temporary address last?', 'You choose 2, 10 or 30 minutes, or 1 hour. You can add time while it is open, up to 1 hour in total. When the timer ends, the address and its messages are deleted.'],
+    ['Can I receive OTP codes and verification links?', 'Yes. New emails appear within a few seconds. Codes are detected and shown large with a copy button, and verification links get their own button.'],
+    ['Should I use a temp email for banking?', 'No. Use your real email for banking, payments and any account you want to keep. A temp email is for sign-ups, trials and keeping spam out of your inbox.'],
+  ],
+  'resume-maker': [
+    ['Is this resume maker free?', 'Yes. Every template, including the premium designs, and every export is free for lifetime. No sign-up and no watermark.'],
+    ['Is the resume ATS-friendly?', 'Yes. The ATS Classic and ATS Modern templates use a single column and standard headings, and the PDF contains real selectable text that applicant tracking systems can read. The built-in ATS check shows what to improve.'],
+    ['Can I download my resume as PDF and Word?', 'Yes. Download a PDF for applying, or a Word (.docx) file if you want to edit it further.'],
+    ['Can I add a photo and signature?', 'Yes. Upload a photo, and draw or upload your signature for the declaration section. You can hide the photo when applying to companies that prefer resumes without one.'],
+    ['Where is my data stored?', 'Only in your own browser. Nothing is uploaded to our servers. Use Backup to save a copy of your resume data as a file.'],
+  ],
+};
+const PAGES = [
+  { file: 'index.html', path: '/', title: 'Easytoolkit: Free Online Calculators, Temp Email & Resume Maker', desc: '200+ free online calculators plus temp email, resume maker and invoice maker. 100% free for lifetime. No sign-up, no login, works on any device.', type: 'home', pri: '1.0' },
+  { file: 'temp-mail.html', path: '/temp-mail', title: 'Temp Email: Free Disposable Email Address That Auto-Deletes | Easytoolkit', desc: 'Get a free temporary email address instantly. Receive OTP codes and verification links in real time, then it deletes itself. No sign-up.', type: 'app', name: 'Temp Email', cat: 'UtilitiesApplication', faq: 'temp-mail', pri: '0.9' },
+  { file: 'resume-maker.html', path: '/resume-maker', title: 'Free ATS Resume Maker: Build & Download PDF or Word | Easytoolkit', desc: 'Create an ATS-friendly resume for free. Every section, photo and signature, 4 templates, live ATS score. Download PDF or Word. No sign-up.', type: 'app', name: 'Resume Maker', cat: 'BusinessApplication', faq: 'resume-maker', pri: '0.9' },
+  { file: 'temp-number.html', path: '/temp-number', title: 'Temp Number for OTP (Coming Soon) | Easytoolkit', desc: 'Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit.', type: 'app', name: 'Temp Number', cat: 'UtilitiesApplication', noindex: true },
+  { file: 'about.html', path: '/about', title: 'About Easytoolkit', desc: 'Easytoolkit is a free toolkit of online calculators and everyday tools. Free for lifetime, no sign-up, built for every device.', type: 'legal', pri: '0.3' },
+  { file: 'privacy.html', path: '/privacy', title: 'Privacy Policy | Easytoolkit', desc: 'How Easytoolkit handles your data, cookies and advertising.', type: 'legal', pri: '0.2' },
+  { file: 'terms.html', path: '/terms', title: 'Terms of Use | Easytoolkit', desc: 'The terms for using Easytoolkit and its free tools.', type: 'legal', pri: '0.2' },
+  { file: 'contact.html', path: '/contact', title: 'Contact Easytoolkit', desc: 'How to reach the Easytoolkit team with questions, ideas or bug reports.', type: 'legal', pri: '0.2' },
+];
+
+// ---------- 1. homepage from template ----------
+write('index.html', read('src/tpl2.html').replace('/*DATA*/', read('src/data2.js')));
+
+// ---------- 2. legal pages ----------
+const mail = SITE.contactEmail ? `<a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>` : 'our contact email, which will be listed here soon';
+const LEGAL = {
+  'about.html': ['About Easytoolkit', `
+<p>Easytoolkit is a free collection of online calculators and everyday tools: money, health, math, dates, home, science and more, plus a temp email, a resume maker and an invoice maker.</p>
+<h2>Our promise</h2><ul><li>100% free for lifetime. No paid plan hides the good parts.</li><li>No sign-up and no login, ever.</li><li>Fast, private and built to work on phones, tablets and computers, with keyboard and screen reader support.</li></ul>
+<h2>How we keep it free</h2><p>Easytoolkit may show a small number of clearly marked ads. Ads never block a tool, and every feature stays free for everyone.</p>
+<h2>Accuracy</h2><p>We test every calculator carefully, but results are estimates for general information. For financial, medical or legal decisions, please check with a qualified professional.</p>`],
+  'privacy.html': ['Privacy Policy', `
+<p>Last updated: ${today}</p>
+<p>Easytoolkit ("we") respects your privacy. This policy explains what happens to your data when you use ${esc(SITE.url.replace(/^https?:\/\//, ''))}.</p>
+<h2>No accounts</h2><p>We never ask you to sign up or log in, and we do not collect your name or contact details to use our tools.</p>
+<h2>Data that stays on your device</h2><p>Calculators run in your browser. The Resume Maker and Temp Email save your work in your browser's local storage so it is still there when you come back. You can clear it at any time from the tool or your browser settings.</p>
+<h2>Temp Email</h2><p>Temporary inboxes are provided by Guerrilla Mail. Emails sent to your temporary address are handled by that service under its own privacy terms, and the address is deleted when its timer ends.</p>
+<h2>Cookies and advertising</h2><p>We may use Google AdSense to show ads. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are asked for consent before personalised ads are shown. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
+<h2>Analytics</h2><p>We may use privacy-friendly, aggregated statistics to understand which tools are popular. These never identify you personally.</p>
+<h2>Children</h2><p>Easytoolkit is not directed at children under 13, and we do not knowingly collect their personal information.</p>
+<h2>Changes and contact</h2><p>We may update this policy and will change the date above when we do. Questions? Contact us at ${mail}.</p>`],
+  'terms.html': ['Terms of Use', `
+<p>Last updated: ${today}</p>
+<p>By using Easytoolkit you agree to these terms.</p>
+<h2>Free to use</h2><p>All tools are free for personal and commercial use. Please don't overload the site with automated requests or copy it as your own.</p>
+<h2>No professional advice</h2><p>Results are provided for general information only. They are not financial, medical, legal or tax advice. Check important decisions with a qualified professional.</p>
+<h2>Fair use of Temp Email</h2><p>Use temporary addresses only for lawful purposes, such as protecting your real inbox from spam. Do not use them for fraud, harassment, or to break another service's rules.</p>
+<h2>No warranty</h2><p>Tools are provided "as is". We work hard to keep them accurate and available, but we can't guarantee that they are error-free or always online, and we are not liable for losses from their use.</p>
+<h2>Changes</h2><p>We may update these terms. Continuing to use Easytoolkit means you accept the latest version. Contact: ${mail}.</p>`],
+  'contact.html': ['Contact us', `
+<p>We'd love to hear from you, whether it's a bug, an idea for a new calculator, or a correction.</p>
+<h2>Email</h2><p>Reach us at ${mail}. We read every message and usually reply within a few days.</p>
+<h2>Suggest a tool</h2><p>Tell us what you want to calculate and why. Popular requests are added first.</p>`],
+};
+const legalTpl = (h, body) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(h)}</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FBFCFF;color:#0B1220;font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 0 0,#C9D7FF,transparent 70%),radial-gradient(36vw 36vw at 100% 20%,#C2F3F6,transparent 70%)}
+.w{max-width:780px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 20px Sora,sans-serif;letter-spacing:-.03em}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:conic-gradient(from 200deg,#2457F5,#12B5C9,#7B5CFF,#2457F5);color:#fff}
+.logo b{background:linear-gradient(100deg,#2457F5,#12B5C9 45%,#7B5CFF 70%,#FF5B45);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:24px;padding:clamp(22px,4vw,44px);box-shadow:0 18px 40px -14px rgba(36,60,140,.2)}
+h1{font:800 clamp(30px,5vw,44px)/1.1 Sora,sans-serif;letter-spacing:-.03em;margin:0 0 14px}h2{font:700 20px Sora,sans-serif;margin:28px 0 6px}
+a{color:#2457F5}p,li{color:#2A3346}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14px;color:#4A566E}footer a{color:inherit}
+</style>
+</head>
+<body><div class="bg" aria-hidden="true"></div>
+<div class="w"><header><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a></header>
+<main><h1>${esc(h)}</h1>${body}</main>
+<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>
+</body>
+</html>
+`;
+for (const [f, [h, body]] of Object.entries(LEGAL)) write(f, legalTpl(h, body));
+
+// ---------- 3. SEO + ads injection into every page ----------
+const adsHead = SITE.adsenseClient
+  ? `<script>document.documentElement.classList.add('ads-on')</script>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>`
+  : '';
+const adsCss = `<style>.ad-slot{display:none}.ads-on .ad-slot{display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>`;
+const adsBody = SITE.adsenseClient
+  ? `<script>(function(){var c=${json(SITE.adsenseClient)};document.querySelectorAll('.ad-slot').forEach(function(s){var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.setAttribute('data-ad-client',c);if(s.dataset.adSlot)i.setAttribute('data-ad-slot',s.dataset.adSlot);i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');s.appendChild(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();</script>`
+  : '';
+const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id="faqH">Frequently asked questions</h2>${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+<style>.faq-seo{max-width:900px;margin:40px auto 10px;padding:0 max(4vw,16px)}.faq-seo h2{font:700 26px/1.2 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 14px}.faq-seo details{background:rgba(255,255,255,.75);border:1px solid rgba(15,30,70,.1);border-radius:16px;padding:0 18px;margin-bottom:8px}.faq-seo summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600}.faq-seo p{margin:0 0 16px;color:#4A566E}</style>`;
+
+for (const pg of PAGES) {
+  let h = read(pg.file);
+  const url = abs(pg.path);
+  const ld = [];
+  if (pg.type === 'home') {
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url, potentialAction: { '@type': 'SearchAction', target: abs('/?q={search_term_string}'), 'query-input': 'required name=search_term_string' } });
+    ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url, logo: abs('/assets/icon-512.png') });
+  }
+  if (pg.type === 'app') {
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: pg.name, url, applicationCategory: pg.cat, operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: pg.desc });
+    ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: pg.name, item: url }] });
+  }
+  if (pg.faq) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ[pg.faq].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
+  const seo = `<!--seo-->
+<link rel="canonical" href="${url}">
+<meta name="robots" content="${pg.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+<meta name="theme-color" content="#2457F5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
+<meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(pg.desc)}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${abs('/assets/og.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(pg.title)}"><meta name="twitter:description" content="${esc(pg.desc)}"><meta name="twitter:image" content="${abs('/assets/og.png')}">
+${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
+${adsCss}${adsHead ? '\n' + adsHead : ''}
+<!--/seo-->`;
+  h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(pg.title)}</title>`);
+  h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(pg.desc)}">`);
+  h = h.replace(/\n?<!--seo-->[\s\S]*?<!--\/seo-->/, '');
+  h = h.replace(/(<meta name="description" content="[^"]*">)/, `$1\n${seo}`);
+  // clean internal links
+  h = h.replace(/href="index\.html"/g, 'href="/"').replace(/href="([a-z-]+)\.html"/g, 'href="/$1"');
+  // FAQ block (visible, matches structured data)
+  h = h.replace(/\n?<!--faq-->[\s\S]*?<!--\/faq-->/, '');
+  if (pg.faq) h = h.replace(/(\n?<footer)/, `\n<!--faq-->${faqHtml(FAQ[pg.faq])}<!--/faq-->$1`);
+  // ad loader
+  h = h.replace(/\n?<!--adsjs-->[\s\S]*?<!--\/adsjs-->/, '');
+  if (adsBody) h = h.replace('</body>', `<!--adsjs-->${adsBody}<!--/adsjs-->\n</body>`);
+  write(pg.file, h);
+}
+
+// ---------- 4. sitemap, robots, ads.txt, manifest ----------
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter(p => !p.noindex).map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+write('ads.txt', SITE.adsenseClient ? `google.com, ${SITE.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n` : `# Add your AdSense line here after approval, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`);
+write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#FBFCFF', theme_color: '#2457F5', icons: [{ src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
+console.log('done');

@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Temp Number: Easytoolkit</title>
-<meta name="description" content="Free temporary phone numbers to receive OTP codes online. No sign-up.">
+<title>Temp Number for OTP (Coming Soon) | Easytoolkit</title>
+<meta name="description" content="Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit.">
+<!--seo-->
+<link rel="canonical" href="https://easytoolkit-live-9y6y.vercel.app/temp-number">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#2457F5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Easytoolkit"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Temp Number for OTP (Coming Soon) | Easytoolkit"><meta property="og:description" content="Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit."><meta property="og:url" content="https://easytoolkit-live-9y6y.vercel.app/temp-number">
+<meta property="og:image" content="https://easytoolkit-live-9y6y.vercel.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Temp Number for OTP (Coming Soon) | Easytoolkit"><meta name="twitter:description" content="Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit."><meta name="twitter:image" content="https://easytoolkit-live-9y6y.vercel.app/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Temp Number","url":"https://easytoolkit-live-9y6y.vercel.app/temp-number","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://easytoolkit-live-9y6y.vercel.app/"},{"@type":"ListItem","position":2,"name":"Temp Number","item":"https://easytoolkit-live-9y6y.vercel.app/temp-number"}]}</script>
+<style>.ad-slot{display:none}.ads-on .ad-slot{display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>
+<!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -127,16 +140,16 @@ footer a{color:var(--blue)}
 <symbol id="ph" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
 </svg>
 <div class="wrap">
-  <header><a class="logo" href="index.html"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="free">100% free · no sign-up</span></header>
+  <header><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="free">100% free · no sign-up</span></header>
   <main>
     <h1>Temp Number for OTP</h1>
     <p class="lede">Pick a free public number, use it on the site that asks for your phone, and watch the code arrive here. Keep your real number away from spam and scam calls.</p>
     <div class="warn" role="note"><b>Public numbers are shared.</b> Anyone can see messages sent to them, and messages disappear after <span id="ttlTxt">10 minutes</span>. Never use them for banking, payments or accounts you want to keep.</div>
 
     <section class="setup glass" id="setup" hidden>
-      <h2 style="font-size:20px">The number service isn’t connected yet</h2>
-      <p class="lede">This page is ready. It shows live numbers and messages as soon as the Easytoolkit SMS service is online. Please check back soon, or use <a href="temp-mail.html">Temp Email</a> for codes sent by email.</p>
-      <div class="row" style="margin-top:12px"><button class="btn" type="button" id="retry"><svg class="i"><use href="#rf"/></svg>Try again</button><span class="st err" id="setupSt"><i></i>Offline</span></div>
+      <h2 style="font-size:20px">Temp Number is coming soon</h2>
+      <p class="lede">We only launch tools that work every time. We’re still looking for a free source of public numbers that delivers codes reliably. Until then, use <a href="/temp-mail">Temp Email</a> for codes sent by email.</p>
+      <div class="row" style="margin-top:12px"><a class="btn pri" href="/temp-mail">Open Temp Email</a><span class="st wait"><i></i>Coming soon</span></div>
     </section>
 
     <div class="grid" id="live">
@@ -163,14 +176,14 @@ footer a{color:var(--blue)}
    GET  {API}/numbers                      -> [{id, number, country, countryCode}]
    GET  {API}/numbers/{id}/messages        -> [{id, from, text, receivedAt}]   (newest first)
    Set window.ETK_SMS_API before this script, or edit the default below. */
-const API=(window.ETK_SMS_API||'/api/sms').replace(/\/$/,''),TTL=10*60*1000,$=s=>document.querySelector(s);
+const API=(window.ETK_SMS_API||'').replace(/\/$/,''),TTL=10*60*1000,$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 let nums=[],country='',cur=null,seen=new Set(),poll=null;
 async function get(p){const r=await fetch(API+p,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error(r.status);return r.json()}
 const otp=t=>{const m=String(t).match(/\b(\d{4,8})\b/);return m?m[1]:null};
 const ago=d=>{const s=Math.round((Date.now()-new Date(d))/1000);return s<60?s+'s ago':Math.floor(s/60)+'m ago'};
-async function load(){try{nums=await get('/numbers');$('#setup').hidden=true;$('#live').hidden=false;const cs=[...new Set(nums.map(n=>n.country))];country=country&&cs.includes(country)?country:cs[0]||'';
+async function load(){if(!API){$('#live').hidden=true;$('#setup').hidden=false;return}try{nums=await get('/numbers');$('#setup').hidden=true;$('#live').hidden=false;const cs=[...new Set(nums.map(n=>n.country))];country=country&&cs.includes(country)?country:cs[0]||'';
     $('#ctry').innerHTML=cs.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===country}">${esc(c)}</button>`).join('');renderNums();$('#st').className='st';$('#st').innerHTML='<i></i>Live'}
   catch(e){$('#live').hidden=true;$('#setup').hidden=false}}
 function renderNums(){const ls=nums.filter(n=>n.country===country);$('#nEmpty').hidden=!!ls.length;
@@ -184,8 +197,8 @@ $('#ctry').onclick=e=>{const b=e.target.closest('[data-c]');if(b){country=b.data
 $('#nums').onclick=e=>{const b=e.target.closest('[data-id]');if(b)pick(b.dataset.id)};
 $('#feed').onclick=async e=>{const b=e.target.closest('[data-otp]');if(b){try{await navigator.clipboard.writeText(b.dataset.otp);toast('Code copied')}catch(_){toast('Select the code to copy it')}}};
 $('#cpN').onclick=async()=>{try{await navigator.clipboard.writeText(cur.number);toast('Number copied')}catch(_){toast('Select the number to copy it')}};
-$('#ref').onclick=()=>{msgs();toast('Refreshed')};$('#retry').onclick=load;
-load();setInterval(()=>{if(!cur)load()},60000);
+$('#ref').onclick=()=>{msgs();toast('Refreshed')};
+load();if(API)setInterval(()=>{if(!cur)load()},60000);
 }
 </script>
 </body>

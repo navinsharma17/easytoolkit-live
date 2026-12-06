@@ -455,6 +455,7 @@ dialog::backdrop{background:rgba(15,25,55,.3);backdrop-filter:blur(8px)}
   </div>
   <p class="sr">100% free for lifetime. No sign-up, no login, no credit card.</p>
 
+  <div class="ad-slot" data-ad-slot="" aria-label="Advertisement"></div>
   <section class="band" id="super" aria-labelledby="supT">
     <div class="wrap">
       <div class="center rv"><span class="tag glass"><b>New</b>Free super tools</span><h2 id="supT">More than calculators. <span class="gt">Still 100% free.</span></h2>
@@ -467,9 +468,9 @@ dialog::backdrop{background:rgba(15,25,55,.3);backdrop-filter:blur(8px)}
         </article>
 
         <article class="st w6 glass glow rv" style="--c:#E8452F" aria-labelledby="phT">
-          <div class="sth"><span class="chipic" style="--c:#E8452F"><svg class="i"><use href="#i-phone"/></svg></span><div><h3 id="phT">Temp Number for OTP</h3><p>Receive sign-up codes without sharing your own number.</p></div><span class="badge b-free">Free · No sign-up</span></div>
+          <div class="sth"><span class="chipic" style="--c:#E8452F"><svg class="i"><use href="#i-phone"/></svg></span><div><h3 id="phT">Temp Number for OTP</h3><p>Receive sign-up codes without sharing your own number.</p></div><span class="badge b-pro">Coming soon</span></div>
           <ol class="how"><li><b>Pick a public number</b><span>Choose a country and copy a free number.</span></li><li><b>Use it where you sign up</b><span>The SMS code shows up on the page in seconds.</span></li><li><b>Stay safe from spam calls</b><span>Your real number never leaves your phone.</span></li></ol>
-          <div class="acts"><a class="btn pri" href="temp-number.html">Open Temp Number <span aria-hidden="true">→</span></a></div>
+          <div class="acts"><a class="btn" href="temp-number.html">Coming soon: learn more</a></div>
         </article>
 
         <article class="st w5 glass glow rv" style="--c:#6D4AFF" aria-labelledby="rsT">
@@ -523,6 +524,7 @@ dialog::backdrop{background:rgba(15,25,55,.3);backdrop-filter:blur(8px)}
     </div>
   </section>
 
+  <div class="ad-slot" data-ad-slot="" aria-label="Advertisement"></div>
   <section class="band" id="popular" aria-labelledby="popT" style="padding-top:0">
     <div class="wrap">
       <div class="shead rv"><div><h2 id="popT">Most used every day</h2><p class="lede">The calculators people reach for most, one tap away.</p></div></div>
@@ -563,7 +565,7 @@ dialog::backdrop{background:rgba(15,25,55,.3);backdrop-filter:blur(8px)}
     <div class="fgrid" id="fgrid">
       <div><a class="logo" href="#main"><span class="mark"><svg class="i"><use href="#i-logo"/></svg></span><span>Easy<b>toolkit</b></span></a><p>Every tool you need, 100% free for lifetime. No sign-up, no login, nothing to install.</p></div>
     </div>
-    <div class="fbot"><span>© <span id="yr">2026</span> Easytoolkit. 100% free for lifetime.</span><span><a href="#free">About</a><a href="#faq">Privacy</a><a href="#top">Back to top ↑</a></span></div>
+    <div class="fbot"><span>© <span id="yr">2026</span> Easytoolkit. 100% free for lifetime.</span><span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="#top">Back to top ↑</a></span></div>
   </div>
 </footer>
 
@@ -603,13 +605,13 @@ $('#yr').textContent=new Date().getFullYear();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 async function copy(txt,label){try{await navigator.clipboard.writeText(txt);toast(`${label} copied: ${txt}`)}catch(e){toast('Copy is not available here. Select the text to copy it.')}}
-const SUPER={'Temp Email':'temp-mail.html','Temp Phone Number':'temp-number.html','Resume Maker':'resume-maker.html','Invoice Maker':'#ivT'};
+const SUPER={'Temp Email':'/temp-mail','Temp Phone Number':'/temp-number','Resume Maker':'/resume-maker','Invoice Maker':'#ivT'};
 
 /* recent + open */
 function renderRecent(){const r=store.get('etk-recent',[]).filter(n=>byName[n]),box=$('#recent');box.hidden=!r.length;
   box.innerHTML='<span>Your recent tools:</span>'+r.map(n=>`<button class="chip" type="button" data-tool="${esc(n)}">${esc(full(n))}</button>`).join('')}
 function openTool(n){const t=byName[n];if(!t)return;let r=store.get('etk-recent',[]).filter(x=>x!==n);r.unshift(n);store.set('etk-recent',r.slice(0,6));renderRecent();
-  if(SUPER[n]){if(SUPER[n].endsWith('.html')){location.href=SUPER[n];return}document.querySelector(SUPER[n]).closest('.st').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});toast(`Here's a live preview of ${n}.`);return}
+  if(SUPER[n]){if(SUPER[n].startsWith('/')){location.href=SUPER[n];return}document.querySelector(SUPER[n]).closest('.st').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});toast(`Here's a live preview of ${n}.`);return}
   toast(`${full(n)} is coming in the next build phase. Saved to your recent tools.`)}
 
 /* hero rotator */
@@ -728,6 +730,7 @@ function bindSearch(inp,list,opt){let items=[],act=0;
   return{render,choose:()=>choose(act)}}
 const q=$('#q'),hs=bindSearch(q,$('#qres'),{});
 $('#qgo').addEventListener('mousedown',e=>e.preventDefault());
+{const qp=new URLSearchParams(location.search).get('q');if(qp){q.value=qp.slice(0,80);setTimeout(()=>{q.focus();hs.render()},50)}}
 $('#qgo').onclick=()=>{if(q.value.trim()){hs.render();hs.choose()}else q.focus()};
 const pal=$('#pal'),pq=$('#pq'),ps=bindSearch(pq,$('#pres'),{emptyPop:true,done:()=>pal.close()});
 function openPal(){if(pal.open)return;pq.value='';pal.showModal();ps.render();pq.focus()}
