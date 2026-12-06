@@ -3,6 +3,7 @@
   <url><loc>https://easytoolkit.online/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
   <url><loc>https://easytoolkit.online/temp-mail</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://easytoolkit.online/resume-maker</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://easytoolkit.online/invoice-maker</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://easytoolkit.online/about</loc><lastmod>2026-12-06</lastmod><priority>0.3</priority></url>
   <url><loc>https://easytoolkit.online/privacy</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
   <url><loc>https://easytoolkit.online/terms</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
@@ -13,6 +14,18 @@
   <url><loc>https://easytoolkit.online/mileage-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/gas-mileage-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/tire-size-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/bra-size-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/unit-converter</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/dice-roller</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/gdp-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/golf-handicap-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/gpa-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/grade-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/height-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/love-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/roman-numeral-converter</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/shoe-size-conversion</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/tip-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/anorexic-bmi-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/army-body-fat-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/bac-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -184,6 +197,11 @@
   <url><loc>https://easytoolkit.online/salary-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/sales-tax-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/vat-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/base64-encode-decode</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/bandwidth-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/password-generator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/ip-subnet-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://easytoolkit.online/url-encode-decode</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/age-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/time-card-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://easytoolkit.online/date-calculator</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -201,4 +219,6 @@
   <url><loc>https://easytoolkit.online/home-calculators</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://easytoolkit.online/science-calculators</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://easytoolkit.online/auto-calculators</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://easytoolkit.online/developer-tools</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://easytoolkit.online/everyday-calculators</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
 </urlset>

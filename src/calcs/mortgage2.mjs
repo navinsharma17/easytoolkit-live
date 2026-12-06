@@ -204,7 +204,7 @@ export const RENTALP = {
 };
 
 export const UKMORT = {
-  slug: 'uk-mortgage-calculator', name: 'UK Mortgage Calculator', group: 'Mortgage & real estate', short: 'Repayment, interest-only and stamp duty', cur: 'GBP',
+  slug: 'uk-mortgage-calculator', inv: ['Mortgage (UK)'], name: 'UK Mortgage Calculator', group: 'Mortgage & real estate', short: 'Repayment, interest-only and stamp duty', cur: 'GBP',
   title: 'UK Mortgage Calculator with Stamp Duty (SDLT) | Easytoolkit',
   desc: 'Calculate UK mortgage repayments, interest-only payments and England stamp duty (SDLT) for standard, first-time and additional-home buyers.',
   keywords: ['UK mortgage calculator', 'stamp duty calculator', 'SDLT calculator', 'mortgage repayment calculator UK', 'first time buyer stamp duty'],

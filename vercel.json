@@ -23,7 +23,7 @@
     },
     {
       "source": "/tools/percentage-calculator",
-      "destination": "/percent-off-calculator",
+      "destination": "/percentage-calculator",
       "permanent": true
     },
     {
@@ -44,6 +44,86 @@
     {
       "source": "/tools/currency-converter",
       "destination": "/currency-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unit-converter",
+      "destination": "/unit-converter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bytes-data-storage-converter",
+      "destination": "/unit-converter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/number-base-converter",
+      "destination": "/binary-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/time-timezone-converter",
+      "destination": "/time-zone-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/timezone-world-clock-comparator",
+      "destination": "/time-zone-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/password-passphrase-generator",
+      "destination": "/password-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/random-string-secret-key",
+      "destination": "/password-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/age-date-difference-calculator",
+      "destination": "/age-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bmi-calorie-calculator",
+      "destination": "/bmi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/days-between-dates",
+      "destination": "/day-counter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/countdown-date-counter",
+      "destination": "/day-counter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/base64-encode-decode",
+      "destination": "/base64-encode-decode",
+      "permanent": true
+    },
+    {
+      "source": "/tools/url-encode-decode",
+      "destination": "/url-encode-decode",
+      "permanent": true
+    },
+    {
+      "source": "/tools/invoice-receipt-generator",
+      "destination": "/invoice-maker",
+      "permanent": true
+    },
+    {
+      "source": "/category/time-date-tools",
+      "destination": "/date-time-calculators",
+      "permanent": true
+    },
+    {
+      "source": "/category/developer-tools",
+      "destination": "/developer-tools",
       "permanent": true
     }
   ]

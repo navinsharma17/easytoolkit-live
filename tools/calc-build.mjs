@@ -24,6 +24,7 @@ export async function buildCalcs(ctx) {
   let bundle = '(function(){\n' + strip(fs.readFileSync(dir + 'lib.mjs', 'utf8')) + '\n' + strip(fs.readFileSync(dir + 'kit.mjs', 'utf8')) + '\n';
   for (const f of defFiles) bundle += strip(fs.readFileSync(dir + f, 'utf8')) + '\n';
   bundle += `window.ETK_CALCS=[${constNames.join(',')}].filter(function(x){return x&&x.slug});\n})();\n`;
+  try { new Function(bundle); } catch (e) { throw new Error('assets/calcs.js would not run in the browser: ' + e.message); }
   write('assets/calcs.js', bundle);
 
   const byGroup = {};

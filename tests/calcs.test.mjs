@@ -201,5 +201,64 @@ near('hp torque', run('horsepower-calculator', { m: 'trq', t: 300, rpm: 5252 }).
 near('hp et', run('horsepower-calculator', { m: 'et', wt: 3400, et: 13.5 }).raw.hp, 3400 / Math.pow(13.5 / 5.825, 3), 0.01);
 near('hp whp', run('horsepower-calculator', { m: 'whp', w: 255, dl: '0.15' }).raw.hp, 300, 0.01);
 near('engine hp', run('engine-horsepower-calculator', { d: 2.0, du: 'L', rpm: 6000, b: '150' }).raw.hp, 150 * 122.0474882 * 6000 / 792000, 0.01);
+// ---- tech
+{ const r = run('ip-subnet-calculator', { ip: '192.168.10.37', c: 24, sp: 0 }).raw; near('subnet net', r.net === '192.168.10.0' ? 1 : 0, 1); near('subnet bc', r.bc === '192.168.10.255' ? 1 : 0, 1); near('subnet hosts', r.usable, 254); near('mask', r.mask === '255.255.255.0' ? 1 : 0, 1); }
+near('subnet /26 mask', run('ip-subnet-calculator', { ip: '10.0.0.77', c: 26, sp: 0 }).raw.mask === '255.255.255.192' ? 1 : 0, 1);
+near('subnet /30 hosts', run('ip-subnet-calculator', { ip: '10.0.0.5', c: 30, sp: 0 }).raw.usable, 2);
+near('subnet /31', run('ip-subnet-calculator', { ip: '10.0.0.5', c: 31, sp: 0 }).raw.usable, 2);
+near('subnet split', run('ip-subnet-calculator', { ip: '192.168.1.0', c: 24, sp: 26 }).raw.net === '192.168.1.0' ? 1 : 0, 1);
+near('bad ip error', run('ip-subnet-calculator', { ip: '300.1.1.1', c: 24, sp: 0 }).error ? 1 : 0, 1);
+near('download 1GB @ 80Mbps', run('bandwidth-calculator', { m: 'time', sz: 1, su: 'GB', sp: 80, spu: 'Mbps', ov: 0, h: 0, mi: 0, se: 0 }).raw.sec, 100);
+near('speed needed', run('bandwidth-calculator', { m: 'speed', sz: 1, su: 'GB', sp: 0, spu: 'Mbps', ov: 0, h: 0, mi: 1, se: 40 }).raw.bps, 80e6);
+near('data transferred', run('bandwidth-calculator', { m: 'size', sz: 0, su: 'GB', sp: 8, spu: 'Mbps', ov: 0, h: 0, mi: 0, se: 10 }).raw.bits, 80e6);
+{ const r = run('password-generator', { len: 20, n: 10, up: '1', lo: '1', dg: '1', sy: '1', am: '0' }).raw; near('password count', r.out.length, 10); near('password len', r.out.every(p => p.length === 20) ? 1 : 0, 1); near('password classes', r.out.every(p => /[A-Z]/.test(p) && /[a-z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p)) ? 1 : 0, 1); near('entropy', r.bits, 20 * Math.log2(26 * 2 + 10 + 26), 0.001); }
+near('password digits only', run('password-generator', { len: 12, n: 1, up: '0', lo: '0', dg: '1', sy: '0', am: '0' }).raw.out[0].match(/^\d{12}$/) ? 1 : 0, 1);
+near('base64 enc', run('base64-encode-decode', { m: 'enc', u: '0', t: 'Hello, World!' }).raw.out === 'SGVsbG8sIFdvcmxkIQ==' ? 1 : 0, 1);
+near('base64 dec', run('base64-encode-decode', { m: 'dec', u: '0', t: 'SGVsbG8sIFdvcmxkIQ==' }).raw.out === 'Hello, World!' ? 1 : 0, 1);
+near('base64 utf8 roundtrip', (() => { const e = run('base64-encode-decode', { m: 'enc', u: '0', t: 'héllo 👋 日本' }).raw.out; return run('base64-encode-decode', { m: 'dec', u: '0', t: e }).raw.out === 'héllo 👋 日本' ? 1 : 0; })(), 1);
+near('base64 url-safe', run('base64-encode-decode', { m: 'enc', u: '1', t: '??>>' }).raw.out === 'Pz8-Pg' ? 1 : 0, 1);
+near('base64 invalid', run('base64-encode-decode', { m: 'dec', u: '0', t: '!!!' }).error ? 1 : 0, 1);
+near('url enc component', run('url-encode-decode', { m: 'enc', k: 'c', t: 'a b&c=d/é' }).raw.out === 'a%20b%26c%3Dd%2F%C3%A9' ? 1 : 0, 1);
+near('url enc whole', run('url-encode-decode', { m: 'enc', k: 'u', t: 'https://x.com/a b?q=é' }).raw.out === 'https://x.com/a%20b?q=%C3%A9' ? 1 : 0, 1);
+near('url dec', run('url-encode-decode', { m: 'dec', k: 'c', t: 'a%20b%26c+d' }).raw.out === 'a b&c d' ? 1 : 0, 1);
+near('url dec bad', run('url-encode-decode', { m: 'dec', k: 'c', t: '%E0%A4%A' }).error ? 1 : 0, 1);
+// ---- everyday
+near('convert ft to m', run('unit-converter', { c: 'length', x: 10, f_length: 'ft', t_length: 'm' }).raw.r, 3.048);
+near('convert F to C', run('unit-converter', { c: 'temp', x: 212, f_temp: 'f', t_temp: 'c' }).raw.r, 100);
+near('convert C to K', run('unit-converter', { c: 'temp', x: 0, f_temp: 'c', t_temp: 'k' }).raw.r, 273.15);
+near('convert lb to kg', run('unit-converter', { c: 'mass', x: 150, f_mass: 'lb', t_mass: 'kg' }).raw.r, 68.0389, 0.001);
+near('convert gal to L', run('unit-converter', { c: 'volume', x: 1, f_volume: 'gal', t_volume: 'l' }).raw.r, 3.785412, 0.0001);
+near('convert mpg to l/100', run('unit-converter', { c: 'fuel', x: 30, f_fuel: 'mpg', t_fuel: 'l100' }).raw.r, 7.8405, 0.001);
+near('convert GB to MB', run('unit-converter', { c: 'data', x: 1, f_data: 'GB', t_data: 'MB' }).raw.r, 1000);
+near('convert mph to km/h', run('unit-converter', { c: 'speed', x: 60, f_speed: 'mph', t_speed: 'kmh' }).raw.r, 96.5606, 0.001);
+near('convert hp to kW', run('unit-converter', { c: 'power', x: 100, f_power: 'hp', t_power: 'kw' }).raw.r, 74.5700, 0.001);
+{ const r = run('tip-calculator', { b: 100, t: 20, n: 4, r: 'none' }).raw; near('tip', r.tip, 20); near('tip total', r.tot, 120); near('tip pp', r.pp, 30); }
+near('tip round', run('tip-calculator', { b: 85.5, t: 18, n: 1, r: 'tot' }).raw.tot, 101);
+near('roman 2026', run('roman-numeral-converter', { x: '2026' }).raw.r === 'MMXXVI' ? 1 : 0, 1);
+near('roman 1994', run('roman-numeral-converter', { x: '1994' }).raw.r === 'MCMXCIV' ? 1 : 0, 1);
+near('roman parse', run('roman-numeral-converter', { x: 'MCMXCIV' }).raw.n, 1994);
+near('roman invalid', run('roman-numeral-converter', { x: 'IIII' }).error ? 1 : 0, 1);
+near('gdp', run('gdp-calculator', { c: 100, i: 20, g: 30, x: 15, m: 20, pop: 0, prev: 0, defl: 100 }).raw.gdp, 145);
+near('gdp real', run('gdp-calculator', { c: 100, i: 20, g: 30, x: 15, m: 20, pop: 0, prev: 0, defl: 110 }).raw.real, 145 / 1.1, 0.001);
+near('gpa', run('gpa-calculator', { c: 'Math, A, 4\nBio, B, 4\nArt, A-, 2', pg: 0, pc: 0 }).raw.ugpa, (4 * 4 + 3 * 4 + 3.7 * 2) / 10, 0.001);
+near('gpa weighted', run('gpa-calculator', { c: 'Calc, A, 3, AP\nEng, B, 3', pg: 0, pc: 0 }).raw.gpa, (5 * 3 + 3 * 3) / 6, 0.001);
+near('gpa cumulative', run('gpa-calculator', { c: 'Math, A, 4', pg: 3.0, pc: 60 }).raw.cum, (16 + 180) / 64, 0.001);
+near('weighted grade', run('grade-calculator', { m: 'w', a: 'HW, 90, 50\nExam, 70, 50' }).raw.g, 80);
+near('final needed', run('grade-calculator', { m: 'f', cur: 80, fw: 25, tg: 85 }).raw.need, 100);
+near('final needed 2', run('grade-calculator', { m: 'f', cur: 84, fw: 30, tg: 90 }).raw.need, (90 - 84 * 0.7) / 0.3, 0.001);
+near('height boy', run('height-calculator', { sx: 'b', u: 'me', fc: 180, mc: 165, h2: 0 }).raw.est, (180 + 165 + 13) / 2);
+near('height girl', run('height-calculator', { sx: 'g', u: 'me', fc: 180, mc: 165, h2: 0 }).raw.est, (180 + 165 - 13) / 2);
+near('shoe US 9 to cm', run('shoe-size-conversion', { sys: 'usm', x: 9 }).raw.cm, (9 + 22) / 3 * 2.54, 0.01);
+near('shoe women 8 = men 6.5', run('shoe-size-conversion', { sys: 'usw', x: 8 }).raw.usm, 6.5, 0.01);
+near('shoe men 9 = women 10.5', run('shoe-size-conversion', { sys: 'usm', x: 9 }).raw.usw, 10.5, 0.01);
+near('shoe EU 42', Math.round(run('shoe-size-conversion', { sys: 'usm', x: 9 }).raw.eu), 42);
+{ const r = run('bra-size-calculator', { u: 'in', ub: 30, bu: 35 }).raw; near('bra band', r.band, 30); near('bra cup', r.us === 'DD/E' ? 1 : 0, 1); near('bra eu', r.eu, 65); }
+near('bra 34C', run('bra-size-calculator', { u: 'in', ub: 34, bu: 37 }).raw.us === 'C' ? 1 : 0, 1);
+{ const r = run('golf-handicap-calculator', { r: '88, 71.2, 128\n91, 71.2, 128\n85, 69.8, 122\n94, 72.4, 135\n87, 70.5, 124\n90, 71.8, 130\n84, 70.1, 120\n92, 72.0, 131', par: 72, cr: 71.5, sl: 126 }).raw; near('golf diffs count', r.diffs.length, 8); near('golf best 2', r.k, 2); near('golf index', r.idx, 14.0, 0.5); }
+near('golf diff calc', run('golf-handicap-calculator', { r: '90, 72, 113\n90, 72, 113\n90, 72, 113\n90, 72, 113\n90, 72, 113', par: 0, cr: 0, sl: 0 }).raw.diffs[0], 18);
+{ const r = run('dice-roller', { n: 3, s: '6', cs: 30, mod: 2, adv: 'n' }).raw; near('dice count', r.rolls.length, 3); near('dice range', r.rolls.every(x => x >= 1 && x <= 6) ? 1 : 0, 1); near('dice total', r.tot, r.rolls.reduce((a, b) => a + b, 0) + 2); }
+near('dice adv', (() => { const r = run('dice-roller', { n: 1, s: '20', cs: 30, mod: 0, adv: 'a' }).raw; return r.tot >= Math.max(...r.alt) ? 1 : 0; })(), 1);
+near('love deterministic', run('love-calculator', { a: 'Romeo', b: 'Juliet' }).raw.pct === run('love-calculator', { a: 'juliet', b: ' Romeo ' }).raw.pct ? 1 : 0, 1);
+near('love range', (() => { const p = run('love-calculator', { a: 'a', b: 'b' }).raw.pct; return p >= 40 && p <= 100 ? 1 : 0; })(), 1);
 console.log(`\n${pass} passed, ${fail} failed, ${Object.keys(all).length} calculators`);
 process.exit(fail ? 1 : 0);
