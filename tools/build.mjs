@@ -196,8 +196,11 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
   write(pg.file, h);
 }
 
+import { buildBlog } from './blog.mjs';
+const BLOG = buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT });
+
 // ---------- 4. sitemap, robots, ads.txt, manifest ----------
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages, ...BLOG.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 write('ads.txt', SITE.adsenseClient ? `google.com, ${SITE.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n` : `# Add your AdSense line here after approval, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`);
 write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#000103', theme_color: '#000103', icons: [{ src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));

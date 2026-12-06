@@ -1,0 +1,208 @@
+// Blog posts. Each post is a static, dark page in the Temp Email page's look, with Article + FAQ + Breadcrumb JSON-LD.
+// Called from build.mjs. Add a post by pushing another object into POSTS.
+import fs from 'node:fs';
+export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT }) {
+  fs.mkdirSync(ROOT + 'blog', { recursive: true });
+
+  const POSTS = [{
+    slug: 'what-is-temp-email',
+    title: 'What Is a Temp Email? How It Works, When to Use It and When Not To (2026 Guide)',
+    h1: 'What is a temp email, and how do you use one safely?',
+    desc: 'A plain-English guide to temporary email: how a disposable inbox works, 7 good uses, 5 times not to use one, and how to receive an OTP code in under a minute. Free, no sign-up.',
+    keywords: 'temp email, temporary email, disposable email, 10 minute email, temp mail for OTP, fake email address, burner email',
+    published: '2026-12-06',
+    read: '7 min read',
+    lede: 'A temp email is a real inbox that you do not have to keep. You get an address in one click, receive the message you need, then the address deletes itself. Here is how it works, what it is good for, and where it can bite you.',
+    toc: [['what-it-is', 'What a temp email is'], ['how-it-works', 'How it works'], ['uses', '7 good uses'], ['avoid', '5 times not to use one'], ['steps', 'Get an OTP in under a minute'], ['vs', 'Temp email vs alias vs real inbox'], ['safety', 'Is it safe?'], ['faq', 'FAQ']],
+    body: `
+<h2 id="what-it-is">What a temp email is</h2>
+<p>A <strong>temporary email address</strong> (also called a disposable, throwaway or burner email) is an inbox that exists for a short time. You do not sign up, choose a password or prove who you are. A random address appears, any mail sent to it shows up on screen, and after a set time the address and its messages are deleted.</p>
+<p>It solves one problem: lots of websites ask for your email before they let you in, then fill your real inbox with marketing. A temp email lets you hand over an address that is real enough to receive a code or a link, without giving away the one you actually use.</p>
+
+<h2 id="how-it-works">How a temp email works</h2>
+<ol class="steps">
+<li><strong>The service owns the mailbox.</strong> It runs mail servers for a pool of domains. When you ask for an address, it reserves a random name on one of those domains.</li>
+<li><strong>Anything sent there lands in a public-facing inbox.</strong> A website sends its confirmation mail to your temp address like it would to any other. The service receives it and shows it to you, usually within seconds.</li>
+<li><strong>A timer ends it.</strong> When the time is up, the address stops working and the messages are removed. On Easytoolkit you choose 2, 10 or 30 minutes, or 1 hour.</li>
+</ol>
+<p>Because the address belongs to the service and not to you, <em>anyone who knows the exact address could in principle read what arrives there</em>. That one fact decides when a temp email is a good idea and when it is not.</p>
+<div class="cta"><div><b>Try it now</b><span>Get a working address in one click. No account, no limit on how many you make.</span></div><a class="btn pri" href="/temp-mail">Open Temp Email <span aria-hidden="true">↗</span></a></div>
+
+<h2 id="uses">7 good uses for a temp email</h2>
+<div class="grid2">
+<div class="pc ok"><b>1. Sign-ups you will use once</b><p>Download a PDF, read a gated article or join a one-off giveaway without handing over your real address.</p></div>
+<div class="pc ok"><b>2. Receiving an OTP or verification code</b><p>When a site just needs to confirm that an email exists, a temp inbox shows the code the moment it arrives.</p></div>
+<div class="pc ok"><b>3. Free trials</b><p>Try a tool for a week without the follow-up "we miss you" emails for the next year.</p></div>
+<div class="pc ok"><b>4. Testing your own app</b><p>Developers and testers can check a sign-up flow, a welcome mail or a password reset without creating dozens of real mailboxes.</p></div>
+<div class="pc ok"><b>5. Wi-Fi and public portals</b><p>Hotel, airport and cafe portals often demand an email before they let you online.</p></div>
+<div class="pc ok"><b>6. Comparing prices and offers</b><p>Some shops show a first-order code only after you give an email. Grab it, skip the list.</p></div>
+<div class="pc ok"><b>7. Keeping spam out</b><p>Use a temp address on sites you do not trust, so a data leak there never reaches your real inbox.</p></div>
+</div>
+
+<h2 id="avoid">5 times not to use a temp email</h2>
+<div class="grid2">
+<div class="pc no"><b>Banking, payments and tax</b><p>If you can lose access, you can lose money. Use your real, secured email.</p></div>
+<div class="pc no"><b>Accounts you want to keep</b><p>When the address expires, so does your way to reset the password. Games, shops with order history and social accounts need a permanent address.</p></div>
+<div class="pc no"><b>Anything with personal or private data</b><p>Medical portals, legal documents and work accounts should never go to a shared-style inbox.</p></div>
+<div class="pc no"><b>Government, school and employer forms</b><p>These often email you later. A deleted address means missed notices.</p></div>
+<div class="pc no"><b>Anything that needs a refund or warranty later</b><p>The receipt and order mail would be gone when you need it. Keep those on a real address.</p></div>
+</div>
+<p class="note">Rule of thumb: <strong>if you will need to get back in next month, do not use a temp email.</strong> If you only need to get in once, it is a great fit.</p>
+
+<h2 id="steps">How to get an OTP code in under a minute</h2>
+<ol class="steps">
+<li><strong>Open <a href="/temp-mail">Easytoolkit Temp Email</a>.</strong> Your address is created automatically and shown at the top. Press <em>Copy</em>.</li>
+<li><strong>Paste it into the sign-up form</strong> on the website that wants a code, then press its "send code" button.</li>
+<li><strong>Watch the inbox.</strong> New mail appears within a few seconds. Codes are picked out and shown large with a copy button, and verification links get their own button.</li>
+<li><strong>Need more time?</strong> Press <em>+10 min</em>. You can extend up to 1 hour in total.</li>
+<li><strong>Done?</strong> Press <em>Delete now</em>, or just close the tab and let the timer finish.</li>
+</ol>
+<p>If the code does not arrive in a minute, press <em>Refresh</em>, then ask the site to resend it once. Some sites block known throwaway domains. In that case, try a new address, or use a different kind of address (see the next section).</p>
+
+<h2 id="vs">Temp email vs email alias vs your real inbox</h2>
+<div class="tw"><table>
+<thead><tr><th>&nbsp;</th><th>Temp email</th><th>Email alias</th><th>Real inbox</th></tr></thead>
+<tbody>
+<tr><th scope="row">Setup</th><td>One click, no account</td><td>Needs an email provider or alias service</td><td>Already have it</td></tr>
+<tr><th scope="row">Lasts</th><td>Minutes to an hour</td><td>Until you turn it off</td><td>Years</td></tr>
+<tr><th scope="row">Can you reset a password later?</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Privacy from the site</th><td>High</td><td>High</td><td>Low</td></tr>
+<tr><th scope="row">Best for</th><td>One-time codes and trials</td><td>Accounts you keep but do not trust</td><td>Banking, work, anything important</td></tr>
+</tbody></table></div>
+<p>Aliases are the right answer when you want to keep an account long term. A temp email is the right answer when you do not.</p>
+
+<h2 id="safety">Is a temp email safe?</h2>
+<p>It is safe for the job it is made for: receiving something once, from a site you do not care about. It is <strong>not</strong> a place to keep anything private. Follow these habits:</p>
+<ul class="ticks">
+<li>Never send or receive passwords, bank details, ID scans or private documents through it.</li>
+<li>Treat every message as public. Do not use a temp address for an account you cannot afford to lose.</li>
+<li>Do not click links in mail you were not expecting, even in a disposable inbox.</li>
+<li>Pick a short timer. A 10 minute address that is gone is safer than a 1 hour one that is not needed.</li>
+</ul>
+<p>It is legal to use a temp email to protect your privacy. It is not a way to dodge a site's rules, abuse free trials at scale or sign up under someone else's name.</p>
+
+<h2 id="faq">Temp email FAQ</h2>
+<div class="faqs">${'${FAQ}'}</div>
+
+<div class="cta"><div><b>Ready to try it?</b><span>100% free for lifetime. No sign-up, no ads in the way, works on your phone.</span></div><a class="btn pri" href="/temp-mail">Get a temp email <span aria-hidden="true">↗</span></a></div>`,
+    faq: [
+      ['What is a temp email?', 'A temp email is a disposable address that works like a normal inbox for a short time. You use it to receive a code or a verification link, then it deletes itself.'],
+      ['Is temp email free?', 'Yes. Easytoolkit Temp Email is 100% free for lifetime, needs no sign-up and has no limit on how many addresses you create.'],
+      ['How long does a temp email last?', 'On Easytoolkit you choose 2, 10 or 30 minutes, or 1 hour. You can add time while the inbox is open, up to 1 hour in total. After that the address and its messages are deleted.'],
+      ['Can I receive an OTP code with a temp email?', 'Yes, as long as the site accepts the address. New mail appears within a few seconds and codes are shown large with a copy button. A few sites block known disposable domains.'],
+      ['Can I use a temp email for Facebook, Instagram or Google?', 'You can use one to look around, but do not use it for accounts you want to keep. When the address expires you lose the ability to reset the password, and big platforms often block disposable domains.'],
+      ['Is a temp email anonymous?', 'It hides your real address from the site, but it is not a full privacy tool. Your connection can still be seen, and anyone who knows the exact address could read its mail. Never use it for anything private.'],
+      ['What is the difference between a temp email and an alias?', 'A temp email disappears after a short time and cannot be used to recover an account later. An alias keeps forwarding to your real inbox until you switch it off, so it suits accounts you keep.'],
+      ['Why did the website say my email is not allowed?', 'Some websites keep a block list of disposable email domains. Try a new address, wait a minute and retry, or use an email alias instead.'],
+    ],
+    related: [['/temp-mail', 'Temp Email', 'Free disposable inbox that deletes itself'], ['/resume-maker', 'Resume Maker', 'ATS-friendly resume in PDF or Word'], ['/invoice-maker', 'Invoice Maker', 'Invoices, quotes and receipts with PDF download'], ['/password-generator', 'Password Generator', 'Strong random passwords, made in your browser']],
+  }];
+
+  const css = `
+:root{--ink:#fff;--mut:rgba(255,255,255,.72)}
+.art{max-width:760px;margin:0 auto;padding:6px max(4vw,22px) 0}
+.crumb{font-size:14px;color:var(--mut);margin:18px 0 6px}.crumb a{color:#7DBBFF;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.art h1{font:500 clamp(30px,5vw,48px)/1.08 Inter,sans-serif;letter-spacing:-.04em;margin:10px 0 14px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.74));-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin:0 0 20px}.meta span+span::before{content:"·";margin-right:14px;opacity:.6}@media(max-width:600px){.meta span+span::before{display:none}}
+.lede{font-size:clamp(18px,2.2vw,20px);line-height:1.6;color:rgba(255,255,255,.86);margin:0 0 24px}
+.toc{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.toc b{display:block;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px}@media(max-width:600px){.toc ol{columns:1}}
+.toc li{padding:3px 0}.art .toc a{color:#fff;text-decoration:none}.art .toc a:hover{color:#7DBBFF}
+.art h2{font:500 clamp(24px,3.4vw,30px)/1.2 Inter,sans-serif;letter-spacing:-.03em;margin:46px 0 14px;scroll-margin-top:20px}
+.art p,.art li{font-size:17px;line-height:1.75;color:rgba(255,255,255,.8)}.art p{margin:0 0 16px}
+.art strong{color:#fff;font-weight:500}.art a{color:#6FB6FF}
+.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:12px;margin:0 0 18px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:500 14px Outfit,Inter,sans-serif;background:linear-gradient(180deg,#0569FF,#36A4FF);color:#fff}
+.ticks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}.ticks li{position:relative;padding-left:30px}.ticks li::before{content:"✓";position:absolute;left:0;color:#2BD98A;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pc{border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.pc b{display:block;font-weight:500;font-size:16.5px;color:#fff;margin-bottom:4px}.pc p{margin:0;font-size:15px;line-height:1.6;color:var(--mut)}
+.pc.ok{border-color:rgba(54,164,255,.28);background:linear-gradient(180deg,rgba(5,105,255,.12),rgba(255,255,255,.02))}
+.pc.no{border-color:rgba(255,130,120,.28);background:linear-gradient(180deg,rgba(255,90,80,.09),rgba(255,255,255,.02))}
+.note{border-left:3px solid #36A4FF;background:rgba(5,105,255,.1);border-radius:0 14px 14px 0;padding:14px 18px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:30px 0;padding:20px 22px;border-radius:20px;border:1px solid rgba(54,164,255,.35);background:radial-gradient(80% 160% at 0 0,rgba(5,105,255,.35),transparent 70%),rgba(255,255,255,.03)}
+.cta b{display:block;font-weight:500;font-size:19px}.cta span{color:var(--mut);font-size:15px}.cta>div{flex:1 1 260px}
+.tw{overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:16px;margin:0 0 16px}
+.tw table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}.tw th,.tw td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;color:rgba(255,255,255,.8)}
+.tw thead th{background:#0b1424;color:#fff;font-weight:500}.tw tbody th{color:#fff;font-weight:500}.tw tr:last-child>*{border-bottom:0}
+.faqs details{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.035);margin-bottom:10px;padding:2px 18px}.faqs details[open]{border-color:rgba(54,164,255,.35)}
+.faqs summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;font-size:16.5px;list-style:none}.faqs summary::-webkit-details-marker{display:none}.faqs summary::after{content:"+";color:#36A4FF;font-size:22px;transition:transform .25s}.faqs details[open] summary::after{transform:rotate(45deg)}
+.faqs p{margin:0 0 16px;font-size:16px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 10px}
+.rel a{display:block;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);text-decoration:none;color:#fff;font-weight:500;transition:.15s}.rel a:hover{border-color:rgba(54,164,255,.45);background:rgba(5,105,255,.1);transform:translateY(-2px)}.rel small{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
+.by{margin:36px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--mut)}
+header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}footer{max-width:1180px;margin:30px auto 0;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}
+`;
+
+  const out = [];
+  for (const p of POSTS) {
+    const path = '/blog/' + p.slug;
+    const faq = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+    const body = p.body.replace('${FAQ}', faq);
+    const ld = [
+      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: today, inLanguage: 'en', mainEntityOfPage: abs(path), image: abs('/assets/og.png'), keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Temp Email', item: abs('/temp-mail') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ];
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${abs(path)}">
+<meta name="theme-color" content="#000103">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
+<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${abs(path)}">
+<meta property="og:image" content="${abs('/assets/og.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${today}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${abs('/assets/og.png')}">
+${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000103;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.11)}*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,22px)}
+header{display:flex;align-items:center;gap:12px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font:600 19px Inter,sans-serif;letter-spacing:-.03em}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px 0 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 14px Inter,sans-serif;text-decoration:none;color:#fff;white-space:nowrap}.back:hover{background:rgba(255,255,255,.1)}.hbk{display:flex;align-items:center;gap:12px}
+.free{margin-left:auto;font-weight:500;font-size:13px;color:#fff;padding:9px 14px;border-radius:99px;background:linear-gradient(180deg,#0569FF,#36A4FF)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);color:#fff;text-decoration:none!important;font-weight:500;font-size:15px;white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14px;color:var(--mut)}footer a{color:inherit}footer a:hover{color:#fff}
+@media(max-width:420px){.free{display:none}.back span{display:none}.back{padding:0 12px}}
+${css}
+</style>
+<link rel="stylesheet" href="/assets/dark.css">
+${adsCss}${adsHead ? '\n' + adsHead : ''}
+</head>
+<body><div class="aur" aria-hidden="true"></div>
+<header><div class="hbk"><a class="back" href="/temp-mail" aria-label="Back to Temp Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Temp Email</span></a><a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div><span class="free">100% free · no sign-up</span></header>
+<main class="art">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/temp-mail">Temp Email</a> › Guide</nav>
+<article>
+<h1>${esc(p.h1)}</h1>
+<p class="meta"><span>By the Easytoolkit team</span><span>Updated <time datetime="${today}">${new Date(today).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
+<p class="lede">${esc(p.lede)}</p>
+<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
+${body}
+<h2>More free tools</h2>
+<div class="rel">${p.related.map(([u, n, d]) => `<a href="${u}">${esc(n)}<small>${esc(d)}</small></a>`).join('')}</div>
+<p class="by">Written by the Easytoolkit team. This guide is general information. Temp email is not suitable for banking or private data.</p>
+</article>
+</main>
+<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer>
+${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
+</body>
+</html>
+`;
+    write('blog/' + p.slug + '.html', html);
+    out.push({ path, pri: '0.8' });
+  }
+  return { pages: out, posts: POSTS };
+}
