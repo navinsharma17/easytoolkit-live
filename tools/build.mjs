@@ -118,7 +118,7 @@ input,button{font:inherit}:focus-visible{outline:2px solid #36A4FF;outline-offse
 <body><div class="bg" aria-hidden="true"></div>
 <div class="w"><header><div class="hbk"><a class="back" href="/" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div></header>
 <main><h1>${esc(h)}</h1>${body}</main>
-<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>
+<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></footer></div>
 </body>
 </html>
 `;
@@ -201,6 +201,22 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
 import { buildBlog } from './blog.mjs';
 import { calcPosts } from './blog-calc.mjs';
 const BLOG = await buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extra: async ({ ico }) => { const r = await calcPosts({ ROOT, esc, today, write, ico }); for (const m of r.problems) console.warn('blog:', m); return r.posts; } });
+
+// ---------- 3b. visitor sitemap page (/sitemap) ----------
+{
+  const guideOf = new Set(BLOG.posts.map(p => p.slug));
+  const li = (href, text) => `<li><a href="${href}">${esc(text)}</a></li>`;
+  const sec = (title, items, hub) => `<section class="sm"><h2>${hub ? `<a href="${hub}">${esc(title)}</a>` : esc(title)}</h2><ul>${items.join('')}</ul></section>`;
+  const tools = CALC.cats.map(c => sec(c.name, [...c.list].sort((a, b) => a.name.localeCompare(b.name)).map(t => `<li><a href="/${t.slug}">${esc(t.name)}</a>${guideOf.has(t.slug + '-guide') ? ` <a class="g" href="/blog/${t.slug}-guide" aria-label="${esc(t.name)} guide">guide</a>` : ''}</li>`), c.path)).join('');
+  const body = `<style>main{max-width:none}.w{max-width:1180px!important}.smw{columns:3 270px;column-gap:32px}.sm{margin:0 0 26px}.sm h2{margin:0 0 8px;font-size:19px;break-after:avoid}.sm li{break-inside:avoid}.sm ul{list-style:none;margin:0;padding:0}.sm li{padding:3px 0;line-height:1.45;font-size:15.5px}.sm a{text-decoration:none}.sm a:hover{text-decoration:underline}.sm .g{font-size:11.5px;margin-left:6px;padding:1px 8px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);color:#BFE0FF}</style>
+<p>Every page on Easytoolkit in one place: ${CALC.count} free calculators and tools, the guides that explain them, and our company pages. Looking for the search-engine version? It is at <a href="/sitemap.xml">sitemap.xml</a>.</p>
+<div class="smw">${sec('Super tools', [li('/temp-mail', 'Temp Email'), li('/resume-maker', 'Resume Maker'), li('/invoice-maker', 'Invoice Maker')])}
+${sec('Blog', [li('/blog', 'All guides'), li('/blog/what-is-temp-email', 'What is a temp email?'), li('/blog/resume-maker-guide', 'Resume Maker guide'), li('/blog/invoice-maker-guide', 'Invoice Maker guide')])}
+${sec('Company', [li('/about', 'About'), li('/contact', 'Contact'), li('/privacy', 'Privacy Policy'), li('/terms', 'Terms of Use'), li('/sitemap.xml', 'XML sitemap')])}
+${tools}</div>`;
+  write('sitemap.html', legalTpl('Sitemap', body).replace('<meta name="description" content="">', `<meta name="description" content="${esc(`Every Easytoolkit page in one place: ${CALC.count} free calculators and tools, guides, Temp Email, Resume Maker and Invoice Maker.`)}">`).replace('</head>', `<link rel="canonical" href="${abs('/sitemap')}">\n</head>`));
+  PAGES.push({ file: 'sitemap.html', path: '/sitemap', pri: '0.4', type: 'sitemap-page' });
+}
 
 // ---------- 4. sitemap, robots, ads.txt, manifest ----------
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages, ...BLOG.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);

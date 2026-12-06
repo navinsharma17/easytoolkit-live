@@ -198,7 +198,7 @@ ${css}
   const bnav = cur => `<nav class="bnav" aria-label="Site"><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/temp-mail">Temp Email</a><a href="/resume-maker">Resume Maker</a><a href="/invoice-maker">Invoice Maker</a><a href="/">All calculators</a></nav>`;
   const backBtn = (href, label) => `<a class="back" href="${href}" aria-label="Back to ${label}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${label}</span></a>`;
   const hdr = (href, label) => `<header><div class="hbk">${backBtn(href, label)}<a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div><span class="free">100% free · no sign-up</span></header>`;
-  const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer>`;
+  const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></footer>`;
   // ---- blog listing: category chips, 3-column card grid, static pagination, auto thumbnails ----
   const CATS = {
     'temp-email': { name: 'Temp Email', icon: 'mail', c1: '#0569FF', c2: '#36A4FF' },
