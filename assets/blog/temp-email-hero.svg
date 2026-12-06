@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d">
+<title id="t">A temporary inbox receiving a verification code, with a countdown timer</title><desc id="d">Illustration: a browser card showing a disposable email address, an incoming message with the code 482 913 detected, and a 9 minute 42 second timer that deletes the inbox.</desc>
+<defs>
+<radialGradient id="gl" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#0569FF" stop-opacity=".55"/><stop offset="1" stop-color="#0569FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0569FF"/><stop offset="1" stop-color="#36A4FF"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+</defs>
+<rect width="960" height="480" rx="28" fill="#04080f"/><rect width="960" height="480" rx="28" fill="url(#gl)"/>
+<g opacity=".25" fill="#5AB0FF"><circle cx="60" cy="60" r="1.6"/><circle cx="100" cy="60" r="1.6"/><circle cx="140" cy="60" r="1.6"/><circle cx="60" cy="100" r="1.6"/><circle cx="100" cy="100" r="1.6"/><circle cx="140" cy="100" r="1.6"/><circle cx="820" cy="420" r="1.6"/><circle cx="860" cy="420" r="1.6"/><circle cx="900" cy="420" r="1.6"/><circle cx="860" cy="380" r="1.6"/><circle cx="900" cy="380" r="1.6"/></g>
+<g transform="translate(150 70)">
+<rect width="560" height="340" rx="22" fill="url(#card)" stroke="#fff" stroke-opacity=".14"/>
+<circle cx="28" cy="28" r="5" fill="#fff" fill-opacity=".25"/><circle cx="46" cy="28" r="5" fill="#fff" fill-opacity=".25"/><circle cx="64" cy="28" r="5" fill="#fff" fill-opacity=".25"/>
+<text x="540" y="33" text-anchor="end" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#2BD98A">● LIVE</text>
+<rect x="28" y="54" width="504" height="50" rx="14" fill="#0569FF" fill-opacity=".14" stroke="#36A4FF" stroke-opacity=".5" stroke-dasharray="5 5"/>
+<text x="48" y="85" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19" font-weight="600" fill="#fff">quick.fox42@inbox.example</text>
+<rect x="436" y="66" width="84" height="26" rx="13" fill="url(#bg)"/><text x="478" y="84" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff">Copy</text>
+<g transform="translate(28 124)">
+<rect width="504" height="92" rx="16" fill="#0569FF" fill-opacity=".2" stroke="#36A4FF" stroke-opacity=".55"/>
+<circle cx="34" cy="34" r="17" fill="#0569FF"/><text x="34" y="40" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#fff">B</text>
+<text x="64" y="30" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#fff">Your Bank</text><text x="64" y="50" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" fill="#fff" fill-opacity=".7">Your verification code</text>
+<text x="64" y="76" font-family="Outfit,Inter,Arial,sans-serif" font-size="26" letter-spacing="5" fill="#fff">482 913</text>
+<rect x="236" y="58" width="112" height="24" rx="12" fill="#2BD98A" fill-opacity=".16" stroke="#2BD98A" stroke-opacity=".5"/><text x="292" y="75" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#4BE8A0">✓ code detected</text>
+<text x="486" y="30" text-anchor="end" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#fff" fill-opacity=".6">just now</text>
+</g>
+<g transform="translate(28 228)">
+<rect width="504" height="46" rx="14" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
+<circle cx="30" cy="23" r="13" fill="#E50914"/><text x="30" y="28" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff">N</text>
+<rect x="58" y="12" width="120" height="8" rx="4" fill="#fff" fill-opacity=".5"/><rect x="58" y="27" width="230" height="7" rx="3.5" fill="#fff" fill-opacity=".2"/>
+</g>
+<g transform="translate(28 282)">
+<rect width="504" height="46" rx="14" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
+<circle cx="30" cy="23" r="13" fill="#3a3f4a"/><text x="30" y="28" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#fff">G</text>
+<rect x="58" y="12" width="96" height="8" rx="4" fill="#fff" fill-opacity=".5"/><rect x="58" y="27" width="200" height="7" rx="3.5" fill="#fff" fill-opacity=".2"/>
+</g></g>
+<g transform="translate(790 150)">
+<circle r="86" fill="#04080f" stroke="#fff" stroke-opacity=".12"/><circle r="86" fill="url(#gl)" opacity=".7"/>
+<circle r="58" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="10"/>
+<circle r="58" fill="none" stroke="url(#bg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="255 365" transform="rotate(-90)"/>
+<text y="6" text-anchor="middle" font-family="Outfit,Inter,Arial,sans-serif" font-size="30" fill="#fff">09:42</text>
+<text y="28" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#fff" fill-opacity=".7">until it vanishes</text></g>
+<g transform="translate(722 306)">
+<rect width="200" height="88" rx="18" fill="url(#card)" stroke="#fff" stroke-opacity=".14"/>
+<g transform="translate(18 20)" fill="none" stroke="#36A4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="22" height="16" rx="4"/><path d="M8 11V8a6 6 0 0 1 12 0v3"/><circle cx="14" cy="19" r="1.6" fill="#36A4FF"/></g>
+<text x="62" y="38" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#fff">Real inbox</text><text x="62" y="58" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#fff" fill-opacity=".7">stays private</text></g>
+<g transform="translate(36 190)"><circle cx="40" cy="40" r="46" fill="#0569FF" fill-opacity=".16"/><circle cx="40" cy="40" r="32" fill="#0569FF" fill-opacity=".3" stroke="#36A4FF" stroke-opacity=".6"/>
+<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 24)"><rect x="0" y="2" width="36" height="28" rx="6"/><path d="M2 6l16 12L34 6"/></g></g>
+<path d="M122 230h26" stroke="#36A4FF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M146 224l8 6-8 6" fill="none" stroke="#36A4FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
