@@ -1,6 +1,6 @@
 # Easytoolkit
 
-Free calculators and tools. 100% free for lifetime, no sign-up, no login. Live: https://easytoolkit-live-9y6y.vercel.app
+Free calculators and tools. 100% free for lifetime, no sign-up, no login. Live: https://easytoolkit.online (also https://easytoolkit-live-9y6y.vercel.app)
 
 Static site, deployed by Vercel from `main` (no build step on Vercel; generated files are committed).
 

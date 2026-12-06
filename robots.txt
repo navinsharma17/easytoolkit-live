@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://easytoolkit-live-9y6y.vercel.app/sitemap.xml
+Sitemap: https://easytoolkit.online/sitemap.xml
