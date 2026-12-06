@@ -1,7 +1,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#FBFCFF;color:#0B1220;font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(42vw 42vw at 0 0,#C9D7FF,transparent 70%),radial-gradient(38vw 38vw at 100% 12%,#C2F3F6,transparent 70%),radial-gradient(30vw 30vw at 60% 100%,#FFD9D2,transparent 70%)}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.w{max-width:1120px;margin:0 auto;padding:0 max(4vw,22px)}
 header.top{display:flex;align-items:center;gap:14px;padding:16px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 20px Sora,sans-serif;letter-spacing:-.03em}
 .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:conic-gradient(from 200deg,#2457F5,#12B5C9,#7B5CFF,#2457F5);color:#fff}
@@ -55,6 +55,6 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:30px 0 40px;font-size:14
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.bg,header.top,.f,.btns,.seo,footer,.ad-slot{display:none!important}.grid{display:block}}
 .grid>*,.row2>*,.f{min-width:0}.in select{width:100%}
-.pill{white-space:nowrap}@media(max-width:520px){header.top .pill:nth-of-type(3){display:none}.card{padding:18px 16px;border-radius:20px}.w{padding:0 14px}}
+.pill{white-space:nowrap}@media(max-width:520px){header.top .pill:nth-of-type(3){display:none}.card{padding:18px 16px;border-radius:20px}.w{padding:0 20px}}
 .mbar{display:none}
 @media(max-width:860px){.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0B1220;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);text-decoration:none;transform:translateY(140%);transition:transform .25s}.mbar.on{transform:none}.mbar span{font-size:12px;opacity:.75;display:block}.mbar b{font:800 20px Sora,sans-serif}.mbar em{font:600 13px Inter,sans-serif;font-style:normal;background:#2457F5;border-radius:99px;padding:8px 14px}}
