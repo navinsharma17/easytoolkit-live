@@ -3,8 +3,8 @@
  "short_name": "Easytoolkit",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#FBFCFF",
- "theme_color": "#2457F5",
+ "background_color": "#000103",
+ "theme_color": "#000103",
  "icons": [
   {
    "src": "/assets/icon-512.png",

@@ -15,6 +15,13 @@ const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // ---------- page registry ----------
 const FAQ = {
+  home: [
+    ['Is Easytoolkit really free?', 'Yes. Every calculator and tool is 100% free for lifetime. There is no sign-up, no login, no paywall and no watermark on downloads.'],
+    ['Do I need to create an account?', 'No. Open any tool and use it right away. Your invoices, resumes and settings are saved in your own browser, not on our servers.'],
+    ['How accurate are the calculators?', 'Each formula is tested against known values, and every calculator page shows its formula and a how-to. For tax, legal or medical decisions, treat results as an estimate and check with a professional.'],
+    ['What can I make besides calculators?', 'You can make invoices, quotes and receipts with the Invoice Maker, build an ATS-friendly resume with the Resume Maker, and get a disposable inbox with Temp Email.'],
+    ['Does it work on my phone?', 'Yes. Every page is built to work on phones, tablets and desktops, with large tap targets and a keypad on the basic and scientific calculators.'],
+  ],
   'temp-mail': [
     ['What is a temp email?', 'A temp email is a disposable address that works like a normal inbox for a short time. Use it to sign up, receive a one-time code or a verification link, and then let it delete itself.'],
     ['Is Easytoolkit Temp Email really free?', 'Yes. It is 100% free for lifetime. There is no sign-up, no login and no limit on how many addresses you create.'],
@@ -38,7 +45,7 @@ const FAQ = {
   ],
 };
 const PAGES = [
-  { file: 'index.html', path: '/', title: 'Easytoolkit: Free Online Calculators, Temp Email & Resume Maker', desc: '200+ free online calculators plus temp email, resume maker and invoice maker. 100% free for lifetime. No sign-up, no login, works on any device.', type: 'home', pri: '1.0' },
+  { file: 'index.html', path: '/', title: 'Easytoolkit: Free Online Calculators, Temp Email & Resume Maker', desc: '200+ free online calculators plus temp email, resume maker and invoice maker. 100% free for lifetime. No sign-up, no login, works on any device.', type: 'home', faq: 'home', pri: '1.0' },
   { file: 'temp-mail.html', path: '/temp-mail', title: 'Temp Email: Free Disposable Email Address That Auto-Deletes | Easytoolkit', desc: 'Get a free temporary email address instantly. Receive OTP codes and verification links in real time, then it deletes itself. No sign-up.', type: 'app', name: 'Temp Email', cat: 'UtilitiesApplication', faq: 'temp-mail', pri: '0.9' },
   { file: 'resume-maker.html', path: '/resume-maker', title: 'Free ATS Resume Maker: Build & Download PDF or Word | Easytoolkit', desc: 'Create an ATS-friendly resume for free. Every section, photo and signature, 4 templates, live ATS score. Download PDF or Word. No sign-up.', type: 'app', name: 'Resume Maker', cat: 'BusinessApplication', faq: 'resume-maker', pri: '0.9' },
   { file: 'invoice-maker.html', path: '/invoice-maker', title: 'Free Invoice Maker: Create & Download Invoice PDF | Easytoolkit', desc: 'Make a professional invoice for free. Logo, tax, discount, 4 templates, PAID stamp. Download PDF or print. No sign-up, no watermark.', type: 'app', name: 'Invoice Maker', cat: 'BusinessApplication', faq: 'invoice-maker', pri: '0.9' },
@@ -88,33 +95,35 @@ const legalTpl = (h, body) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000103">
 <title>${esc(h)}</title>
 <meta name="description" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#FBFCFF;color:#0B1220;font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 0 0,#C9D7FF,transparent 70%),radial-gradient(36vw 36vw at 100% 20%,#C2F3F6,transparent 70%)}
-.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;border:1px solid rgba(15,30,70,.12);background:rgba(255,255,255,.85);font:600 14px Inter,sans-serif;text-decoration:none;color:inherit;white-space:nowrap;transition:background .15s,transform .15s}.back:hover{background:#fff;transform:translateX(-2px)}.hbk{display:flex;align-items:center;gap:10px;min-width:0}.w{max-width:780px;margin:0 auto;padding:0 max(4vw,22px)}
+:root{color-scheme:dark}*{box-sizing:border-box}html{background:#000103}body{margin:0;background:#000103;color:#fff;font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 38vw at 50% -8%,rgba(5,105,255,.42),transparent 70%)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px 0 10px;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);font:500 14px Inter,sans-serif;text-decoration:none;color:#fff;white-space:nowrap;transition:background .15s,transform .15s}.back:hover{background:rgba(255,255,255,.1);transform:translateX(-2px)}.hbk{display:flex;align-items:center;gap:12px;min-width:0}.w{max-width:780px;margin:0 auto;padding:0 max(4vw,22px)}
 header{display:flex;align-items:center;gap:12px;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 20px Sora,sans-serif;letter-spacing:-.03em}
-.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:conic-gradient(from 200deg,#2457F5,#12B5C9,#7B5CFF,#2457F5);color:#fff}
-.logo b{background:linear-gradient(100deg,#2457F5,#12B5C9 45%,#7B5CFF 70%,#FF5B45);-webkit-background-clip:text;background-clip:text;color:transparent}
-main{background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:24px;padding:clamp(22px,4vw,44px);box-shadow:0 18px 40px -14px rgba(36,60,140,.2)}
-h1{font:800 clamp(30px,5vw,44px)/1.1 Sora,sans-serif;letter-spacing:-.03em;margin:0 0 14px}h2{font:700 20px Sora,sans-serif;margin:28px 0 6px}
-a{color:#2457F5}p,li{color:#2A3346}
-footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14px;color:#4A566E}footer a{color:inherit}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font:600 19px Inter,sans-serif;letter-spacing:-.03em}
+.mark{width:26px;height:26px;border-radius:50%;border:3.5px solid #fff;border-right-color:#36A4FF;transform:rotate(-30deg);flex:none;font-size:0;color:transparent}
+.logo b{font-weight:inherit}
+main{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:clamp(22px,4vw,44px)}
+h1{font:500 clamp(30px,5vw,44px)/1.1 Inter,sans-serif;letter-spacing:-.04em;margin:0 0 14px}h2{font:500 21px Inter,sans-serif;letter-spacing:-.02em;margin:28px 0 6px}
+a{color:#5AB0FF}p,li{color:rgba(255,255,255,.72)}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14px;color:rgba(255,255,255,.65)}footer a{color:inherit}footer a:hover{color:#fff}
+input,button{font:inherit}:focus-visible{outline:2px solid #36A4FF;outline-offset:3px;border-radius:10px}
 </style>
 </head>
 <body><div class="bg" aria-hidden="true"></div>
-<div class="w"><header><div class="hbk"><a class="back" href="/" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a></div></header>
+<div class="w"><header><div class="hbk"><a class="back" href="/" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div></header>
 <main><h1>${esc(h)}</h1>${body}</main>
 <footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>
 </body>
 </html>
 `;
 for (const [f, [h, body]] of Object.entries(LEGAL)) write(f, legalTpl(h, body));
-write('404.html', legalTpl('Page not found', `<p>This page moved or doesn't exist. Easytoolkit has a new home, and some older tools are being rebuilt.</p><form action="/" method="get" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><label for="q404" style="position:absolute;left:-9999px">Search tools</label><input id="q404" name="q" placeholder="Search calculators and tools" style="flex:1 1 240px;min-height:48px;border-radius:14px;border:1px solid #D5DBE7;padding:0 14px;font:inherit"><button style="min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#0B1220;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer">Search</button></form><p><a href="/">Go to the homepage</a></p>`).replace('<meta name="description" content="">','<meta name="description" content="Page not found."><meta name="robots" content="noindex">'));
+write('404.html', legalTpl('Page not found', `<p>This page moved or doesn't exist. Easytoolkit has a new home, and some older tools are being rebuilt.</p><form action="/" method="get" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><label for="q404" style="position:absolute;left:-9999px">Search tools</label><input id="q404" name="q" placeholder="Search calculators and tools" style="flex:1 1 240px;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 14px;font:inherit"><button style="min-height:48px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(180deg,#0569FF,#36A4FF);color:#fff;font:500 16px Inter,sans-serif;cursor:pointer">Search</button></form><p><a href="/">Go to the homepage</a></p>`).replace('<meta name="description" content="">','<meta name="description" content="Page not found."><meta name="robots" content="noindex">'));
 
 // ---------- 3. SEO + ads injection into every page ----------
 const adsHead = SITE.adsenseClient
@@ -124,8 +133,7 @@ const adsCss = `<style>.ad-slot{display:none}.ads-on .ad-slot{display:block;min-
 const adsBody = SITE.adsenseClient
   ? `<script>(function(){var c=${json(SITE.adsenseClient)};document.querySelectorAll('.ad-slot').forEach(function(s){var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.setAttribute('data-ad-client',c);if(s.dataset.adSlot)i.setAttribute('data-ad-slot',s.dataset.adSlot);i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');s.appendChild(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();</script>`
   : '';
-const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id="faqH">Frequently asked questions</h2>${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
-<style>.faq-seo{max-width:900px;margin:40px auto 10px;padding:0 max(4vw,16px)}.faq-seo h2{font:700 26px/1.2 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 14px}.faq-seo details{background:rgba(255,255,255,.75);border:1px solid rgba(15,30,70,.1);border-radius:16px;padding:0 18px;margin-bottom:8px}.faq-seo summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600}.faq-seo p{margin:0 0 16px;color:#4A566E}</style>`;
+const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id="faqH">Frequently asked questions</h2>${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
 
 // ---------- 3a. calculators + homepage ----------
 import { buildCalcs } from './calc-build.mjs';
@@ -139,11 +147,12 @@ console.log('calculators:', CALC.count);
   const chips = '<a class="chip sp1" href="/invoice-maker">Invoice Maker</a><a class="chip sp1" href="/resume-maker">Resume Maker</a><a class="chip sp1" href="/temp-mail">Temp Email</a>' + popular.slice(0, 3).map(c => `<a class="chip" href="/${c.slug}">${esc(short(c.name))}</a>`).join('');
   const cards = popular.map((c, i) => `<a class="card" href="/${c.slug}"><span class="ic" style="background:linear-gradient(135deg,${grads[i % grads.length]})">${esc(short(c.name).charAt(0))}</span><h3>${esc(short(c.name))}</h3><p>${esc(c.short)}</p><span class="go">Open →</span></a>`).join('');
   const catsHtml = '';
+  const marquee = L.slice().sort((a, b) => (popular.includes(b) ? 1 : 0) - (popular.includes(a) ? 1 : 0)).filter((c, i) => i < 14).map(c => `<a href="/${c.slug}"><i></i>${esc(short(c.name))}</a>`).join('') + '<a href="/invoice-maker"><i></i>Invoice Maker</a><a href="/resume-maker"><i></i>Resume Maker</a><a href="/temp-mail"><i></i>Temp Email</a>';
   const catTabs = CALC.cats.map(ct => `<button type="button" role="tab" aria-selected="false" aria-controls="p-${ct.id}" id="t-${ct.id}">${esc(ct.name)} <span>${ct.list.length}</span></button>`).join('');
   const catPanels = CALC.cats.map(ct => `<div class="panel" id="p-${ct.id}" role="tabpanel" aria-labelledby="t-${ct.id}"><h3><a href="${ct.path}" style="text-decoration:none">${esc(ct.name)}</a></h3><p>${esc(ct.blurb)}</p><div class="tl">${ct.list.map(c => `<a href="/${c.slug}">${esc(short(c.name))}</a>`).join('')}</div><a class="all" href="${ct.path}">Open the ${esc(ct.name)} page →</a></div>`).join('');
   const tools = L.map(c => ({ n: c.name.replace(/ Calculator$/, ''), s: c.short, u: '/' + c.slug, k: norm(c.keywords.join(' ') + ' ' + c.name), ...(popular.includes(c) ? { p: 1 } : {}) })).concat([{ n: 'Temp Email', s: 'Disposable inbox that deletes itself', u: '/temp-mail', k: 'temporary email disposable throwaway otp inbox fake mail' }, { n: 'Resume Maker', s: 'ATS-friendly resume in PDF or Word', u: '/resume-maker', k: 'cv curriculum vitae job builder ats' }, { n: 'Invoice Maker', s: 'Free invoice, quote and receipt generator with PDF download', u: '/invoice-maker', k: 'invoice generator bill receipt quote estimate billing template pdf' }]);
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9% ]+/g, ' '); }
-  write('index.html', read('src/tpl4.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--CATTABS-->', catTabs).replace('<!--CATPANELS-->', catPanels).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
+  write('index.html', read('src/tpl5.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replaceAll('<!--MARQUEE-->', marquee).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--CATTABS-->', catTabs).replace('<!--CATPANELS-->', catPanels).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
 }
 
 for (const pg of PAGES) {
@@ -191,5 +200,5 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 write('ads.txt', SITE.adsenseClient ? `google.com, ${SITE.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n` : `# Add your AdSense line here after approval, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`);
-write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#FBFCFF', theme_color: '#2457F5', icons: [{ src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
+write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#000103', theme_color: '#000103', icons: [{ src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
 console.log('done');

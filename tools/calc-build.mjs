@@ -38,7 +38,7 @@ export async function buildCalcs(ctx) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(path)}">
-<meta name="theme-color" content="#2457F5">
+<meta name="theme-color" content="#000103">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path)}">
@@ -46,12 +46,12 @@ export async function buildCalcs(ctx) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${abs('/assets/og.png')}">
 ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/calc.css">
 ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
 </head>`;
   const topFor = (CM, hubPath, backTo = '/') => `<div class="bg" aria-hidden="true"></div>
-<div class="w"><header class="top"><a class="back" href="${backTo}" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="sp"></span><a class="pill" href="${hubPath}">All ${esc(CM.name.toLowerCase())}</a><a class="pill" href="/temp-mail">Temp Email</a></header>`;
+<div class="w"><header class="top"><a class="back" href="${backTo}" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a><span class="sp"></span><a class="pill" href="${hubPath}">All ${esc(CM.name.toLowerCase())}</a><a class="pill" href="/temp-mail">Temp Email</a><a class="pill hl" href="/invoice-maker">Invoice Maker</a></header>`;
   const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>`;
   const ad = '<div class="ad-slot" aria-label="Advertisement"></div>';
   const DISC = { finance: 'Results are estimates for general information, not financial, tax or legal advice. Rates, taxes and fees vary by lender and location.', health: 'This calculator is for general information and is not medical advice. Talk to a doctor or qualified professional about your health.', default: 'Results are for general information. Check important figures before relying on them.' };
@@ -104,7 +104,7 @@ ${topFor(CM, CM.path)}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(CM.name)}</nav>
 <h1>${esc(CM.name)}</h1><p class="lead">${esc(CM.blurb)}. Every tool is free, instant and works without sign-up.</p>
 <div class="card" style="margin-bottom:18px"><div class="in"><input id="hq" type="search" placeholder="Search ${list.length} tools…" aria-label="Search tools" autocomplete="off"></div></div>
-${Object.entries(groups).map(([g, items]) => `<section class="hubg"><h2 style="font:700 20px Sora,sans-serif;margin:26px 0 12px">${esc(g)}</h2><div class="hub-g rel">${items.map(c => `<a href="/${c.slug}" data-n="${esc((c.name + ' ' + c.keywords.join(' ')).toLowerCase())}">${esc(c.name)}<small>${esc(c.short || '')}</small></a>`).join('')}</div></section>`).join('\n')}
+${Object.entries(groups).map(([g, items]) => `<section class="hubg"><h2 style="font-weight:500;font-size:21px;margin:30px 0 12px">${esc(g)}</h2><div class="hub-g rel">${items.map(c => `<a href="/${c.slug}" data-n="${esc((c.name + ' ' + c.keywords.join(' ')).toLowerCase())}">${esc(c.name)}<small>${esc(c.short || '')}</small></a>`).join('')}</div></section>`).join('\n')}
 ${ad}
 <p class="disc">${esc(DISC[id] || DISC.default)}</p>
 ${foot}

@@ -40,7 +40,7 @@ function build(){
    var post=f.type==='pct'?'<span class="u">%</span>':(f.unit?'<span class="u">'+f.unit+'</span>':'');
    inner=pre+'<input id="'+id+'" inputmode="decimal" autocomplete="off" value="'+fmtIn(f,vals[f.id])+'">'+post;
   }
-  w.innerHTML=lab+'<div class="in">'+inner+'</div>'+(f.slider?'<input type="range" aria-label="'+f.label+' slider" min="'+f.min+'" max="'+f.max+'" step="'+(f.step||1)+'" value="'+vals[f.id]+'">':'')+(f.hint?'<div class="hint">'+f.hint+'</div>':'')+'<div class="hint em" style="color:#E5384B;display:none"></div>';
+  w.innerHTML=lab+'<div class="in">'+inner+'</div>'+(f.slider?'<input type="range" aria-label="'+f.label+' slider" min="'+f.min+'" max="'+f.max+'" step="'+(f.step||1)+'" value="'+vals[f.id]+'">':'')+(f.hint?'<div class="hint">'+f.hint+'</div>':'')+'<div class="hint em" style="color:#FF8A94;display:none"></div>';
   els[f.id]=w;
   if(f.half){if(pair){pair.appendChild(w);form.appendChild(pair);pair=null}else{pair=el('div',{class:'row2'});pair.appendChild(w)}}
   else{if(pair){form.appendChild(pair);pair=null}form.appendChild(w)}
@@ -88,27 +88,27 @@ function render(){
  window.__etkLast=r;
  if(r.main&&mbar){mbar.querySelector('b').textContent=r.main.value;mbar.querySelector('span').textContent=r.main.label}
 }
-var COL=['#2457F5','#12B5C9','#FF5B45','#7B5CFF','#F5A524','#22B573'];
+var COL=['#0569FF','#36A4FF','#8FD0FF','#7B8CFF','#2BD98A','#F5A524'];
 function chart(c){
  if(c.type==='donut'){
   var parts=c.parts.filter(function(p){return p[1]>0}),tot=parts.reduce(function(a,p){return a+p[1]},0);if(!tot)return '';
   var r=52,L=2*Math.PI*r,off=0,s='<svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="'+(c.label||'Breakdown')+'"><g transform="rotate(-90 70 70)">';
   parts.forEach(function(p,i){var len=p[1]/tot*L;s+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+COL[i%COL.length]+'" stroke-width="20" stroke-dasharray="'+len+' '+(L-len)+'" stroke-dashoffset="'+(-off)+'"/>';off+=len});
-  s+='</g><text x="70" y="68" text-anchor="middle" font-family="Sora" font-weight="800" font-size="14" fill="#0B1220">'+(c.center||'')+'</text><text x="70" y="84" text-anchor="middle" font-size="9" fill="#6A7590">'+(c.centerSub||'')+'</text></svg>';
-  return '<div class="chart">'+s+'<div class="legend">'+parts.map(function(p,i){return '<div><i style="background:'+COL[i%COL.length]+'"></i>'+p[0]+': <b>'+F.money(p[1])+'</b> <span style="color:#6A7590">('+(p[1]/tot*100).toFixed(1)+'%)</span></div>'}).join('')+'</div></div>';
+  s+='</g><text x="70" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500" font-size="14" fill="#fff">'+(c.center||'')+'</text><text x="70" y="84" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.62)">'+(c.centerSub||'')+'</text></svg>';
+  return '<div class="chart">'+s+'<div class="legend">'+parts.map(function(p,i){return '<div><i style="background:'+COL[i%COL.length]+'"></i>'+p[0]+': <b>'+F.money(p[1])+'</b> <span style="color:rgba(255,255,255,.62)">('+(p[1]/tot*100).toFixed(1)+'%)</span></div>'}).join('')+'</div></div>';
  }
  if(c.type==='line'){
   var W=520,H=210,pl=48,pb=26,pt=8,pr=8,all=[].concat.apply([],c.series.map(function(s){return s.pts})),xs=all.map(function(p){return p[0]}),ys=all.map(function(p){return p[1]});
   var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min(0,Math.min.apply(0,ys)),y1=Math.max.apply(0,ys)||1;
   var X=function(x){return pl+(x-x0)/((x1-x0)||1)*(W-pl-pr)},Y=function(y){return H-pb-(y-y0)/((y1-y0)||1)*(H-pb-pt)};
   var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+(c.label||'Chart')+'">';
-  for(var i=0;i<=4;i++){var yv=y0+(y1-y0)*i/4,yy=Y(yv);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#E4E9F5"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="#6A7590">'+short(yv)+'</text>'}
-  for(var j=0;j<=4;j++){var xv=x0+(x1-x0)*j/4;s+='<text x="'+X(xv)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#6A7590">'+Math.round(xv*10)/10+'</text>'}
+  for(var i=0;i<=4;i++){var yv=y0+(y1-y0)*i/4,yy=Y(yv);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(255,255,255,.1)"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="rgba(255,255,255,.62)">'+short(yv)+'</text>'}
+  for(var j=0;j<=4;j++){var xv=x0+(x1-x0)*j/4;s+='<text x="'+X(xv)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.62)">'+Math.round(xv*10)/10+'</text>'}
   c.series.forEach(function(se,k){var d=se.pts.map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join('');
    if(se.area)s+='<path d="'+d+'L'+X(se.pts[se.pts.length-1][0])+' '+Y(0)+'L'+X(se.pts[0][0])+' '+Y(0)+'Z" fill="'+COL[k%COL.length]+'" opacity=".12"/>';
    s+='<path d="'+d+'" fill="none" stroke="'+COL[k%COL.length]+'" stroke-width="2.5" stroke-linejoin="round"/>'});
   s+='</svg>';
-  return '<div class="chart" style="display:block">'+s+'<div class="legend" style="display:flex;gap:16px;flex-wrap:wrap">'+c.series.map(function(se,k){return '<span><i style="background:'+COL[k%COL.length]+'"></i>'+se.name+'</span>'}).join('')+(c.xLabel?'<span style="color:#6A7590">· '+c.xLabel+'</span>':'')+'</div></div>';
+  return '<div class="chart" style="display:block">'+s+'<div class="legend" style="display:flex;gap:16px;flex-wrap:wrap">'+c.series.map(function(se,k){return '<span><i style="background:'+COL[k%COL.length]+'"></i>'+se.name+'</span>'}).join('')+(c.xLabel?'<span style="color:rgba(255,255,255,.62)">· '+c.xLabel+'</span>':'')+'</div></div>';
  }
  return '';
 }

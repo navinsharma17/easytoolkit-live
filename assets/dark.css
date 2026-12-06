@@ -1,0 +1,96 @@
+/* Easytoolkit dark theme layer for the hand-written pages (Resume, Invoice, Temp Email, Temp Number).
+   Loaded AFTER each page's own <style>, so it re-points the tokens and fixes hard-coded light colours.
+   The paper preview (.page) and template thumbnails (.th) deliberately stay white. */
+:root{color-scheme:dark;--bg:#000103;--ink:#fff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.11);--blue:#3B94FF;--aqua:#36A4FF;--vio:#5AA9FF;--ok:#2BD98A;
+--glass:rgba(255,255,255,.035);--gb:rgba(255,255,255,.1);--sh:0 20px 50px -24px rgba(5,105,255,.55);--fd:Inter,ui-sans-serif,system-ui,sans-serif;--grad:linear-gradient(180deg,#0569FF,#36A4FF);
+--fld:rgba(255,255,255,.05);--card2:rgba(255,255,255,.035)}
+html{background:#000103}
+body{background:#000103;color:#fff;font-weight:400;letter-spacing:-.005em}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em}
+a{color:#5AB0FF}
+::selection{background:rgba(5,105,255,.5)}
+:focus-visible{outline-color:#36A4FF!important}
+/* glow background replaces the pastel aurora */
+.aur i,.bg{background:none!important}
+.aur,.bg{background:radial-gradient(60vw 38vw at 50% -8%,rgba(5,105,255,.42),transparent 70%),radial-gradient(40vw 30vw at 100% 40%,rgba(5,105,255,.12),transparent 70%)!important}
+.aur i{display:none}
+/* header + logo */
+.topbar{background:rgba(0,1,3,.78)!important;border-bottom-color:var(--line)}
+.mark{width:26px!important;height:26px!important;border-radius:50%!important;background:none!important;border:3.5px solid #fff;border-right-color:#36A4FF;font-size:0!important;color:transparent!important;transform:rotate(-30deg);flex:none}
+.mark *{display:none}
+.logo{font-weight:600!important;font-family:Inter,system-ui,sans-serif!important}
+.logo b{background:none!important;-webkit-text-fill-color:currentColor;color:inherit!important;font-weight:inherit}
+.free{background:var(--grad)!important;color:#fff}
+.back{background:rgba(255,255,255,.04)!important;border-color:var(--line)!important;color:#fff}.back:hover{background:rgba(255,255,255,.1)!important}
+.tt{border-left-color:var(--line)}
+/* buttons */
+.btn{background:rgba(255,255,255,.04);border-color:var(--line);color:#fff;font-weight:500}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.btn.pri,.btn.acc{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 28px -10px rgba(5,105,255,.9)}
+.btn.pri:hover,.btn.acc:hover{background:var(--grad);box-shadow:0 12px 34px -8px rgba(54,164,255,.9)}
+.btn.dng{color:#FF8A94}
+.btn.ghost{background:transparent;border-color:transparent}
+/* glass cards */
+.glass,.box,.box.glass{background:var(--card2);border-color:var(--line);box-shadow:none;backdrop-filter:blur(14px)}
+/* fields */
+label.f input,label.f textarea,label.f select,.custom input,.custom select,select.life,.tags,.seg,input[type=text],input[type=email],input[type=number],input[type=search],input[type=date],select,textarea{background-color:var(--fld);border-color:var(--line);color:#fff}
+label.f input::placeholder,label.f textarea::placeholder,.tags input::placeholder,input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+label.f input:focus,label.f textarea:focus,label.f select:focus,.tags:focus-within{border-color:#36A4FF;box-shadow:0 0 0 4px rgba(5,105,255,.25)}
+select option{background:#0a0f18;color:#fff}
+.tags input{background:transparent;color:#fff;border:0}
+.tag{background:rgba(5,105,255,.2);color:#BFE0FF}.tag button:hover{background:rgba(54,164,255,.35)}
+.seg button{color:var(--mut)}.seg button[aria-pressed=true]{background:var(--grad);color:#fff}
+.sw button{border-color:#000103}.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+.chk input,input[type=range],input[type=checkbox],input[type=radio]{accent-color:#2D8BFF}
+.add{border-color:rgba(54,164,255,.45);background:rgba(5,105,255,.07);color:#7DBBFF}.add:hover{background:rgba(5,105,255,.16)}
+.sugg button{color:var(--mut);border-color:rgba(255,255,255,.22)}.sugg button:hover{border-color:#36A4FF;color:#fff}
+.item{background:rgba(255,255,255,.03);border-color:var(--line)}
+.sn{background:rgba(5,105,255,.18);color:#7DBBFF}
+.dot{background:rgba(255,255,255,.22)}.dot.ok{background:#2BD98A}
+.ph{background-color:rgba(255,255,255,.08);border-color:#000103}
+.pad{background:#fff}
+.hint,.lede,.vh p{color:var(--mut)}
+.b-free{color:#2BD98A}.b-pro{background:linear-gradient(100deg,#7DBBFF,#36A4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* template picker, tabs, ATS */
+.tp{background:rgba(255,255,255,.04);color:#fff}.tp:hover{border-color:rgba(255,255,255,.25)}.tp[aria-pressed=true]{border-color:#36A4FF;box-shadow:0 0 0 3px rgba(5,105,255,.3)}
+.th{background:#fff}
+.tabs{background:rgba(8,12,20,.92);border:1px solid var(--line);backdrop-filter:blur(14px)}.tabs button{color:#fff}.tabs button[aria-selected=true]{background:var(--grad);color:#fff}
+.meter{background:rgba(255,255,255,.09)}
+.atsl li::before{color:#FFB38A}.atsl li.ok::before{color:#2BD98A}
+.stage{background:rgba(255,255,255,.03);border-color:var(--line)}
+.pvbar b{color:var(--mut)}
+dialog{background:#070d17;color:#fff;border:1px solid var(--line)}dialog::backdrop{background:rgba(0,0,0,.6)}
+.toast{background:#0b1220;border:1px solid var(--line);box-shadow:0 18px 40px -12px #000}
+/* temp mail / number */
+.st{background:rgba(43,217,138,.14);color:#4BE8A0}.st.err{background:rgba(255,90,100,.14);color:#FF9AA2}.st.wait{background:rgba(5,105,255,.2);color:#9CCBFF}
+.addr{background:rgba(5,105,255,.1);border-color:rgba(54,164,255,.4)}
+.addr.flash{animation:flD .7s}@keyframes flD{30%{background:rgba(54,164,255,.35)}}
+.ring .bg{stroke:rgba(255,255,255,.09)}
+.list button,.nums button,.links a,.sms,pre{background:rgba(255,255,255,.04);border-color:var(--line);color:#fff}
+.list button:hover,.nums button:hover{background:rgba(5,105,255,.12);box-shadow:none}
+.list button[aria-current=true]{border-color:#36A4FF;box-shadow:0 0 0 3px rgba(5,105,255,.25)}
+.links a{color:#7DBBFF}
+.empty .pulse{background:rgba(5,105,255,.16);color:#7DBBFF}
+.otp{background:linear-gradient(100deg,rgba(5,105,255,.22),rgba(54,164,255,.1))}.otp code{color:#fff}
+.banner{background:rgba(255,120,90,.1);border-color:rgba(255,150,120,.35);color:#FFC2B0}
+.tips div{background:rgba(255,255,255,.03)}.tips b{color:#fff}
+.ctry button{background:rgba(255,255,255,.04);color:#fff}.ctry button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.cnt{background:#0569FF}
+iframe{background:#fff}
+/* paper preview stays light and uses its own colours */
+.page,.th{--ink:#0B1220;--mut:#4A566E;--line:rgba(15,30,70,.11);--blue:#2457F5;color-scheme:light}
+.page{color:#1D2433}.page a{color:inherit}
+/* FAQ block injected by the build */
+.faq-seo{max-width:860px;margin:clamp(40px,6vw,80px) auto 0;padding:0 max(4vw,22px)}
+.faq-seo h2{font-size:clamp(26px,3.6vw,36px);text-align:center;margin:0 0 24px;font-family:Inter,sans-serif}
+.faq-seo details{border:1px solid var(--line);border-radius:16px;background:var(--card2);margin-bottom:10px;padding:2px 20px;transition:border-color .2s}.faq-seo details[open]{border-color:rgba(54,164,255,.35)}
+.faq-seo summary{cursor:pointer;font-weight:500;padding:16px 0;min-height:52px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}.faq-seo summary::-webkit-details-marker{display:none}.faq-seo summary::after{content:"+";color:#36A4FF;font-size:22px;line-height:1;transition:transform .25s}.faq-seo details[open] summary::after{transform:rotate(45deg)}
+.faq-seo p{margin:0 0 18px;color:var(--mut)}
+footer,footer a{color:var(--mut)}footer a:hover{color:#fff}
+@media print{body{background:#fff!important;color:#000}.aur,.bg{display:none!important}}
+/* SVG gradient stops inside timers/rings */
+#rg stop:first-child{stop-color:#0569FF}#rg stop:last-child{stop-color:#36A4FF}#rg stop:nth-child(2){stop-color:#1F86FF}
+.lg{background-color:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.2)!important}
+.hl .h{background:rgba(255,255,255,.04)!important}
+.pad span{color:#5F6B85!important}
+.warn{background:rgba(245,165,36,.1)!important;border-color:rgba(245,165,36,.35)!important;color:#FFD58A!important}
