@@ -94,7 +94,9 @@ header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:m
 
 </style>
 <link rel="stylesheet" href="/assets/dark.css">
-<style>.ad-slot{display:none}.ads-on .ad-slot{display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>
+<style>.ad-slot{display:none}.ads-on .ad-slot[data-ad-slot]:not([data-ad-slot=""]){display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot[data-ad-slot]:not([data-ad-slot=""])::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>
+<script>document.documentElement.classList.add('ads-on')</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3776109268078818" crossorigin="anonymous"></script>
 </head>
 <body><div class="aur" aria-hidden="true"></div>
 <header><div class="hbk"><a class="back" href="/blog" aria-label="Back to Blog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Blog</span></a><a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div><span class="free">100% free · no sign-up</span></header>
@@ -105,11 +107,11 @@ header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:m
 <h1>Dice Roller: d4 to d100 With Advantage, Modifiers and Totals</h1>
 <p class="meta"><span>By the Easytoolkit team</span><span>Updated <time datetime="2026-12-06">December 6, 2026</time></span><span>3 min read</span></p>
 <p class="lede">Left your dice at home? Roll any combination online: a d20 for attacks, 2d6 for a board game or a d100 for a table. Add modifiers, roll with advantage or disadvantage and see every die.</p>
-<figure class="fig hero"><img src="/assets/blog/calc/dice-roller-guide-1.svg" width="960" height="480" alt="Dice Roller preview: 2d6 6 for the example numbers" fetchpriority="high" decoding="async"></figure>
+<figure class="fig hero"><img src="/assets/blog/calc/dice-roller-guide-1.svg" width="960" height="480" alt="Dice Roller preview: 2d6 5 for the example numbers" fetchpriority="high" decoding="async"></figure>
 <nav class="toc" aria-label="Contents"><b>In this guide</b><ol><li><a href="#quick">The short answer</a></li><li><a href="#when">When to use the Dice Roller</a></li><li><a href="#example">A worked example</a></li><li><a href="#formula">The formula</a></li><li><a href="#steps">How to use it</a></li><li><a href="#mistakes">Mistakes to avoid</a></li><li><a href="#tips">Pro tips</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
 
 <h2 id="quick">The short answer</h2>
-<div class="note"><p><strong>Dice Roller</strong>: Roll any dice online: d4, d6, d20, d100 and custom. Using the example numbers below, it returns <strong>2d6: 6</strong>.</p></div>
+<div class="note"><p><strong>Dice Roller</strong>: Roll any dice online: d4, d6, d20, d100 and custom. Using the example numbers below, it returns <strong>2d6: 5</strong>.</p></div>
 <div class="cta"><div><b>Open the free Dice Roller</b><span>Type your own numbers and get the answer instantly. No sign-up, no limits.</span></div><a class="btn pri" href="/dice-roller">Use the Dice Roller <span aria-hidden="true">↗</span></a></div>
 
 <h2 id="when">When to use the Dice Roller</h2>
@@ -123,7 +125,7 @@ header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:m
 <p>Reading about a calculator is one thing, seeing it work is better. These are the example values we use on the Dice Roller page. Change any of them and the results update at once.</p>
 <div class="tw"><table><thead><tr><th scope="col">Input</th><th scope="col">Example value</th></tr></thead><tbody><tr><th scope="row">Number of dice</th><td>2</td></tr><tr><th scope="row">Sides</th><td>d6</td></tr><tr><th scope="row">Modifier (+/−)</th><td>0</td></tr><tr><th scope="row">Roll mode</th><td>Normal</td></tr></tbody></table></div>
 <p>With those inputs the calculator returns:</p>
-<div class="tw"><table><thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">2d6</th><td><strong>6</strong></td></tr><tr><th scope="row">Lowest possible</th><td>2</td></tr><tr><th scope="row">Highest possible</th><td>12</td></tr><tr><th scope="row">Average roll</th><td>7</td></tr><tr><th scope="row">Highest die</th><td>4</td></tr><tr><th scope="row">Lowest die</th><td>2</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">2d6</th><td><strong>5</strong></td></tr><tr><th scope="row">Lowest possible</th><td>2</td></tr><tr><th scope="row">Highest possible</th><td>12</td></tr><tr><th scope="row">Average roll</th><td>7</td></tr><tr><th scope="row">Highest die</th><td>3</td></tr><tr><th scope="row">Lowest die</th><td>2</td></tr></tbody></table></div>
 <figure class="fig"><img src="/assets/blog/calc/dice-roller-guide-2.svg" width="960" height="300" alt="Dice Roller formula and the example results at a glance" loading="lazy" decoding="async"><figcaption>Dice Roller: the formula and the example result at a glance.</figcaption></figure>
 <p><strong>What this tells you.</strong> Rolling 2d6 gives a total between 2 and 12, with an average of 7, and each die is shown, here 1 and 3 for a total of 4. Seven is the most likely sum because six of the 36 combinations make it, which is why it is such a key number in many board games.</p>
 
@@ -161,6 +163,6 @@ Average of one die = (sides + 1) ÷ 2</div>
 </article>
 </main>
 <footer><span>© 2026 Easytoolkit · 100% free for lifetime</span><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><a href="/sitemap">Sitemap</a></footer>
-
+<!--adsjs--><script>(function(){var c="ca-pub-3776109268078818";document.querySelectorAll('.ad-slot[data-ad-slot]').forEach(function(s){if(!s.dataset.adSlot)return;var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.setAttribute('data-ad-client',c);if(s.dataset.adSlot)i.setAttribute('data-ad-slot',s.dataset.adSlot);i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');s.appendChild(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();</script><!--/adsjs-->
 </body>
 </html>

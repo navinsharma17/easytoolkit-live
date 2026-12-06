@@ -129,9 +129,9 @@ write('404.html', legalTpl('Page not found', `<p>This page moved or doesn't exis
 const adsHead = SITE.adsenseClient
   ? `<script>document.documentElement.classList.add('ads-on')</script>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>`
   : '';
-const adsCss = `<style>.ad-slot{display:none}.ads-on .ad-slot{display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>`;
+const adsCss = `<style>.ad-slot{display:none}.ads-on .ad-slot[data-ad-slot]:not([data-ad-slot=""]){display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot[data-ad-slot]:not([data-ad-slot=""])::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>`;
 const adsBody = SITE.adsenseClient
-  ? `<script>(function(){var c=${json(SITE.adsenseClient)};document.querySelectorAll('.ad-slot').forEach(function(s){var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.setAttribute('data-ad-client',c);if(s.dataset.adSlot)i.setAttribute('data-ad-slot',s.dataset.adSlot);i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');s.appendChild(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();</script>`
+  ? `<script>(function(){var c=${json(SITE.adsenseClient)};document.querySelectorAll('.ad-slot[data-ad-slot]').forEach(function(s){if(!s.dataset.adSlot)return;var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.setAttribute('data-ad-client',c);if(s.dataset.adSlot)i.setAttribute('data-ad-slot',s.dataset.adSlot);i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');s.appendChild(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();</script>`
   : '';
 const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id="faqH">Frequently asked questions</h2>${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
 
@@ -214,7 +214,7 @@ const BLOG = await buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHe
 ${sec('Blog', [li('/blog', 'All guides'), li('/blog/what-is-temp-email', 'What is a temp email?'), li('/blog/resume-maker-guide', 'Resume Maker guide'), li('/blog/invoice-maker-guide', 'Invoice Maker guide')])}
 ${sec('Company', [li('/about', 'About'), li('/contact', 'Contact'), li('/privacy', 'Privacy Policy'), li('/terms', 'Terms of Use'), li('/sitemap.xml', 'XML sitemap')])}
 ${tools}</div>`;
-  write('sitemap.html', legalTpl('Sitemap', body).replace('<meta name="description" content="">', `<meta name="description" content="${esc(`Every Easytoolkit page in one place: ${CALC.count} free calculators and tools, guides, Temp Email, Resume Maker and Invoice Maker.`)}">`).replace('</head>', `<link rel="canonical" href="${abs('/sitemap')}">\n</head>`));
+  write('sitemap.html', legalTpl('Sitemap', body).replace('<meta name="description" content="">', `<meta name="description" content="${esc(`Every Easytoolkit page in one place: ${CALC.count} free calculators and tools, guides, Temp Email, Resume Maker and Invoice Maker.`)}">`).replace('</head>', `<link rel="canonical" href="${abs('/sitemap')}">${adsHead ? '\n' + adsHead : ''}\n</head>`));
   PAGES.push({ file: 'sitemap.html', path: '/sitemap', pri: '0.4', type: 'sitemap-page' });
 }
 

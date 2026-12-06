@@ -4,6 +4,6 @@ export const SITE = {
   url: 'https://easytoolkit.online',
   tagline: 'Free online calculators and tools. 100% free for lifetime, no sign-up.',
   contactEmail: 'navinrock2011@gmail.com',
-  adsenseClient: '', // e.g. 'ca-pub-1234567890123456'. Empty = no ads load and no ad space is shown
+  adsenseClient: 'ca-pub-3776109268078818', // Empty = no ads script loads. Manual ad boxes only show where an ad-slot id is set (data-ad-slot); until then Google Auto ads handle placement
   locale: 'en_US',
 };
