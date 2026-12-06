@@ -1,9 +1,50 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/tools-hub", "destination": "/", "permanent": true },
-    { "source": "/feedback", "destination": "/contact", "permanent": true },
-    { "source": "/disclaimer", "destination": "/terms", "permanent": true },
-    { "source": "/category/calculators-finance", "destination": "/", "permanent": true }
+    {
+      "source": "/tools-hub",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feedback",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/category/calculators-finance",
+      "destination": "/finance-calculators",
+      "permanent": true
+    },
+    {
+      "source": "/tools/percentage-calculator",
+      "destination": "/percent-off-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/compound-interest-savings",
+      "destination": "/compound-interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/loan-mortgage-emi",
+      "destination": "/loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/discount-sales-tax-calculator",
+      "destination": "/discount-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/currency-converter",
+      "destination": "/currency-calculator",
+      "permanent": true
+    }
   ]
 }

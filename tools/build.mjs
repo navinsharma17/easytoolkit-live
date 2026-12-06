@@ -42,7 +42,7 @@ const PAGES = [
 ];
 
 // ---------- 1. homepage from template ----------
-write('index.html', read('src/tpl2.html').replace('/*DATA*/', read('src/data2.js')));
+
 
 // ---------- 2. legal pages ----------
 const mail = SITE.contactEmail ? `<a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>` : 'our contact email, which will be listed here soon';
@@ -119,6 +119,26 @@ const adsBody = SITE.adsenseClient
 const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id="faqH">Frequently asked questions</h2>${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <style>.faq-seo{max-width:900px;margin:40px auto 10px;padding:0 max(4vw,16px)}.faq-seo h2{font:700 26px/1.2 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 14px}.faq-seo details{background:rgba(255,255,255,.75);border:1px solid rgba(15,30,70,.1);border-radius:16px;padding:0 18px;margin-bottom:8px}.faq-seo summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600}.faq-seo p{margin:0 0 16px;color:#4A566E}</style>`;
 
+// ---------- 3a. calculators + homepage ----------
+import { buildCalcs } from './calc-build.mjs';
+const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT });
+console.log('calculators:', CALC.count);
+{
+  const L = CALC.list, by = Object.fromEntries(L.map(c => [c.slug, c]));
+  const grads = ['#2457F5,#12B5C9', '#7B5CFF,#2457F5', '#FF5B45,#F5A524', '#12B5C9,#22B573', '#2457F5,#7B5CFF', '#F5A524,#FF5B45'];
+  const short = n => n.replace(/ Calculator$/, '');
+  const popular = ['mortgage-calculator', 'loan-calculator', 'compound-interest-calculator', 'income-tax-calculator', 'retirement-calculator', 'take-home-paycheck-calculator', 'currency-calculator', 'percent-off-calculator'].map(s => by[s]).filter(Boolean);
+  const chips = popular.slice(0, 6).map(c => `<a class="chip" href="/${c.slug}">${esc(short(c.name))}</a>`).join('') + '<a class="chip" href="/temp-mail">Temp Email</a><a class="chip" href="/resume-maker">Resume Maker</a>';
+  const cards = popular.map((c, i) => `<a class="card" href="/${c.slug}"><span class="ic" style="background:linear-gradient(135deg,${grads[i % grads.length]})">${esc(short(c.name).charAt(0))}</span><h3>${esc(short(c.name))}</h3><p>${esc(c.short)}</p><span class="go">Open →</span></a>`).join('');
+  const groups = {}; for (const c of L) (groups[c.group] ||= []).push(c);
+  const groupsHtml = Object.entries(groups).map(([g, items]) => `<div><h3>${esc(g)}</h3><ul>${items.map(c => `<li><a href="/${c.slug}">${esc(short(c.name))}</a></li>`).join('')}</ul></div>`).join('');
+  const dataSrc = read('src/data2.js'); const CATS = new Function(dataSrc + '; return CATS;')();
+  const soon = CATS.filter(c => c.id !== 'super' && c.id !== 'finance').map(c => `<div><b>${esc(c.name)}</b><small>${c.groups.reduce((n, g) => n + g[1].length, 0)} calculators planned</small></div>`).join('');
+  const tools = L.map(c => ({ n: c.name.replace(/ Calculator$/, ''), s: c.short, u: '/' + c.slug, k: norm(c.keywords.join(' ') + ' ' + c.name), ...(popular.includes(c) ? { p: 1 } : {}) })).concat([{ n: 'Temp Email', s: 'Disposable inbox that deletes itself', u: '/temp-mail', k: 'temporary email disposable throwaway otp inbox fake mail' }, { n: 'Resume Maker', s: 'ATS-friendly resume in PDF or Word', u: '/resume-maker', k: 'cv curriculum vitae job builder ats' }]);
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9% ]+/g, ' '); }
+  write('index.html', read('src/tpl3.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--GROUPS-->', groupsHtml).replace('<!--SOON-->', soon).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
+}
+
 for (const pg of PAGES) {
   let h = read(pg.file);
   const url = abs(pg.path);
@@ -161,7 +181,7 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
 }
 
 // ---------- 4. sitemap, robots, ads.txt, manifest ----------
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter(p => !p.noindex).map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 write('ads.txt', SITE.adsenseClient ? `google.com, ${SITE.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n` : `# Add your AdSense line here after approval, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`);
 write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#FBFCFF', theme_color: '#2457F5', icons: [{ src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));
