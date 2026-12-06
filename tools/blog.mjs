@@ -1,7 +1,7 @@
 // Blog posts. Each post is a static, dark page in the Temp Email page's look, with Article + FAQ + Breadcrumb JSON-LD.
 // Called from build.mjs. Add a post by pushing another object into POSTS.
 import fs from 'node:fs';
-export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT }) {
+export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extraPosts = [] }) {
   fs.mkdirSync(ROOT + 'blog', { recursive: true });
 
   const IC = {
@@ -26,7 +26,7 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
     desc: 'A plain-English guide to temporary email: how a disposable inbox works, 7 good uses, 5 times not to use one, and how to receive an OTP code in under a minute. Free, no sign-up.',
     keywords: 'temp email, temporary email, disposable email, 10 minute email, temp mail for OTP, fake email address, burner email',
     og: '/assets/blog/og-what-is-temp-email.png',
-    thumb: '/assets/blog/temp-email-hero.svg',
+    cat: 'temp-email',
     published: '2026-12-06',
     read: '7 min read',
     lede: 'A temp email is a real inbox that you do not have to keep. You get an address in one click, receive the message you need, then the address deletes itself. Here is how it works, what it is good for, and where it can bite you.',
@@ -116,6 +116,8 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
     ],
     related: [['/temp-mail', 'Temp Email', 'Free disposable inbox that deletes itself'], ['/resume-maker', 'Resume Maker', 'ATS-friendly resume in PDF or Word'], ['/invoice-maker', 'Invoice Maker', 'Invoices, quotes and receipts with PDF download'], ['/password-generator', 'Password Generator', 'Strong random passwords, made in your browser']],
   }];
+
+  POSTS.push(...extraPosts); // used only by tests to try a big list
 
   const css = `
 :root{--ink:#fff;--mut:rgba(255,255,255,.72)}
@@ -241,14 +243,48 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
     out.push({ path, pri: '0.8' });
   }
 
-  // ---- blog index ----
-  {
-    const path = '/blog', title = 'Easytoolkit Blog: Free Guides on Temp Email, Resumes, Invoices and Calculators', desc = 'Plain-English guides from Easytoolkit: how temp email works, when to use it, and more. Free tools, no sign-up.';
-    const ld = [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Easytoolkit Blog', url: abs(path), description: desc, hasPart: POSTS.map(p => ({ '@type': 'Article', headline: p.title, url: abs('/blog/' + p.slug), datePublished: p.published, image: abs(p.og) })) },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs(path) }] },
-    ];
-    const html = `<!DOCTYPE html>
+  // ---- blog listing: category chips, 3-column card grid, static pagination, auto thumbnails ----
+  const CATS = {
+    'temp-email': { name: 'Temp Email', icon: 'mail', c1: '#0569FF', c2: '#36A4FF' },
+    'resume': { name: 'Resume Maker', icon: 'file', c1: '#6A4DFF', c2: '#A08BFF' },
+    'invoice': { name: 'Invoice Maker', icon: 'rcpt', c1: '#0A9FB5', c2: '#3FD6EA' },
+    'calculators': { name: 'Calculators', icon: 'calc', c1: '#1FA971', c2: '#4BE8A0' },
+  };
+  IC.mail = `<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/>`;
+  IC.calc = `<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h1M12 11h1M16 11h0M8 15h1M12 15h1M16 15h0M8 18h8"/>`;
+  const PER_PAGE = 12; // 4 rows of 3
+  const sorted = POSTS.slice().sort((a, b) => b.published.localeCompare(a.published));
+  const fmt = d => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const xml = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const wrap = (t, max, lines) => { const w = t.split(/\s+/), out2 = []; let cur = ''; for (const x of w) { if ((cur + ' ' + x).trim().length > max && cur) { out2.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); } if (cur) out2.push(cur); if (out2.length > lines) { out2.length = lines; out2[lines - 1] = out2[lines - 1].replace(/[ ,.:;]*\S*$/, '') + '…'; } return out2; };
+  const thumbFor = p => { // a unique, on-brand 16:9 thumbnail made from the post's title and topic
+    if (p.thumb) return p.thumb;
+    const c = CATS[p.cat] || CATS.calculators; const f = `assets/blog/thumbs/${p.slug}.svg`;
+    fs.mkdirSync(ROOT + 'assets/blog/thumbs', { recursive: true });
+    const ls = wrap(p.h1.replace(/[?]$/, ''), 18, 4);
+    const F = 'font-family="Inter,Helvetica,Arial,sans-serif"';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="${xml(p.h1)}"><defs><radialGradient id="g" cx="75%" cy="100%" r="80%"><stop offset="0" stop-color="${c.c1}" stop-opacity=".6"/><stop offset="1" stop-color="${c.c1}" stop-opacity="0"/></radialGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c1}"/><stop offset="1" stop-color="${c.c2}"/></linearGradient></defs><rect width="640" height="360" fill="#04080f"/><rect width="640" height="360" fill="url(#g)"/><g opacity=".22" fill="#5AB0FF">${[0, 1, 2, 3].map(i => [0, 1, 2, 3, 4].map(j => `<circle cx="${396 + j * 36}" cy="${28 + i * 36}" r="1.5"/>`).join('')).join('')}</g><g transform="translate(402 108)"><rect width="190" height="190" rx="44" fill="${c.c1}" fill-opacity=".14" stroke="${c.c2}" stroke-opacity=".45"/><rect x="22" y="22" width="146" height="146" rx="34" fill="${c.c1}" fill-opacity=".28" stroke="${c.c2}" stroke-opacity=".55"/><g transform="translate(47 47) scale(4.2)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[c.icon]}</g></g><g transform="translate(36 36)"><rect width="${26 + c.name.length * 9.6}" height="34" rx="17" fill="${c.c1}" fill-opacity=".2" stroke="${c.c2}" stroke-opacity=".5"/><text x="${(26 + c.name.length * 9.6) / 2}" y="22.5" text-anchor="middle" ${F} font-size="16" font-weight="500" fill="#fff">${xml(c.name)}</text></g><text ${F} font-size="34" font-weight="500" letter-spacing="-1" fill="#fff">${ls.map((l, i) => `<tspan x="36" y="${132 + i * 44}">${xml(l)}</tspan>`).join('')}</text><g transform="translate(36 316)"><circle cx="11" cy="11" r="8" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M11 3a8 8 0 0 1 8 8" fill="none" stroke="${c.c2}" stroke-width="3.2"/><text x="30" y="16" ${F} font-size="16" font-weight="600" fill="#fff">Easytoolkit</text></g></svg>`;
+    fs.writeFileSync(ROOT + f, svg);
+    return '/' + f;
+  };
+  const card = p => `<a class="bcard" href="/blog/${p.slug}"><img src="${thumbFor(p)}" width="640" height="360" alt="${esc(p.h1)}" loading="lazy" decoding="async"><div class="bb"><div class="bm"><span class="tg">${esc((CATS[p.cat] || CATS.calculators).name)}</span><time datetime="${p.published}">${fmt(p.published)}</time></div><h2>${esc(p.h1)}</h2><p>${esc(p.desc)}</p><span class="rd">${esc(p.read)} · Read →</span></div></a>`;
+  const usedCats = Object.keys(CATS).filter(k => sorted.some(p => p.cat === k));
+  const listing = (list, base, name, extraTitle, cur) => {
+    const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    for (let n = 1; n <= pages; n++) {
+      const slice = list.slice((n - 1) * PER_PAGE, n * PER_PAGE);
+      const pathOf = k => k === 1 ? base : `${base}/page/${k}`;
+      const path = pathOf(n);
+      const title = `${name}${n > 1 ? ` (page ${n})` : ''}: ${extraTitle}`;
+      const desc = `Plain-English guides from Easytoolkit${cur ? ` about ${(CATS[cur]).name}` : ''}. Free tools, no sign-up.${n > 1 ? ` Page ${n} of ${pages}.` : ''}`;
+      const ld = [
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: name, url: abs(path), description: desc, mainEntity: { '@type': 'ItemList', itemListElement: slice.map((p, i) => ({ '@type': 'ListItem', position: (n - 1) * PER_PAGE + i + 1, url: abs('/blog/' + p.slug), name: p.h1 })) } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, ...(cur ? [{ '@type': 'ListItem', position: 3, name: CATS[cur].name, item: abs(base) }] : [])] },
+      ];
+      const chips = `<nav class="bcats" aria-label="Topics"><a href="/blog"${!cur ? ' aria-current="page"' : ''}>All <span>${sorted.length}</span></a>${usedCats.map(k => `<a href="/blog/category/${k}"${cur === k ? ' aria-current="page"' : ''}>${esc(CATS[k].name)} <span>${sorted.filter(p => p.cat === k).length}</span></a>`).join('')}</nav>`;
+      const win = []; for (let k = 1; k <= pages; k++) if (k === 1 || k === pages || Math.abs(k - n) <= 2) win.push(k);
+      const pg = pages > 1 ? `<nav class="pg" aria-label="Pagination">${n > 1 ? `<a rel="prev" href="${pathOf(n - 1)}">← Newer</a>` : '<span class="off">← Newer</span>'}${win.map((k, i) => `${i && k - win[i - 1] > 1 ? '<span class="dots">…</span>' : ''}<a href="${pathOf(k)}"${k === n ? ' aria-current="page"' : ''}>${k}</a>`).join('')}${n < pages ? `<a rel="next" href="${pathOf(n + 1)}">Older →</a>` : '<span class="off">Older →</span>'}</nav>` : '';
+      const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -257,6 +293,7 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${abs(path)}">
+${n > 1 ? `<link rel="prev" href="${abs(pathOf(n - 1))}">` : ''}${n < pages ? `<link rel="next" href="${abs(pathOf(n + 1))}">` : ''}
 <meta name="theme-color" content="#000103">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
@@ -268,7 +305,23 @@ ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <style>
 ${baseStyle}
-.art.wide{max-width:1180px;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}.pcard img{object-fit:contain!important;background:#04080f}.pl{display:grid;gap:16px;margin:26px 0 10px}.art.wide .lede{max-width:720px}
+.art.wide{max-width:1180px;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}.art.wide .lede{max-width:720px;margin-bottom:18px}
+.bcats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}.bcats::-webkit-scrollbar{display:none}
+.bcats a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:.15s}.bcats a:hover{background:rgba(255,255,255,.09)}.bcats a span{font-size:12px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.1)}
+.bcats a[aria-current=page]{background:linear-gradient(180deg,#0569FF,#36A4FF);border-color:transparent}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:6px 0 12px}
+@media(max-width:980px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bcard{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.11);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.035);text-decoration:none;color:#fff!important;transition:border-color .25s,transform .3s,box-shadow .3s}
+.bcard:hover{border-color:rgba(54,164,255,.5);transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(5,105,255,.9)}
+.bcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#04080f}
+.bb{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}.bm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut)}
+.tg{padding:3px 10px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);color:#BFE0FF;font-size:12px}
+.bcard h2{font:500 17.5px/1.3 Inter,sans-serif;letter-spacing:-.02em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bcard p{margin:0;font-size:14px;line-height:1.55;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bcard .rd{margin-top:auto;padding-top:4px;font-size:13.5px;color:#7DBBFF;font-weight:500}
+.pg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:28px 0 6px}
+.pg a,.pg .off,.pg .dots{min-width:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500}.pg .off{opacity:.4}.pg .dots{border:0;background:none;min-width:auto;padding:0 4px}
+.pg a:hover{background:rgba(255,255,255,.09)}.pg a[aria-current=page]{background:linear-gradient(180deg,#0569FF,#36A4FF);border-color:transparent}
 .soon2{margin-top:26px;padding:16px 18px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);color:var(--mut);font-size:15px}
 </style>
 <link rel="stylesheet" href="/assets/dark.css">
@@ -278,19 +331,26 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
 ${hdr('/', 'Home')}
 ${bnav('blog')}
 <main class="art wide">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › Blog</nav>
-<h1>Easytoolkit blog</h1>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › ${cur ? `<a href="/blog">Blog</a> › ${esc(CATS[cur].name)}` : 'Blog'}</nav>
+<h1>${esc(cur ? `${CATS[cur].name} guides` : 'Easytoolkit blog')}</h1>
 <p class="lede">Plain-English guides to the tools people use every day. Free, no sign-up, no fluff.</p>
-<div class="pl">${POSTS.map(p => `<a class="pcard" href="/blog/${p.slug}"><img src="${p.thumb}" width="960" height="480" alt="${esc(p.h1)}" loading="lazy" decoding="async"><div class="pt"><span class="tg">Temp Email</span><h2>${esc(p.h1)}</h2><p>${esc(p.desc)}</p><span class="mt">${new Date(p.published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · ${esc(p.read)}</span><span class="rd">Read the guide →</span></div></a>`).join('')}</div>
-<p class="soon2">More guides are on the way: temp email for OTP codes, disposable email vs alias, and ATS-friendly resumes.</p>
+${chips}
+<div class="bgrid">${slice.map(card).join('')}</div>
+${pg}
+${list.length < 4 && !cur ? '<p class="soon2">More guides are on the way: temp email for OTP codes, disposable email vs alias, and ATS-friendly resumes.</p>' : ''}
 </main>
 ${foot}
 ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 </body>
 </html>
 `;
-    write('blog/index.html', html);
-    out.push({ path, pri: '0.7' });
-  }
+      const file = (path.slice(1) + (path === '/blog' ? '/index' : '')) + '.html';
+      fs.mkdirSync(ROOT + file.split('/').slice(0, -1).join('/'), { recursive: true });
+      write(file, html);
+      out.push({ path, pri: n === 1 ? '0.7' : '0.4' });
+    }
+  };
+  listing(sorted, '/blog', 'Easytoolkit Blog', 'Free Guides on Temp Email, Resumes, Invoices and Calculators', null);
+  for (const k of usedCats) listing(sorted.filter(p => p.cat === k), `/blog/category/${k}`, `${CATS[k].name} Guides`, 'Free How-To Articles | Easytoolkit', k);
   return { pages: out, posts: POSTS };
 }
