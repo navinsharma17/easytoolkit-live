@@ -1,0 +1,6 @@
+const fs=require('fs');eval(fs.readFileSync(__dirname+'/data2.js','utf8')+';global.CATS=CATS;');
+const full=n=>/Generator|Converter|Conversion|Roller|Counter|Encode/.test(n)?n:n+' Calculator';
+let tot=CATS.reduce((a,c)=>a+c.groups.reduce((b,g)=>b+g[1].length,0),0);
+let md=`# Easytoolkit tool inventory\n\nSource: calculator.net home page and its "All calculators" sitemap, read 2026-12-06. Every tool listed there is covered, plus Easytoolkit's 4 free super tools (${tot} tools). Easytoolkit regroups them into ${CATS.length} of its own categories, so the grouping below is ours, not calculator.net's.\n\nNot carried over: calculator.net's "Calculators for your site" embed widgets (Mortgage, Math, Scientific, Love, Concrete). These could become an "Embed on your site" feature later.\n\nMapping back to calculator.net's four sections: Financial (75) is Money & Finance; Fitness & Health (31) is Health & Fitness; Math (44) is Math; Other (54) is split across Date & Time, Home & Construction, Science & Engineering, Auto & Travel, Tech & Developer and Everyday & Lifestyle.\n\n`;
+for(const c of CATS){const n=c.groups.reduce((b,g)=>b+g[1].length,0);md+=`## ${c.name} (${n})\n\n`;for(const [g,ts] of c.groups)md+=`**${g}** (${ts.length}): ${ts.map(full).join(', ')}\n\n`}
+fs.writeFileSync('/mnt/project-files/easytoolkit/tool-inventory.md',md);console.log(tot);
