@@ -1,6 +1,7 @@
 // Builds calculator pages, the category hub and the browser bundle from src/calcs/*.mjs
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { CATMETA } from '../src/calcs/kit.mjs';
 
 export async function buildCalcs(ctx) {
   const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT } = ctx;
@@ -9,7 +10,7 @@ export async function buildCalcs(ctx) {
   const calcs = []; const constNames = [];
   for (const f of defFiles) {
     const mod = await import(pathToFileURL(dir + f).href + '?t=' + Date.now());
-    for (const [k, v] of Object.entries(mod)) if (v && typeof v === 'object' && v.slug) { calcs.push({ ...v, _file: f }); constNames.push(k); }
+    for (const [k, v] of Object.entries(mod)) if (v && typeof v === 'object' && v.slug) { calcs.push({ cat: 'finance', ...v, _file: f }); constNames.push(k); }
   }
   for (const c of calcs) if (c.title.length > 68) c.title = c.title.replace(/ \| Easytoolkit$/, '');
   const slugs = new Set(calcs.map(c => c.slug));
@@ -48,17 +49,18 @@ ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n
 <link rel="stylesheet" href="/assets/calc.css">
 ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
 </head>`;
-  const top = `<div class="bg" aria-hidden="true"></div>
-<div class="w"><header class="top"><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="sp"></span><a class="pill" href="/finance-calculators">All finance tools</a><a class="pill" href="/temp-mail">Temp Email</a></header>`;
+  const topFor = (CM, hubPath) => `<div class="bg" aria-hidden="true"></div>
+<div class="w"><header class="top"><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="sp"></span><a class="pill" href="${hubPath}">All ${esc(CM.name.toLowerCase())}</a><a class="pill" href="/temp-mail">Temp Email</a></header>`;
   const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>`;
   const ad = '<div class="ad-slot" aria-label="Advertisement"></div>';
+  const DISC = { finance: 'Results are estimates for general information, not financial, tax or legal advice. Rates, taxes and fees vary by lender and location.', health: 'This calculator is for general information and is not medical advice. Talk to a doctor or qualified professional about your health.', default: 'Results are for general information. Check important figures before relying on them.' };
   const out = []; const live = {};
 
   for (const c of calcs) {
-    const path = '/' + c.slug; live[c.name.replace(/ Calculator$/, '')] = path; live[c.name] = path;
+    const CM = CATMETA[c.cat], hubPath = CM.path, top = topFor(CM, hubPath); const path = '/' + c.slug; live[c.name.replace(/ Calculator$/, '')] = path; live[c.name] = path;
     const ld = [
-      { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: abs(path), applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: c.desc, keywords: c.keywords.join(', ') },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Money & Finance', item: abs('/finance-calculators') }, { '@type': 'ListItem', position: 3, name: c.name, item: abs(path) }] },
+      { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: abs(path), applicationCategory: CM.app, operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: c.desc, keywords: c.keywords.join(', ') },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: CM.name, item: abs(CM.path) }, { '@type': 'ListItem', position: 3, name: c.name, item: abs(path) }] },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use the ${c.name}`, step: c.how.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) },
     ];
@@ -66,7 +68,7 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
     const html = `${head(c.title, c.desc, path, ld)}
 <body data-calc="${c.slug}">
 ${top}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/finance-calculators">Money &amp; Finance</a> › ${esc(c.name)}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="${CM.path}">${esc(CM.name).replace(/&/g, '&amp;')}</a> › ${esc(c.name)}</nav>
 <h1>${esc(c.h1)}</h1><p class="lead">${esc(c.intro)}</p>
 <div class="grid"><section class="card" aria-label="Inputs"><h2 class="ct">Your numbers</h2><form id="form" onsubmit="return false" autocomplete="off"></form></section>
 <section class="card" aria-label="Results"><h2 class="ct">Your result</h2><div id="out" aria-live="polite"><noscript>This calculator needs JavaScript.</noscript></div></section></div>
@@ -77,7 +79,7 @@ ${ad}
 ${c.about ? `<h2>About ${esc(c.name.replace(/ Calculator$/, '').toLowerCase())}</h2>${c.about.map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
 <h2>Frequently asked questions</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 ${rel.length ? `<h2>Related calculators</h2><div class="rel">${rel.map(r => `<a href="/${r.slug}">${esc(r.name)}<small>${esc(r.short || '')}</small></a>`).join('')}</div>` : ''}
-<p class="disc">Results are estimates for general information, not financial, tax or legal advice. Rates, taxes and fees vary by lender and location.</p>
+<p class="disc">${esc(DISC[c.cat] || DISC.default)}</p>
 </div>
 ${foot}
 <script src="/assets/calcs.js" defer></script><script src="/assets/calc.js" defer></script>${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
@@ -87,25 +89,29 @@ ${foot}
     write(c.slug + '.html', html); out.push({ path, pri: '0.8' });
   }
 
-  // ---- category hub ----
-  const hubPath = '/finance-calculators';
-  const groups = {};
-  for (const c of calcs) (groups[c.group] ||= []).push(c);
-  const hubTitle = 'Free Money & Finance Calculators: Mortgage, Loan, Savings, Retirement & Tax | Easytoolkit';
-  const hubDesc = `${calcs.length} free finance calculators: mortgage, loan, auto, savings, compound interest, retirement, tax, salary and more. No sign-up, instant results.`;
-  const hub = `${head(hubTitle, hubDesc, hubPath, [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Money & Finance Calculators', url: abs(hubPath), description: hubDesc }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Money & Finance', item: abs(hubPath) }] }])}
+  // ---- category hubs ----
+  const cats = [];
+  for (const [id, CM] of Object.entries(CATMETA)) {
+    const list = calcs.filter(c => c.cat === id); if (!list.length) continue;
+    const groups = {}; for (const c of list) (groups[c.group] ||= []).push(c);
+    cats.push({ id, ...CM, list, groups });
+    const hubTitle = `Free ${CM.name} Calculators: ${list.slice(0, 4).map(c => c.name.replace(/ Calculator$/, '')).join(', ')} & More`;
+    const hubDesc = `${list.length} free ${CM.name.toLowerCase()} tools. ${CM.blurb}. No sign-up, instant results.`;
+    const hub = `${head(hubTitle, hubDesc, CM.path, [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: CM.name, url: abs(CM.path), description: hubDesc }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: CM.name, item: abs(CM.path) }] }])}
 <body>
-${top}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Money &amp; Finance</nav>
-<h1>Money &amp; Finance Calculators</h1><p class="lead">Mortgage, loans, savings, retirement and tax. Every calculator is free, instant and works without sign-up.</p>
-<div class="card" style="margin-bottom:18px"><div class="in"><input id="hq" type="search" placeholder="Search ${calcs.length} finance calculators…" aria-label="Search finance calculators" autocomplete="off"></div></div>
-${Object.entries(groups).map(([g, list]) => `<section class="hubg"><h2 style="font:700 20px Sora,sans-serif;margin:26px 0 12px">${esc(g)}</h2><div class="hub-g rel">${list.map(c => `<a href="/${c.slug}" data-n="${esc((c.name + ' ' + c.keywords.join(' ')).toLowerCase())}">${esc(c.name)}<small>${esc(c.short || '')}</small></a>`).join('')}</div></section>`).join('\n')}
+${topFor(CM, CM.path)}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(CM.name)}</nav>
+<h1>${esc(CM.name)}</h1><p class="lead">${esc(CM.blurb)}. Every tool is free, instant and works without sign-up.</p>
+<div class="card" style="margin-bottom:18px"><div class="in"><input id="hq" type="search" placeholder="Search ${list.length} tools…" aria-label="Search tools" autocomplete="off"></div></div>
+${Object.entries(groups).map(([g, items]) => `<section class="hubg"><h2 style="font:700 20px Sora,sans-serif;margin:26px 0 12px">${esc(g)}</h2><div class="hub-g rel">${items.map(c => `<a href="/${c.slug}" data-n="${esc((c.name + ' ' + c.keywords.join(' ')).toLowerCase())}">${esc(c.name)}<small>${esc(c.short || '')}</small></a>`).join('')}</div></section>`).join('\n')}
 ${ad}
+<p class="disc">${esc(DISC[id] || DISC.default)}</p>
 ${foot}
 <script>var q=document.getElementById('hq');q.addEventListener('input',function(){var v=q.value.toLowerCase().trim();document.querySelectorAll('.hub-g a').forEach(function(a){a.style.display=!v||a.dataset.n.indexOf(v)>-1?'':'none'});document.querySelectorAll('.hubg').forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('a'),function(a){return a.style.display!=='none'})?'':'none'})})</script>
 </body>
 </html>
 `;
-  write('finance-calculators.html', hub); out.push({ path: hubPath, pri: '0.9' });
-  return { pages: out, live, count: calcs.length, list: calcs };
+    write(CM.path.slice(1) + '.html', hub); out.push({ path: CM.path, pri: '0.9' });
+  }
+  return { pages: out, live, count: calcs.length, list: calcs, cats };
 }

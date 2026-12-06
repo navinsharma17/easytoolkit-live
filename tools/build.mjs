@@ -130,13 +130,10 @@ console.log('calculators:', CALC.count);
   const popular = ['mortgage-calculator', 'loan-calculator', 'compound-interest-calculator', 'income-tax-calculator', 'retirement-calculator', 'take-home-paycheck-calculator', 'currency-calculator', 'percent-off-calculator'].map(s => by[s]).filter(Boolean);
   const chips = popular.slice(0, 6).map(c => `<a class="chip" href="/${c.slug}">${esc(short(c.name))}</a>`).join('') + '<a class="chip" href="/temp-mail">Temp Email</a><a class="chip" href="/resume-maker">Resume Maker</a>';
   const cards = popular.map((c, i) => `<a class="card" href="/${c.slug}"><span class="ic" style="background:linear-gradient(135deg,${grads[i % grads.length]})">${esc(short(c.name).charAt(0))}</span><h3>${esc(short(c.name))}</h3><p>${esc(c.short)}</p><span class="go">Open →</span></a>`).join('');
-  const groups = {}; for (const c of L) (groups[c.group] ||= []).push(c);
-  const groupsHtml = Object.entries(groups).map(([g, items]) => `<div><h3>${esc(g)}</h3><ul>${items.map(c => `<li><a href="/${c.slug}">${esc(short(c.name))}</a></li>`).join('')}</ul></div>`).join('');
-  const dataSrc = read('src/data2.js'); const CATS = new Function(dataSrc + '; return CATS;')();
-  const soon = CATS.filter(c => c.id !== 'super' && c.id !== 'finance').map(c => `<div><b>${esc(c.name)}</b><small>${c.groups.reduce((n, g) => n + g[1].length, 0)} calculators planned</small></div>`).join('');
+  const catsHtml = CALC.cats.map(ct => `<div class="cat"><h3><a href="${ct.path}">${esc(ct.name)}</a><span>${ct.list.length} tools</span></h3><p>${esc(ct.blurb)}</p><ul>${ct.list.slice(0, 9).map(c => `<li><a href="/${c.slug}">${esc(short(c.name))}</a></li>`).join('')}</ul><a href="${ct.path}">See all ${ct.list.length} →</a></div>`).join('');
   const tools = L.map(c => ({ n: c.name.replace(/ Calculator$/, ''), s: c.short, u: '/' + c.slug, k: norm(c.keywords.join(' ') + ' ' + c.name), ...(popular.includes(c) ? { p: 1 } : {}) })).concat([{ n: 'Temp Email', s: 'Disposable inbox that deletes itself', u: '/temp-mail', k: 'temporary email disposable throwaway otp inbox fake mail' }, { n: 'Resume Maker', s: 'ATS-friendly resume in PDF or Word', u: '/resume-maker', k: 'cv curriculum vitae job builder ats' }]);
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9% ]+/g, ' '); }
-  write('index.html', read('src/tpl3.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--GROUPS-->', groupsHtml).replace('<!--SOON-->', soon).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
+  write('index.html', read('src/tpl3.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--CATS-->', catsHtml).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
 }
 
 for (const pg of PAGES) {

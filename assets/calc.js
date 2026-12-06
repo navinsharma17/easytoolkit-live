@@ -33,6 +33,7 @@ function build(){
   var lab='<label for="'+id+'"><span>'+f.label+'</span></label>';
   if(f.type==='select'){inner='<select id="'+id+'">'+f.opts.map(function(o){return '<option value="'+o[0]+'"'+(String(o[0])===String(vals[f.id])?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'}
   else if(f.type==='area'){inner='<textarea id="'+id+'" rows="4" spellcheck="false">'+String(vals[f.id]).replace(/</g,'&lt;')+'</textarea>'}
+  else if(f.type==='text'){inner='<input id="'+id+'" type="text" autocomplete="off" spellcheck="false" value="'+String(vals[f.id]).replace(/"/g,'&quot;')+'"'+(f.ph?' placeholder="'+f.ph+'"':'')+'>'}
   else if(f.type==='date'){inner='<input id="'+id+'" type="date" value="'+vals[f.id]+'">'}
   else{
    var pre=f.type==='money'?'<span class="u l" data-sym>'+sym()+'</span>':'';
@@ -45,7 +46,8 @@ function build(){
   else{if(pair){form.appendChild(pair);pair=null}form.appendChild(w)}
  });
  if(pair)form.appendChild(pair);
- var b=el('div',{class:'btns'},'<button class="btn" id="b-reset" type="button">Reset</button><button class="btn" id="b-link" type="button">Copy link</button><button class="btn" id="b-print" type="button">Print</button>');
+ if(C.keypad){var pd=el('div',{class:'pad'},C.keypad.map(function(r){return r.map(function(k){var a=typeof k==='string'?[k,k]:k;return '<button type="button" class="k'+(a[2]?' '+a[2]:'')+'" data-k="'+String(a[1]).replace(/"/g,'&quot;')+'">'+a[0]+'</button>'}).join('')}).join(''));pd.style.gridTemplateColumns='repeat('+C.keypad[0].length+',1fr)';form.appendChild(pd)}
+ var b=el('div',{class:'btns'},''+(C.reroll?'<button class="btn p" id="b-roll" type="button">'+(C.reroll===true?'Generate again':C.reroll)+'</button>':'')+'<button class="btn" id="b-reset" type="button">Reset</button><button class="btn" id="b-link" type="button">Copy link</button><button class="btn" id="b-print" type="button">Print</button>');
  form.appendChild(b);
 }
 function fmtIn(f,v){if(f.type==='money'||f.type==='num'||f.type==='pct'||f.type==='int'){return (v===''||v==null||isNaN(v))?'':new Intl.NumberFormat('en',{maximumFractionDigits:f.type==='pct'?4:(f.dp!=null?f.dp:2),useGrouping:f.type==='money'}).format(v)}return v}
@@ -54,7 +56,7 @@ function read(){
  C.fields.forEach(function(f){
   var w=els[f.id],i=$('#f-'+f.id),em=$('.em',w);
   if(f.show){w.style.display=f.show(vals)?'':'none'}
-  if(f.type==='select'||f.type==='area'||f.type==='date'||f.type==='text'){vals[f.id]=i.value;return}
+  if(f.type==='select'||f.type==='area'||f.type==='date'||f.type==='text'||f.type==='time'){vals[f.id]=i.value;return}
   var n=parse(i.value);vals[f.id]=n;var msg='';
   if(f.show&&!f.show(vals)){w.classList.remove('bad');em.style.display='none';return}
   if(isNaN(n)){msg=f.opt?'':'Enter a number'}
@@ -142,7 +144,9 @@ form.addEventListener('change',function(e){
 });
 document.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
- if(b.id==='b-reset'){C.fields.forEach(function(f){vals[f.id]=f.def});localStorage.removeItem('etk-v-'+slug);history.replaceState(null,'',location.pathname);build();render()}
+ if(b.dataset.k!=null){var inp=$('#f-'+(C.keypadField||C.fields[0].id)),k=b.dataset.k,s0=inp.selectionStart==null?inp.value.length:inp.selectionStart,en=inp.selectionEnd==null?s0:inp.selectionEnd;if(k==='@C'){inp.value='';s0=0}else if(k==='@B'){if(s0===en&&s0>0){inp.value=inp.value.slice(0,s0-1)+inp.value.slice(en);s0--}else{inp.value=inp.value.slice(0,s0)+inp.value.slice(en)}}else{inp.value=inp.value.slice(0,s0)+k+inp.value.slice(en);s0+=k.length}try{inp.setSelectionRange(s0,s0)}catch(x){}inp.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(b.id==='b-roll'){vals.__r=(vals.__r||0)+1;render()}
+ else if(b.id==='b-reset'){C.fields.forEach(function(f){vals[f.id]=f.def});localStorage.removeItem('etk-v-'+slug);history.replaceState(null,'',location.pathname);build();render()}
  else if(b.id==='b-print')print();
  else if(b.id==='b-link'){var o={};C.fields.forEach(function(f){o[f.id]=vals[f.id]});var u=location.origin+location.pathname+'#'+encodeURIComponent(JSON.stringify(o));history.replaceState(null,'',u);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied ✓'},function(){b.textContent='Link in address bar'});setTimeout(function(){b.textContent='Copy link'},1800)}
  else if(b.dataset.csv!=null){var r=window.__etkLast,t=(r.tables||[r.table])[+b.dataset.csv];var strip=function(s){return '"'+String(s).replace(/<[^>]+>/g,'').replace(/"/g,'""')+'"'};var csv=[t.cols].concat(t.rows).map(function(x){return x.map(strip).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=slug+'.csv';document.body.appendChild(a);a.click();a.remove()}
