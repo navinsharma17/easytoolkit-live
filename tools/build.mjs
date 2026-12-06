@@ -95,7 +95,7 @@ const legalTpl = (h, body) => `<!DOCTYPE html>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FBFCFF;color:#0B1220;font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 0 0,#C9D7FF,transparent 70%),radial-gradient(36vw 36vw at 100% 20%,#C2F3F6,transparent 70%)}
-.w{max-width:780px;margin:0 auto;padding:0 max(4vw,22px)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;border:1px solid rgba(15,30,70,.12);background:rgba(255,255,255,.85);font:600 14px Inter,sans-serif;text-decoration:none;color:inherit;white-space:nowrap;transition:background .15s,transform .15s}.back:hover{background:#fff;transform:translateX(-2px)}.hbk{display:flex;align-items:center;gap:10px;min-width:0}.w{max-width:780px;margin:0 auto;padding:0 max(4vw,22px)}
 header{display:flex;align-items:center;gap:12px;padding:18px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 20px Sora,sans-serif;letter-spacing:-.03em}
 .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:conic-gradient(from 200deg,#2457F5,#12B5C9,#7B5CFF,#2457F5);color:#fff}
@@ -107,7 +107,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14
 </style>
 </head>
 <body><div class="bg" aria-hidden="true"></div>
-<div class="w"><header><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a></header>
+<div class="w"><header><div class="hbk"><a class="back" href="/" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a></div></header>
 <main><h1>${esc(h)}</h1>${body}</main>
 <footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>
 </body>
@@ -136,12 +136,14 @@ console.log('calculators:', CALC.count);
   const grads = ['#2457F5,#12B5C9', '#7B5CFF,#2457F5', '#FF5B45,#F5A524', '#12B5C9,#22B573', '#2457F5,#7B5CFF', '#F5A524,#FF5B45'];
   const short = n => n.replace(/ Calculator$/, '');
   const popular = ['mortgage-calculator', 'loan-calculator', 'compound-interest-calculator', 'income-tax-calculator', 'retirement-calculator', 'take-home-paycheck-calculator', 'currency-calculator', 'percent-off-calculator'].map(s => by[s]).filter(Boolean);
-  const chips = popular.slice(0, 6).map(c => `<a class="chip" href="/${c.slug}">${esc(short(c.name))}</a>`).join('') + '<a class="chip" href="/temp-mail">Temp Email</a><a class="chip" href="/resume-maker">Resume Maker</a><a class="chip" href="/invoice-maker">Invoice Maker</a>';
+  const chips = '<a class="chip sp1" href="/invoice-maker">Invoice Maker</a><a class="chip sp1" href="/resume-maker">Resume Maker</a><a class="chip sp1" href="/temp-mail">Temp Email</a>' + popular.slice(0, 3).map(c => `<a class="chip" href="/${c.slug}">${esc(short(c.name))}</a>`).join('');
   const cards = popular.map((c, i) => `<a class="card" href="/${c.slug}"><span class="ic" style="background:linear-gradient(135deg,${grads[i % grads.length]})">${esc(short(c.name).charAt(0))}</span><h3>${esc(short(c.name))}</h3><p>${esc(c.short)}</p><span class="go">Open →</span></a>`).join('');
-  const catsHtml = CALC.cats.map(ct => `<div class="cat"><h3><a href="${ct.path}">${esc(ct.name)}</a><span>${ct.list.length} tools</span></h3><p>${esc(ct.blurb)}</p><ul>${ct.list.slice(0, 9).map(c => `<li><a href="/${c.slug}">${esc(short(c.name))}</a></li>`).join('')}</ul><a href="${ct.path}">See all ${ct.list.length} →</a></div>`).join('');
+  const catsHtml = '';
+  const catTabs = CALC.cats.map(ct => `<button type="button" role="tab" aria-selected="false" aria-controls="p-${ct.id}" id="t-${ct.id}">${esc(ct.name)} <span>${ct.list.length}</span></button>`).join('');
+  const catPanels = CALC.cats.map(ct => `<div class="panel" id="p-${ct.id}" role="tabpanel" aria-labelledby="t-${ct.id}"><h3><a href="${ct.path}" style="text-decoration:none">${esc(ct.name)}</a></h3><p>${esc(ct.blurb)}</p><div class="tl">${ct.list.map(c => `<a href="/${c.slug}">${esc(short(c.name))}</a>`).join('')}</div><a class="all" href="${ct.path}">Open the ${esc(ct.name)} page →</a></div>`).join('');
   const tools = L.map(c => ({ n: c.name.replace(/ Calculator$/, ''), s: c.short, u: '/' + c.slug, k: norm(c.keywords.join(' ') + ' ' + c.name), ...(popular.includes(c) ? { p: 1 } : {}) })).concat([{ n: 'Temp Email', s: 'Disposable inbox that deletes itself', u: '/temp-mail', k: 'temporary email disposable throwaway otp inbox fake mail' }, { n: 'Resume Maker', s: 'ATS-friendly resume in PDF or Word', u: '/resume-maker', k: 'cv curriculum vitae job builder ats' }, { n: 'Invoice Maker', s: 'Free invoice, quote and receipt generator with PDF download', u: '/invoice-maker', k: 'invoice generator bill receipt quote estimate billing template pdf' }]);
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9% ]+/g, ' '); }
-  write('index.html', read('src/tpl3.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--CATS-->', catsHtml).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
+  write('index.html', read('src/tpl4.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--CATTABS-->', catTabs).replace('<!--CATPANELS-->', catPanels).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
 }
 
 for (const pg of PAGES) {

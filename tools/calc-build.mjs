@@ -50,15 +50,15 @@ ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n
 <link rel="stylesheet" href="/assets/calc.css">
 ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
 </head>`;
-  const topFor = (CM, hubPath) => `<div class="bg" aria-hidden="true"></div>
-<div class="w"><header class="top"><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="sp"></span><a class="pill" href="${hubPath}">All ${esc(CM.name.toLowerCase())}</a><a class="pill" href="/temp-mail">Temp Email</a></header>`;
+  const topFor = (CM, hubPath, backTo = '/') => `<div class="bg" aria-hidden="true"></div>
+<div class="w"><header class="top"><a class="back" href="${backTo}" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a><span class="sp"></span><a class="pill" href="${hubPath}">All ${esc(CM.name.toLowerCase())}</a><a class="pill" href="/temp-mail">Temp Email</a></header>`;
   const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>`;
   const ad = '<div class="ad-slot" aria-label="Advertisement"></div>';
   const DISC = { finance: 'Results are estimates for general information, not financial, tax or legal advice. Rates, taxes and fees vary by lender and location.', health: 'This calculator is for general information and is not medical advice. Talk to a doctor or qualified professional about your health.', default: 'Results are for general information. Check important figures before relying on them.' };
   const out = []; const live = {};
 
   for (const c of calcs) {
-    const CM = CATMETA[c.cat], hubPath = CM.path, top = topFor(CM, hubPath); const path = '/' + c.slug; live[c.name.replace(/ Calculator$/, '')] = path; live[c.name] = path;
+    const CM = CATMETA[c.cat], hubPath = CM.path, top = topFor(CM, hubPath, hubPath); const path = '/' + c.slug; live[c.name.replace(/ Calculator$/, '')] = path; live[c.name] = path;
     const ld = [
       { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: abs(path), applicationCategory: CM.app, operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: c.desc, keywords: c.keywords.join(', ') },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: CM.name, item: abs(CM.path) }, { '@type': 'ListItem', position: 3, name: c.name, item: abs(path) }] },

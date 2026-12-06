@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FBFCFF;color:#0B1220;font:17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(40vw 40vw at 0 0,#C9D7FF,transparent 70%),radial-gradient(36vw 36vw at 100% 20%,#C2F3F6,transparent 70%)}
-.w{max-width:780px;margin:0 auto;padding:0 max(4vw,22px)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;border:1px solid rgba(15,30,70,.12);background:rgba(255,255,255,.85);font:600 14px Inter,sans-serif;text-decoration:none;color:inherit;white-space:nowrap;transition:background .15s,transform .15s}.back:hover{background:#fff;transform:translateX(-2px)}.hbk{display:flex;align-items:center;gap:10px;min-width:0}.w{max-width:780px;margin:0 auto;padding:0 max(4vw,22px)}
 header{display:flex;align-items:center;gap:12px;padding:18px 0}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 20px Sora,sans-serif;letter-spacing:-.03em}
 .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:conic-gradient(from 200deg,#2457F5,#12B5C9,#7B5CFF,#2457F5);color:#fff}
@@ -22,7 +22,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14
 </style>
 </head>
 <body><div class="bg" aria-hidden="true"></div>
-<div class="w"><header><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a></header>
+<div class="w"><header><div class="hbk"><a class="back" href="/" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a></div></header>
 <main><h1>Page not found</h1><p>This page moved or doesn't exist. Easytoolkit has a new home, and some older tools are being rebuilt.</p><form action="/" method="get" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><label for="q404" style="position:absolute;left:-9999px">Search tools</label><input id="q404" name="q" placeholder="Search calculators and tools" style="flex:1 1 240px;min-height:48px;border-radius:14px;border:1px solid #D5DBE7;padding:0 14px;font:inherit"><button style="min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#0B1220;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer">Search</button></form><p><a href="/">Go to the homepage</a></p></main>
 <footer><span>© 2026 Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer></div>
 </body>

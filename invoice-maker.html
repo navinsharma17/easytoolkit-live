@@ -54,6 +54,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 /* layout */
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:20px max(5vw,22px) 90px;max-width:1500px;margin:0 auto}
 .edit{display:flex;flex-direction:column;gap:12px}
+#secs{display:flex;flex-direction:column;gap:14px}
 .pv{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 92px)}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.pv{position:static;max-height:none}.app[data-tab=edit] .pv,.app[data-tab=prev] .edit{display:none}}
 .tabs{display:none}
@@ -215,6 +216,7 @@ footer a{color:inherit}
  .scale{transform:none!important;width:auto!important;height:auto!important}
  .page{box-shadow:none!important;background-image:none!important;margin:0!important;width:210mm!important;min-height:297mm!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;border:1px solid rgba(15,30,70,.12);background:rgba(255,255,255,.85);font:600 14px Inter,sans-serif;text-decoration:none;color:inherit;white-space:nowrap;transition:background .15s,transform .15s}.back:hover{background:#fff;transform:translateX(-2px)}.hbk{display:flex;align-items:center;gap:10px;min-width:0}
 </style>
 </head>
 <body>
@@ -232,7 +234,7 @@ footer a{color:inherit}
 </svg>
 
 <div class="topbar">
-  <a class="logo" id="home" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a>
+  <a class="back" href="/" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back</span></a><a class="logo" id="home" href="/"><span class="mark">=</span><span>Easy<b>toolkit</b></span></a>
   <h1 class="tt">Free Invoice Maker</h1>
   <span class="saved" id="saved"><i></i>Saved in this browser</span>
   <div class="tbr">
