@@ -26,6 +26,7 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
     desc: 'A plain-English guide to temporary email: how a disposable inbox works, 7 good uses, 5 times not to use one, and how to receive an OTP code in under a minute. Free, no sign-up.',
     keywords: 'temp email, temporary email, disposable email, 10 minute email, temp mail for OTP, fake email address, burner email',
     og: '/assets/blog/og-what-is-temp-email.png',
+    thumb: '/assets/blog/temp-email-hero.svg',
     published: '2026-12-06',
     read: '7 min read',
     lede: 'A temp email is a real inbox that you do not have to keep. You get an address in one click, receive the message you need, then the address deletes itself. Here is how it works, what it is good for, and where it can bite you.',
@@ -139,6 +140,12 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
 .pc b{display:block;font-weight:500;font-size:16.5px;color:#fff;margin-bottom:4px}.pc p{margin:0;font-size:15px;line-height:1.6;color:var(--mut)}
 .pc.ok{border-color:rgba(54,164,255,.28);background:linear-gradient(180deg,rgba(5,105,255,.12),rgba(255,255,255,.02))}
 .pc.no{border-color:rgba(255,130,120,.28);background:linear-gradient(180deg,rgba(255,90,80,.09),rgba(255,255,255,.02))}
+.bnav{display:flex;gap:8px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:4px max(5vw,22px) 10px;scrollbar-width:none}.bnav::-webkit-scrollbar{display:none}
+.bnav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:.15s}.bnav a:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.25)}.bnav a[aria-current=page]{background:linear-gradient(180deg,#0569FF,#36A4FF);border-color:transparent}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;border:1px solid rgba(255,255,255,.11);border-radius:22px;overflow:hidden;background:rgba(255,255,255,.035);text-decoration:none;color:#fff!important;transition:border-color .25s,transform .3s}.pcard:hover{border-color:rgba(54,164,255,.5);transform:translateY(-3px)}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;min-height:210px}.pcard .pt{padding:24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.pcard .tg{align-self:flex-start;font-size:12.5px;padding:4px 12px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);color:#BFE0FF}.pcard h2{font:500 clamp(22px,3vw,28px)/1.2 Inter,sans-serif;letter-spacing:-.03em;margin:0}.pcard p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.6}.pcard .mt{font-size:13.5px;color:var(--mut)}.pcard .rd{color:#7DBBFF;font-weight:500;font-size:15px}
+@media(max-width:700px){.pcard{grid-template-columns:minmax(0,1fr)}.pcard img{min-height:0;aspect-ratio:2/1}}
 .fig{margin:0 0 26px}.fig img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(255,255,255,.1)}.fig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;text-align:center}.fig.hero{margin:0 0 28px}.fig.hero img{box-shadow:0 30px 80px -30px rgba(5,105,255,.7)}
 .pi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;margin-bottom:12px;background:rgba(5,105,255,.22);color:#8CC4FF}.pc.no .pi{background:rgba(255,90,80,.16);color:#FF9AA2}
 .note{border-left:3px solid #36A4FF;background:rgba(5,105,255,.1);border-radius:0 14px 14px 0;padding:14px 18px}
@@ -156,6 +163,22 @@ export function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead,
 header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}footer{max-width:1180px;margin:30px auto 0;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}
 `;
 
+  const baseStyle = `:root{--bg:#000103;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.11)}*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,22px)}
+header{display:flex;align-items:center;gap:12px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font:600 19px Inter,sans-serif;letter-spacing:-.03em}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px 0 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 14px Inter,sans-serif;text-decoration:none;color:#fff;white-space:nowrap}.back:hover{background:rgba(255,255,255,.1)}.hbk{display:flex;align-items:center;gap:12px}
+.free{margin-left:auto;font-weight:500;font-size:13px;color:#fff;padding:9px 14px;border-radius:99px;background:linear-gradient(180deg,#0569FF,#36A4FF)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);color:#fff;text-decoration:none!important;font-weight:500;font-size:15px;white-space:nowrap}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14px;color:var(--mut)}footer a{color:inherit}footer a:hover{color:#fff}
+@media(max-width:420px){.free{display:none}.back span{display:none}.back{padding:0 12px}}
+${css}
+`;
+  const bnav = cur => `<nav class="bnav" aria-label="Site"><a href="/blog"${cur === 'blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/temp-mail">Temp Email</a><a href="/resume-maker">Resume Maker</a><a href="/invoice-maker">Invoice Maker</a><a href="/">All calculators</a></nav>`;
+  const backBtn = (href, label) => `<a class="back" href="${href}" aria-label="Back to ${label}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>${label}</span></a>`;
+  const hdr = (href, label) => `<header><div class="hbk">${backBtn(href, label)}<a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div><span class="free">100% free · no sign-up</span></header>`;
+  const foot = `<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer>`;
   const out = [];
   for (const p of POSTS) {
     const path = '/blog/' + p.slug;
@@ -163,7 +186,7 @@ header{max-width:1180px;margin:0 auto;padding-left:max(5vw,22px);padding-right:m
     const body = p.body.replace('${FAQ}', faq);
     const ld = [
       { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: today, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og)], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Temp Email', item: abs('/temp-mail') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ];
     const html = `<!DOCTYPE html>
@@ -187,25 +210,15 @@ ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000103;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.11)}*{box-sizing:border-box;min-width:0}
-body{margin:0;font:400 16px/1.6 Inter,system-ui,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,22px)}
-header{display:flex;align-items:center;gap:12px;padding:16px 0}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font:600 19px Inter,sans-serif;letter-spacing:-.03em}
-.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 16px 0 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 14px Inter,sans-serif;text-decoration:none;color:#fff;white-space:nowrap}.back:hover{background:rgba(255,255,255,.1)}.hbk{display:flex;align-items:center;gap:12px}
-.free{margin-left:auto;font-weight:500;font-size:13px;color:#fff;padding:9px 14px;border-radius:99px;background:linear-gradient(180deg,#0569FF,#36A4FF)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);color:#fff;text-decoration:none!important;font-weight:500;font-size:15px;white-space:nowrap}
-footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:26px 0 40px;font-size:14px;color:var(--mut)}footer a{color:inherit}footer a:hover{color:#fff}
-@media(max-width:420px){.free{display:none}.back span{display:none}.back{padding:0 12px}}
-${css}
-</style>
+${baseStyle}</style>
 <link rel="stylesheet" href="/assets/dark.css">
 ${adsCss}${adsHead ? '\n' + adsHead : ''}
 </head>
 <body><div class="aur" aria-hidden="true"></div>
-<header><div class="hbk"><a class="back" href="/temp-mail" aria-label="Back to Temp Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Temp Email</span></a><a class="logo" href="/"><span class="mark"></span><span>Easytoolkit</span></a></div><span class="free">100% free · no sign-up</span></header>
+${hdr('/blog', 'Blog')}
+${bnav('')}
 <main class="art">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/temp-mail">Temp Email</a> › Guide</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › Guide</nav>
 <article>
 <h1>${esc(p.h1)}</h1>
 <p class="meta"><span>By the Easytoolkit team</span><span>Updated <time datetime="${today}">${new Date(today).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
@@ -219,13 +232,65 @@ ${body}
 <p class="by">Written by the Easytoolkit team. This guide is general information. Temp email is not suitable for banking or private data.</p>
 </article>
 </main>
-<footer><span>© ${new Date().getFullYear()} Easytoolkit · 100% free for lifetime</span><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></footer>
+${foot}
 ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 </body>
 </html>
 `;
     write('blog/' + p.slug + '.html', html);
     out.push({ path, pri: '0.8' });
+  }
+
+  // ---- blog index ----
+  {
+    const path = '/blog', title = 'Easytoolkit Blog: Free Guides on Temp Email, Resumes, Invoices and Calculators', desc = 'Plain-English guides from Easytoolkit: how temp email works, when to use it, and more. Free tools, no sign-up.';
+    const ld = [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Easytoolkit Blog', url: abs(path), description: desc, hasPart: POSTS.map(p => ({ '@type': 'Article', headline: p.title, url: abs('/blog/' + p.slug), datePublished: p.published, image: abs(p.og) })) },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs(path) }] },
+    ];
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${abs(path)}">
+<meta name="theme-color" content="#000103">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path)}">
+<meta property="og:image" content="${abs(POSTS[0].og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${abs(POSTS[0].og)}">
+${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+${baseStyle}
+.art.wide{max-width:1180px;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}.pcard img{object-fit:contain!important;background:#04080f}.pl{display:grid;gap:16px;margin:26px 0 10px}.art.wide .lede{max-width:720px}
+.soon2{margin-top:26px;padding:16px 18px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);color:var(--mut);font-size:15px}
+</style>
+<link rel="stylesheet" href="/assets/dark.css">
+${adsCss}${adsHead ? '\n' + adsHead : ''}
+</head>
+<body><div class="aur" aria-hidden="true"></div>
+${hdr('/', 'Home')}
+${bnav('blog')}
+<main class="art wide">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › Blog</nav>
+<h1>Easytoolkit blog</h1>
+<p class="lede">Plain-English guides to the tools people use every day. Free, no sign-up, no fluff.</p>
+<div class="pl">${POSTS.map(p => `<a class="pcard" href="/blog/${p.slug}"><img src="${p.thumb}" width="960" height="480" alt="${esc(p.h1)}" loading="lazy" decoding="async"><div class="pt"><span class="tg">Temp Email</span><h2>${esc(p.h1)}</h2><p>${esc(p.desc)}</p><span class="mt">${new Date(p.published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · ${esc(p.read)}</span><span class="rd">Read the guide →</span></div></a>`).join('')}</div>
+<p class="soon2">More guides are on the way: temp email for OTP codes, disposable email vs alias, and ATS-friendly resumes.</p>
+</main>
+${foot}
+${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
+</body>
+</html>
+`;
+    write('blog/index.html', html);
+    out.push({ path, pri: '0.7' });
   }
   return { pages: out, posts: POSTS };
 }
