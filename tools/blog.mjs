@@ -269,7 +269,7 @@ ${css}
 <link rel="canonical" href="${abs(path)}">
 ${p.preload ? `<link rel="preload" as="image" href="${p.preload}">` : ''}
 <meta name="theme-color" content="#000103">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="article"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
 <meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${abs(path)}">
 <meta property="og:image" content="${abs(p.og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.h1)}">
@@ -333,7 +333,7 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 <link rel="canonical" href="${abs(path)}">
 ${n > 1 ? `<link rel="prev" href="${abs(pathOf(n - 1))}">` : ''}${n < pages ? `<link rel="next" href="${abs(pathOf(n + 1))}">` : ''}
 <meta name="theme-color" content="#000103">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${abs(path)}">
 <meta property="og:image" content="${abs(POSTS[0].og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
