@@ -132,11 +132,6 @@
       "permanent": true
     },
     {
-      "source": "/blog",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/category/text-tools",
       "destination": "/developer-tools",
       "permanent": true
@@ -767,37 +762,7 @@
       "permanent": true
     },
     {
-      "source": "(+18",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "categories,",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "13",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "prompt",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "pages)",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/ai-skills",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "(2)",
       "destination": "/",
       "permanent": true
     },
@@ -807,17 +772,7 @@
       "permanent": true
     },
     {
-      "source": "(1)",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/ai-workflows",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "(1)",
       "destination": "/",
       "permanent": true
     },
@@ -827,27 +782,12 @@
       "permanent": true
     },
     {
-      "source": "(1)",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/prompt-packs",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "(1)",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/ai-guides",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "(1)",
       "destination": "/",
       "permanent": true
     }
