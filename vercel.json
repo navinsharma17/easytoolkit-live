@@ -125,6 +125,731 @@
       "source": "/category/developer-tools",
       "destination": "/developer-tools",
       "permanent": true
+    },
+    {
+      "source": "/ai-hub",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/text-tools",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/category/image-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/conversion-tools",
+      "destination": "/unit-converter",
+      "permanent": true
+    },
+    {
+      "source": "/category/generators",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/category/seo-webmaster-tools",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/category/youtube-content-creator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/social-media-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/network-security-tools",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/category/pdf-document-helpers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/api-developer-hub",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/category/icon-library-hub",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/website-template-hub",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/word-counter-character-counter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/case-converter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/slug-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/remove-extra-spaces",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-diff-checker",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/join-lines",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/count-occurrences",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/reverse-text",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/extract-initials-monogram",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/line-sorter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/duplicate-line-remover",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/add-line-numbers-prefix-suffix",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/nato-phonetic-alphabet",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-formatter-validator-minifier",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/yaml-converter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-key-sorter-tree-viewer",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-minifier-formatter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-minifier-formatter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/javascript-minifier",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sql-formatter-uppercaser",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-entity-encode-decode",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unicode-escape-unescape",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/hex-binary-encode-decode",
+      "destination": "/hex-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jwt-decoder",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/regex-tester-highlighter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/htaccess-redirect-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/css-gradient-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/box-shadow-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-compressor-resizer",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-format-converter",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-picker-palette-extractor",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/favicon-app-icon-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-cropper-aspect-ratio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/svg-png-converter",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/watermark-adder",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/color-converter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-ascii-codes",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/uuid-guid-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/qr-code-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/lorem-ipsum-dummy-text",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/fake-data-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/barcode-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/password-strength-checker",
+      "destination": "/password-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/meta-tag-preview-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/open-graph-card-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/robots-txt-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/xml-sitemap-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/seo-slug-meta-length-checker",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/heading-outline-inspector",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/keyword-list-cleaner-deduplicator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/redirect-header-checker-simulator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/youtube-thumbnail-downloader",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/youtube-id-extractor",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/youtube-embed-code-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/title-description-keyword-extractor",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tag-hashtag-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/hashtag-generator-organizer",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/bio-link-builder",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/line-break-spacer-formatter",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/social-character-counter",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unix-timestamp-converter",
+      "destination": "/date-time-calculators",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ip-user-agent-inspector",
+      "destination": "/ip-subnet-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/http-headers-inspector",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/url-domain-parser-query-extractor",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/hash-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/hmac-sha256-generator",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/rot13-caesar-cipher",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/base64url-encode-decode",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-viewer-page-rotator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-merger-splitter",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-compressor",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/agreement-letter-templates",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-merge",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-split",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/jpg-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/scan-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-jpg",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/word-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/excel-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/powerpoint-to-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/html-to-pdf",
+      "destination": "/developer-tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-word",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-excel",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-powerpoint",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/edit-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sign-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-rotate",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/organize-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/crop-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/add-page-numbers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/watermark-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/protect-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/unlock-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/repair-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/redact-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/compare-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/fill-pdf-form",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ocr-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ai-summarizer",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/translate-pdf",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-markdown",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-pdfa",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/free-api-directory",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ai-key-sandbox",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/icon-browser-search",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/icon-code-copier",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/website-starter-templates",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/template-zip-downloader",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/password-habits",
+      "destination": "/blog/password-generator-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/json-vs-yaml-configs",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/web-crypto-privacy",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/word-counter-tool-comparison",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/ai-prompts",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(+18",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "categories,",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "13",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "prompt",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "pages)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-skills",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(2)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agents",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(1)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-workflows",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(1)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-templates",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(1)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/prompt-packs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(1)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-guides",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "(1)",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
