@@ -214,7 +214,10 @@ ${css}
     'tech': { name: 'Tech & Developer', icon: 'code', c1: '#2F6BFF', c2: '#7DA8FF' },
     'life': { name: 'Everyday & Lifestyle', icon: 'calc', c1: '#A33FD9', c2: '#D58CFF' },
     'calculators': { name: 'Calculators', icon: 'calc', c1: '#1FA971', c2: '#4BE8A0' },
+    'apps': { name: 'Free Apps', icon: 'file', c1: '#0569FF', c2: '#36A4FF' },
   };
+  // Listing category: the three app topics have one guide each, so they share one 'Free Apps' listing (avoids thin one-post pages)
+  const LC = p => ['temp-email', 'resume', 'invoice'].includes(p.cat) ? 'apps' : p.cat;
   IC.heart = `<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>`;
   IC.sigma = `<path d="M18 5H6l6 7-6 7h12"/>`;
   IC.house = `<path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/>`;
@@ -238,14 +241,14 @@ ${css}
     return '/' + f;
   };
   const card = p => `<a class="bcard" href="/blog/${p.slug}"><img src="${thumbFor(p)}" width="640" height="360" alt="${esc(p.h1)}" loading="lazy" decoding="async"><div class="bb"><div class="bm"><span class="tg">${esc((CATS[p.cat] || CATS.calculators).name)}</span><time datetime="${p.published}">${fmt(p.published)}</time></div><h2>${esc(p.h1)}</h2><p>${esc(p.desc)}</p><span class="rd">${esc(p.read)} · Read →</span></div></a>`;
-  const usedCats = Object.keys(CATS).filter(k => sorted.some(p => p.cat === k));
+  const usedCats = Object.keys(CATS).filter(k => sorted.some(p => LC(p) === k));
   const bySlug = new Map(POSTS.map(p => [p.slug, p]));
   const afterFor = p => {
     if (p.after) return p.after;
     const rp = (p.relPosts || []).map(s => bySlug.get(s)).filter(Boolean);
     const sug = rp.length ? `<h2>Keep reading</h2>\n<div class="bgrid">${rp.map(card).join('')}</div>` : '';
     const rt = (p.relTools || []).length ? `<h2>More free tools you might need</h2>\n<div class="rel">${p.relTools.map(([u, n, d]) => `<a href="${u}"><b>${esc(n)}</b><small>${esc(d.length > 92 ? d.slice(0, 90).replace(/\s+\S*$/, '') + '…' : d)}</small></a>`).join('')}</div>` : '';
-    const hub = p.hub ? `<div class="cta"><div><b>Explore more ${esc(p.hub[1])}</b><span>Every tool is free, private and needs no sign-up.</span></div><a class="btn pri" href="${p.hub[0]}">Browse all ${esc(p.hub[1])} <span aria-hidden="true">↗</span></a></div>\n<p class="src">More reading: <a href="/blog/category/${p.cat}">all ${esc((CATS[p.cat] || CATS.calculators).name)} guides</a> · <a href="/blog">full blog</a></p>` : '';
+    const hub = p.hub ? `<div class="cta"><div><b>Explore more ${esc(p.hub[1])}</b><span>Every tool is free, private and needs no sign-up.</span></div><a class="btn pri" href="${p.hub[0]}">Browse all ${esc(p.hub[1])} <span aria-hidden="true">↗</span></a></div>\n<p class="src">More reading: <a href="/blog/category/${LC(p)}">all ${esc((CATS[LC(p)] || CATS.calculators).name)} guides</a> · <a href="/blog">full blog</a></p>` : '';
     return `<section class="nx" aria-label="Suggestions">${sug}${rt}${hub}<p class="by">${esc(p.by || '')}</p></section>`;
   };
   const out = [];
@@ -319,7 +322,7 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
         { '@context': 'https://schema.org', '@type': 'CollectionPage', name: name, url: abs(path), description: desc, mainEntity: { '@type': 'ItemList', itemListElement: slice.map((p, i) => ({ '@type': 'ListItem', position: (n - 1) * PER_PAGE + i + 1, url: abs('/blog/' + p.slug), name: p.h1 })) } },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, ...(cur ? [{ '@type': 'ListItem', position: 3, name: CATS[cur].name, item: abs(base) }] : [])] },
       ];
-      const chips = `<nav class="bcats" aria-label="Topics"><a href="/blog"${!cur ? ' aria-current="page"' : ''}>All <span>${sorted.length}</span></a>${usedCats.map(k => `<a href="/blog/category/${k}"${cur === k ? ' aria-current="page"' : ''}>${esc(CATS[k].name)} <span>${sorted.filter(p => p.cat === k).length}</span></a>`).join('')}</nav>`;
+      const chips = `<nav class="bcats" aria-label="Topics"><a href="/blog"${!cur ? ' aria-current="page"' : ''}>All <span>${sorted.length}</span></a>${usedCats.map(k => `<a href="/blog/category/${k}"${cur === k ? ' aria-current="page"' : ''}>${esc(CATS[k].name)} <span>${sorted.filter(p => LC(p) === k).length}</span></a>`).join('')}</nav>`;
       const win = []; for (let k = 1; k <= pages; k++) if (pages <= 30 || k === 1 || k === pages || Math.abs(k - n) <= 2) win.push(k);
       const pg = pages > 1 ? `<nav class="pg" aria-label="Pagination">${n > 1 ? `<a rel="prev" href="${pathOf(n - 1)}">← Newer</a>` : '<span class="off">← Newer</span>'}${win.map((k, i) => `${i && k - win[i - 1] > 1 ? '<span class="dots">…</span>' : ''}<a href="${pathOf(k)}"${k === n ? ' aria-current="page"' : ''}>${k}</a>`).join('')}${n < pages ? `<a rel="next" href="${pathOf(n + 1)}">Older →</a>` : '<span class="off">Older →</span>'}</nav>` : '';
       const html = `<!DOCTYPE html>
@@ -379,6 +382,6 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
     }
   };
   listing(sorted, '/blog', 'Easytoolkit Blog', 'Free Guides to Calculators, Resumes and Invoices', null);
-  for (const k of usedCats) listing(sorted.filter(p => p.cat === k), `/blog/category/${k}`, `${CATS[k].name} Guides`, 'Free How-To Articles | Easytoolkit', k);
+  for (const k of usedCats) listing(sorted.filter(p => LC(p) === k), `/blog/category/${k}`, `${CATS[k].name} Guides`, 'Free How-To Articles | Easytoolkit', k);
   return { pages: out, posts: POSTS };
 }

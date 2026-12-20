@@ -3,6 +3,41 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog/category/temp-email",
+      "destination": "/blog/category/apps",
+      "permanent": true
+    },
+    {
+      "source": "/blog/category/resume",
+      "destination": "/blog/category/apps",
+      "permanent": true
+    },
+    {
+      "source": "/blog/category/invoice",
+      "destination": "/blog/category/apps",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/admin",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/tools/scientific-calculator",
       "destination": "/scientific-calculator",
       "permanent": true
