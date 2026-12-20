@@ -2,9 +2,10 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { CATMETA } from '../src/calcs/kit.mjs';
+import { example } from './blog-calc.mjs';
 
 export async function buildCalcs(ctx) {
-  const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides = new Set() } = ctx;
+  const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides = new Set(), copy = {} } = ctx;
   const dir = ROOT + 'src/calcs/';
   const defFiles = fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !['lib.mjs', 'kit.mjs'].includes(f) && !f.startsWith('_') && !f.endsWith('.test.mjs')).sort();
   const calcs = []; const constNames = [];
@@ -66,6 +67,11 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
       { '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use the ${c.name}`, step: c.how.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) },
     ];
     const rel = (c.related || []).filter(s => slugs.has(s)).map(s => bySlug[s]);
+    // Real worked example (computed from the calculator at build time) and use cases from the guide copy
+    const k = copy[c.slug]; const ex = k ? example(c, k.fb) : null;
+    const link = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => bySlug[s] ? `<a href="/${s}">${esc(a || bySlug[s].name)}</a>` : esc(a || s));
+    const exHtml = ex && !ex.bad ? `<h2>Worked example</h2><p>Here is what the ${esc(c.name)} shows for one set of example numbers. Change any input above to see your own result.</p><div class="exw"><table class="ex"><caption>Example inputs</caption><tbody>${ex.inputs.slice(0, 8).map(([l, v]) => `<tr><th scope="row">${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><table class="ex"><caption>Result</caption><tbody><tr><th scope="row">${esc(String(ex.main.label))}</th><td><strong>${esc(String(ex.main.value))}</strong></td></tr>${ex.stats.slice(0, 6).map(([l, v]) => `<tr><th scope="row">${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>${k.read ? `<p>${link(k.read)}</p>` : ''}` : '';
+    const useHtml = k && k.use ? `<h2>When to use the ${esc(c.name)}</h2><ul class="uses">${k.use.map(u => { const [a, ...b] = u.split(' — '); return `<li>${b.length ? `<strong>${link(a)}.</strong> ${link(b.join(' — '))}` : link(u)}</li>`; }).join('')}</ul>` : '';
     const html = `${head(c.title, c.desc, path, ld)}
 <body data-calc="${c.slug}">
 ${top}
@@ -76,6 +82,8 @@ ${top}
 ${ad}
 <div class="seo">
 <h2>How to use the ${esc(c.name)}</h2><ol>${c.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
+${useHtml}
+${exHtml}
 <h2>Formula</h2><div class="formula">${esc(c.formula).replace(/\n/g, '<br>')}</div>
 ${c.about ? `<h2>About ${esc(c.name.replace(/ Calculator$/, '').toLowerCase())}</h2>${c.about.map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
 <h2>Frequently asked questions</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
@@ -106,6 +114,7 @@ ${topFor(CM, CM.path)}
 <h1>${esc(CM.name)}</h1><p class="lead">${esc(CM.blurb)}. Every tool is free, instant and works without sign-up.</p>
 <div class="card" style="margin-bottom:18px"><div class="in"><input id="hq" type="search" placeholder="Search ${list.length} tools…" aria-label="Search tools" autocomplete="off"></div></div>
 ${Object.entries(groups).map(([g, items]) => `<section class="hubg"><h2 style="font-weight:500;font-size:21px;margin:30px 0 12px">${esc(g)}</h2><div class="hub-g rel">${items.map(c => `<a href="/${c.slug}" data-n="${esc((c.name + ' ' + c.keywords.join(' ')).toLowerCase())}">${esc(c.name)}<small>${esc(c.short || '')}</small></a>`).join('')}</div></section>`).join('\n')}
+${(() => { const gl = list.filter(c => guides.has(c.slug) && copy[c.slug]); return gl.length ? `<section class="seo"><h2>${esc(CM.name)} guides</h2><p>Each calculator has a plain-English guide with a worked example, common mistakes and tips. Start with the one that matches your question.</p><ul class="glist">${gl.map(c => `<li><a href="/blog/${c.slug}-guide">${esc(copy[c.slug].h)}</a></li>`).join('')}</ul></section>` : ''; })()}
 ${ad}
 <p class="disc">${esc(DISC[id] || DISC.default)}</p>
 ${foot}

@@ -1,7 +1,7 @@
 // One place to change site-wide settings. After editing, run: node tools/build.mjs
 export const SITE = {
   name: 'Easytoolkit',
-  url: 'https://easytoolkit.online',
+  url: 'https://www.easytoolkit.online',
   tagline: 'Free online calculators and tools. 100% free for lifetime, no sign-up.',
   contactEmail: 'navinrock2011@gmail.com',
   adsenseClient: 'ca-pub-3776109268078818', // Empty = no ads script loads. Manual ad boxes only show where an ad-slot id is set (data-ad-slot); until then Google Auto ads handle placement

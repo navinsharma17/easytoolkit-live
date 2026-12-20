@@ -1,6 +1,37 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/blog/category",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/page",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/page/1",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/category/:cat/page",
+      "destination": "/blog/category/:cat",
+      "permanent": true
+    },
+    {
+      "source": "/blog/category/:cat/page/1",
+      "destination": "/blog/category/:cat",
+      "permanent": true
+    },
+    {
+      "source": "/search",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/tools-hub",
       "destination": "/",
@@ -790,6 +821,77 @@
       "source": "/ai-guides",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/ai-prompts/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-skills/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agents/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-workflows/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-templates/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/prompt-packs/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-guides/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(src|tools|tests)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

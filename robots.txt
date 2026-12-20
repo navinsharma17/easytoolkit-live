@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://easytoolkit.online/sitemap.xml
+Sitemap: https://www.easytoolkit.online/sitemap.xml

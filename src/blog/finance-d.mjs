@@ -105,7 +105,7 @@ export default {
     fb: null,
   },
   'currency-calculator': {
-    h: 'Currency Converter: Live Exchange Rates for 160+ Currencies',
+    h: 'Currency Converter Guide: How Exchange Rates Really Work',
     lede: 'Whether you are paying a supplier, planning a trip or sending money home, the rate you see on a search engine is not always the rate you get. A converter with live rates gives you the benchmark to compare against.',
     kw: 'currency converter, live exchange rates, USD to INR, convert currency online, exchange rate calculator',
     wiki: 'Exchange_rate',

@@ -1,0 +1,9 @@
+# Source, build scripts and notes: not part of the public site
+src
+tools
+tests
+*.md
+old-site-urls.txt
+package.json
+package-lock.json
+node_modules

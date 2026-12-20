@@ -38,7 +38,7 @@ export async function loadCopy(ROOT) {
 }
 
 // ---- real example from the calculator itself ----
-function example(c, fb) {
+export function example(c, fb) {
   const vals = Object.fromEntries(c.fields.map(f => [f.id, f.def]));
   const realRandom = Math.random; Math.random = seeded(hash(c.slug));
   let r;

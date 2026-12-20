@@ -320,7 +320,7 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, ...(cur ? [{ '@type': 'ListItem', position: 3, name: CATS[cur].name, item: abs(base) }] : [])] },
       ];
       const chips = `<nav class="bcats" aria-label="Topics"><a href="/blog"${!cur ? ' aria-current="page"' : ''}>All <span>${sorted.length}</span></a>${usedCats.map(k => `<a href="/blog/category/${k}"${cur === k ? ' aria-current="page"' : ''}>${esc(CATS[k].name)} <span>${sorted.filter(p => p.cat === k).length}</span></a>`).join('')}</nav>`;
-      const win = []; for (let k = 1; k <= pages; k++) if (k === 1 || k === pages || Math.abs(k - n) <= 2) win.push(k);
+      const win = []; for (let k = 1; k <= pages; k++) if (pages <= 30 || k === 1 || k === pages || Math.abs(k - n) <= 2) win.push(k);
       const pg = pages > 1 ? `<nav class="pg" aria-label="Pagination">${n > 1 ? `<a rel="prev" href="${pathOf(n - 1)}">← Newer</a>` : '<span class="off">← Newer</span>'}${win.map((k, i) => `${i && k - win[i - 1] > 1 ? '<span class="dots">…</span>' : ''}<a href="${pathOf(k)}"${k === n ? ' aria-current="page"' : ''}>${k}</a>`).join('')}${n < pages ? `<a rel="next" href="${pathOf(n + 1)}">Older →</a>` : '<span class="off">Older →</span>'}</nav>` : '';
       const html = `<!DOCTYPE html>
 <html lang="en">

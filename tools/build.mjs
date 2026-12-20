@@ -44,6 +44,12 @@ const FAQ = {
     ['Where is my data stored?', 'Only in your own browser. Nothing is uploaded to our servers. Use Backup to save a copy of your resume data as a file.'],
   ],
 };
+// Short visible how-it-works text for the app pages (indexable content above the FAQ)
+const INTRO = {
+  'resume-maker': ['How to make your resume', ['Pick a template. ATS Classic and ATS Modern are single-column layouts that applicant tracking systems read easily.', 'Fill in each section: contact details, summary, experience, education, skills, projects, certificates and languages. Add or hide sections as you need.', 'Watch the live ATS score and the preview update as you type. The tips point out missing keywords, weak bullet points and empty sections.', 'Download a PDF to apply, or a Word file if you want to edit it later. Your draft stays saved in your browser.'], 'A good resume is short, specific and easy to scan. Start each bullet with a strong verb, add a number wherever you can, and match the words in the job post. The <a href="/blog/resume-maker-guide">Resume Maker guide</a> walks through every section with examples.'],
+  'temp-mail': ['How Temp Email works', ['Open the page and a new disposable address is ready. Copy it with one tap.', 'Paste it into the sign-up form, newsletter or free trial that asks for an email.', 'New messages appear here within a few seconds. One-time codes are shown large with a copy button, and verification links get their own button.', 'When the timer ends, the address and its messages are deleted. You can add time while it is open, up to 1 hour.'], 'Use a temp email to keep spam out of your real inbox when a site asks for an address you will only need once. Do not use it for banking, payments or any account you want to recover later. Read <a href="/blog/what-is-temp-email">What is a temp email?</a> to learn when it helps and when it does not.'],
+};
+const introHtml = k => INTRO[k] ? `<section class="faq-seo" aria-labelledby="howH-${k}"><h2 id="howH-${k}">${esc(INTRO[k][0])}</h2><ol>${INTRO[k][1].map(t => `<li>${esc(t)}</li>`).join('')}</ol><p>${INTRO[k][2]}</p></section>` : '';
 const PAGES = [
   { file: 'index.html', path: '/', title: 'Easytoolkit: Free Online Calculators, Temp Email & Resume Maker', desc: '200+ free online calculators plus temp email, resume maker and invoice maker. 100% free for lifetime. No sign-up, no login, works on any device.', type: 'home', faq: 'home', pri: '1.0' },
   { file: 'temp-mail.html', path: '/temp-mail', title: 'Temp Email: Free Disposable Email Address That Auto-Deletes | Easytoolkit', desc: 'Get a free temporary email address instantly. Receive OTP codes and verification links in real time, then it deletes itself. No sign-up.', type: 'app', name: 'Temp Email', cat: 'UtilitiesApplication', faq: 'temp-mail', pri: '0.9' },
@@ -139,8 +145,9 @@ const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id
 // ---------- 3a. calculators + homepage ----------
 import { buildCalcs } from './calc-build.mjs';
 import { loadCopy } from './blog-calc.mjs';
-const guides = new Set(Object.keys(await loadCopy(ROOT)));
-const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides });
+const COPY = await loadCopy(ROOT);
+const guides = new Set(Object.keys(COPY));
+const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides, copy: COPY });
 console.log('calculators:', CALC.count);
 {
   const L = CALC.list, by = Object.fromEntries(L.map(c => [c.slug, c]));
@@ -192,7 +199,7 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
   h = h.replace(/href="index\.html"/g, 'href="/"').replace(/href="([a-z-]+)\.html"/g, 'href="/$1"');
   // FAQ block (visible, matches structured data)
   h = h.replace(/\n?<!--faq-->[\s\S]*?<!--\/faq-->/, '');
-  if (pg.faq) h = h.replace(/(\n?<footer)/, `\n<!--faq-->${faqHtml(FAQ[pg.faq])}<!--/faq-->$1`);
+  if (pg.faq) h = h.replace(/(\n?<footer)/, `\n<!--faq-->${introHtml(pg.faq)}${faqHtml(FAQ[pg.faq])}<!--/faq-->$1`);
   // ad loader
   h = h.replace(/\n?<!--adsjs-->[\s\S]*?<!--\/adsjs-->/, '');
   if (adsBody) h = h.replace('</body>', `<!--adsjs-->${adsBody}<!--/adsjs-->\n</body>`);
