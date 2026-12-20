@@ -3,6 +3,41 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/tools/scientific-calculator",
+      "destination": "/scientific-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/invoice-generator",
+      "destination": "/invoice-maker",
+      "permanent": true
+    },
+    {
+      "source": "/generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fake-data",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/free-online-tools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/collections",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/blog/category",
       "destination": "/blog",
       "permanent": true

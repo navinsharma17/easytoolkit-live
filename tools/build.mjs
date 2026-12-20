@@ -72,7 +72,11 @@ const LEGAL = {
 <p>Easytoolkit is a free collection of online calculators and everyday tools: money, health, math, dates, home, science and more, plus a temp email, a resume maker and an invoice maker.</p>
 <h2>Our promise</h2><ul><li>100% free for lifetime. No paid plan hides the good parts.</li><li>No sign-up and no login, ever.</li><li>Fast, private and built to work on phones, tablets and computers, with keyboard and screen reader support.</li></ul>
 <h2>How we keep it free</h2><p>Easytoolkit may show a small number of clearly marked ads. Ads never block a tool, and every feature stays free for everyone.</p>
-<h2>Accuracy</h2><p>We test every calculator carefully, but results are estimates for general information. For financial, medical or legal decisions, please check with a qualified professional.</p>`],
+<h2>Accuracy</h2><p>We test every calculator carefully, but results are estimates for general information. For financial, medical or legal decisions, please check with a qualified professional.</p>
+<h2>What you can do here</h2><ul><li><a href="/finance-calculators">Money &amp; finance</a>: mortgage, loan, interest, retirement, tax and paycheck calculators.</li><li><a href="/health-calculators">Health &amp; fitness</a>: BMI, calories, body fat, pregnancy and due date.</li><li><a href="/math-calculators">Math</a>: percentages, fractions, scientific, statistics and geometry.</li><li><a href="/date-time-calculators">Date &amp; time</a>: age, days between dates, time zones and countdowns.</li><li><a href="/home-calculators">Home &amp; DIY</a>, <a href="/science-calculators">science</a>, <a href="/auto-calculators">auto</a>, <a href="/developer-tools">tech</a> and <a href="/everyday-calculators">everyday</a> tools.</li><li>Free apps: <a href="/invoice-maker">Invoice Maker</a>, <a href="/resume-maker">Resume Maker</a> and <a href="/temp-mail">Temp Email</a>.</li></ul>
+<h2>How we build each tool</h2><p>Every calculator shows its formula, a step-by-step how-to, a worked example and answers to common questions. The numbers are checked against known values with automated tests every time the site is updated. Rules that change every year, such as US tax brackets and retirement limits, are updated from official sources like the IRS.</p><p>Each tool also has a plain-English guide on the <a href="/blog">Easytoolkit blog</a> that explains when to use it, what the result means and which mistakes to avoid.</p>
+<h2>Your privacy</h2><p>Calculators run inside your browser, so the numbers you type are not sent to us. Drafts in the Resume Maker and Invoice Maker are saved only on your own device. Read the <a href="/privacy">privacy policy</a> for details.</p>
+<h2>Get in touch</h2><p>Found a bug, a wrong figure or a tool we should add? <a href="/contact">Contact us</a>. We read every message and fix corrections quickly.</p>`],
   'privacy.html': ['Privacy Policy', `
 <p>Last updated: ${today}</p>
 <p>Easytoolkit ("we") respects your privacy. This policy explains what happens to your data when you use ${esc(SITE.url.replace(/^https?:\/\//, ''))}.</p>
@@ -94,7 +98,11 @@ const LEGAL = {
   'contact.html': ['Contact us', `
 <p>We'd love to hear from you, whether it's a bug, an idea for a new calculator, or a correction.</p>
 <h2>Email</h2><p>Reach us at ${mail}. We read every message and usually reply within a few days.</p>
-<h2>Suggest a tool</h2><p>Tell us what you want to calculate and why. Popular requests are added first.</p>`],
+<h2>Suggest a tool</h2><p>Tell us what you want to calculate and why. Popular requests are added first.</p>
+<h2>Report a wrong result</h2><p>If a calculator gives a number you think is wrong, send us the page link, the values you entered and the result you expected. We check the formula against official sources and fix it quickly. Each calculator page also shows its formula, so you can check the math yourself.</p>
+<h2>Before you write</h2><ul><li>Most questions about a tool are answered in its FAQ and in its guide on the <a href="/blog">blog</a>.</li><li>We never ask for passwords, payment details or personal documents. Easytoolkit has no accounts, so there is nothing to log in to.</li><li>We cannot give personal financial, tax, legal or medical advice. For those decisions, please talk to a qualified professional.</li></ul>
+<h2>Business and advertising</h2><p>For partnerships, press or advertising questions, email the same address with "Business" in the subject line.</p>
+<h2>Popular tools</h2><p>While you're here: <a href="/mortgage-calculator">Mortgage Calculator</a>, <a href="/bmi-calculator">BMI Calculator</a>, <a href="/percentage-calculator">Percentage Calculator</a>, <a href="/age-calculator">Age Calculator</a>, <a href="/invoice-maker">Invoice Maker</a> and <a href="/resume-maker">Resume Maker</a>.</p>`],
 };
 const legalTpl = (h, body) => `<!DOCTYPE html>
 <html lang="en">
