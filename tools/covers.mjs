@@ -11,7 +11,7 @@ export const COVERS = {
   'hourly-to-salary': ['1589939705384-5185137a7f0f', 'A carpenter in a hard hat cutting timber on a building site'],
   'stacked-discounts': ['1567401893414-76b7b1e5a7a5', 'Clothes hanging on rails in a shop'],
   'how-many-bags-of-concrete': ['1504307651254-35680f356dfd', 'Builders in hard hats working on a concrete floor with steel bars'],
-  'what-is-temp-email': ['1596526131083-e8c633c948d2', 'A phone screen with a Mail icon showing two new messages', '&crop=focalpoint&fp-x=0.5&fp-y=0.5&fp-z=1.65'],
+  'what-is-temp-email': ['1596526131083-e8c633c948d2', 'A phone screen with a Mail icon on a dark home screen', '&crop=focalpoint&fp-x=0.52&fp-y=0.42&fp-z=1.28'],
   'resume-maker-guide': ['1586281380349-632531db7ed4', 'A clipboard with a page titled My Resume beside a laptop'],
   'invoice-maker-guide': ['1626266061368-46a8f578ddd6', 'Hands using a calculator at a desk'],
 };
