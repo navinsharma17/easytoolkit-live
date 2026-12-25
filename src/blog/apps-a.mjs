@@ -1,7 +1,7 @@
 export default {
   'resume-maker': {
-    app: { name: 'Resume Maker', cat: 'resume', bullets: ['ATS-friendly layouts', 'Live ATS readiness score', '4 templates, all free', 'Photo and signature options', 'Download PDF or Word', 'No sign-up, no watermark'] },
-    h: 'Free ATS Resume Maker: Build a Resume That Gets Read',
+    app: { name: 'Resume Builder', cat: 'resume', bullets: ['ATS-friendly layouts', 'Live ATS readiness score', '4 templates, all free', 'Photo and signature options', 'Download PDF or Word', 'No sign-up, no watermark'] },
+    h: 'Free ATS Resume Builder: Build a Resume That Gets Read',
     lede: 'Most large employers run resumes through applicant tracking software before a human sees them. A beautiful design that the software cannot read goes straight to the bin. Here is how to build a resume that passes the robot and impresses the person.',
     kw: 'free resume maker, ATS resume builder, ATS friendly resume, resume maker no sign up, resume PDF and Word download',
     wiki: 'Résumé',

@@ -1,30 +1,27 @@
-// Renders a 1200x630 social card (JPEG) for every blog article: node tools/blog-og.mjs
-// Needs Playwright (dev only). Output: assets/blog/og/<slug>.jpg
+// Renders the social cards (1200x630 JPEG), assets/og.png and the PNG/ICO icons from assets/favicon.svg.
+// Needs Playwright (dev only): node tools/blog-og.mjs
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = new URL('../', import.meta.url).pathname;
 fs.mkdirSync(ROOT + 'assets/blog/og', { recursive: true });
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const hero = s => [`assets/blog/calc/${s}-1.svg`, `assets/blog/thumbs/${s}.svg`].map(f => ROOT + f).find(f => fs.existsSync(f));
-const slugs = fs.readdirSync(ROOT + 'blog').filter(f => f.endsWith('.html') && f !== 'index.html').map(f => f.slice(0, -5)).filter(s => fs.readFileSync(`${ROOT}blog/${s}.html`, 'utf8').includes(`/og/${s}.jpg`));
+const b64 = f => fs.readFileSync(ROOT + f).toString('base64');
+const css = fs.readFileSync(ROOT + 'assets/site.css', 'utf8').replace(/url\(\/(assets\/fonts\/[^)]+)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(f)})`);
+const shell = (cat, inner) => `<!DOCTYPE html><style>${css} body{width:1200px;height:630px;overflow:hidden}.c{height:630px;background:var(--tint);padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:40px;gap:16px}.brand .bk{width:54px;height:54px;border-radius:13px;border-bottom-width:7px}.brand .bk::before,.brand .bk::after{left:14px;right:14px;height:6px}.brand .bk::before{top:14px}.brand .bk::after{top:27px}h1{font-size:var(--s,76px);max-width:1040px;line-height:1.06}p{margin:0;font-size:30px;color:#38463E}</style><body data-cat="${cat}"><div class="c">${inner}</div>`;
+const brand = '<span class="brand"><span class="bk"></span><span class="bt">Easytoolkit</span></span>';
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+const shot = async (html, path, opt) => { await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: ROOT + path, ...opt }); };
 let n = 0;
-for (const slug of slugs) {
-  const html = fs.readFileSync(ROOT + `blog/${slug}.html`, 'utf8');
-  const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, slug])[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
-  const svg = fs.readFileSync(hero(slug)).toString('base64');
-  const size = h1.length > 48 ? 54 : h1.length > 34 ? 62 : 70;
-  await p.setContent(`<body style="margin:0;width:1200px;height:630px;background:#000103;position:relative;overflow:hidden;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff">
-<div style="position:absolute;left:-10%;right:-10%;bottom:-45%;height:90%;background:radial-gradient(closest-side,rgba(5,105,255,.65),transparent)"></div>
-<div style="position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:12px;font-size:30px;font-weight:600;letter-spacing:-.03em"><span style="width:34px;height:34px;border-radius:50%;border:5px solid #fff;border-right-color:#36A4FF;transform:rotate(-30deg);display:inline-block"></span>Easytoolkit</div>
-<div style="position:absolute;left:64px;top:170px;width:510px"><div style="display:inline-block;padding:8px 16px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);font-size:22px;margin-bottom:26px">Easytoolkit blog</div>
-<div style="font-size:${size}px;line-height:1.04;font-weight:600;letter-spacing:-.04em">${esc(h1)}</div>
-<div style="font-size:24px;color:rgba(255,255,255,.7);margin-top:24px">Free · no sign-up · easytoolkit.online</div></div>
-<img src="data:image/svg+xml;base64,${svg}" style="position:absolute;left:620px;top:150px;width:540px;border-radius:24px;box-shadow:0 30px 80px -20px rgba(5,105,255,.8)">
-</body>`);
-  await p.screenshot({ path: ROOT + `assets/blog/og/${slug}.jpg`, type: 'jpeg', quality: 82 });
-  n++;
+for (const f of fs.readdirSync(ROOT + 'blog').filter(f => f.endsWith('.html') && f !== 'index.html')) {
+  const slug = f.slice(0, -5), html = fs.readFileSync(ROOT + `blog/${f}`, 'utf8');
+  if (!html.includes(`/og/${slug}.jpg`)) continue;
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], cat = html.match(/<body data-cat="([\w-]+)"/)[1];
+  await shot(shell(cat, `${brand}<h1 style="--s:${h1.length > 60 ? 68 : 80}px">${h1}</h1><p>easytoolkit.online/blog</p>`), `assets/blog/og/${slug}.jpg`, { type: 'jpeg', quality: 88 }); n++;
 }
-await b.close(); console.log('og cards:', n);
+await shot(shell('invoice', `${brand}<h1 style="--s:84px">Every tool you need in daily life, in one place</h1><p>Temp email, resume builder, invoice maker and 200+ calculators. Free, no sign-up.</p>`), 'assets/og.png');
+const icon = async size => { const q = await b.newPage({ viewport: { width: size, height: size } }); await q.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${fs.readFileSync(ROOT + 'assets/favicon.svg', 'utf8')}`); const r = await q.screenshot({ omitBackground: true }); await q.close(); return r; };
+for (const [s, f] of [[48, 'favicon-48.png'], [192, 'favicon-192.png'], [512, 'icon-512.png']]) fs.writeFileSync(ROOT + 'assets/' + f, await icon(s));
+const png = await icon(48), hd = Buffer.alloc(22); hd.writeUInt16LE(1, 2); hd.writeUInt16LE(1, 4); hd[6] = 48; hd[7] = 48; hd.writeUInt16LE(1, 10); hd.writeUInt16LE(32, 12); hd.writeUInt32LE(png.length, 14); hd.writeUInt32LE(22, 18);
+fs.writeFileSync(ROOT + 'favicon.ico', Buffer.concat([hd, png]));
+await b.close(); console.log('social cards:', n);
