@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { CATMETA } from '../src/calcs/kit.mjs';
 import { example } from './blog-calc.mjs';
-import { headLinks, cssLinks, header, footer, crumbs } from './chrome.mjs';
+import { headLinks, cssLinks, css, header, footer, crumbs } from './chrome.mjs';
 
 export async function buildCalcs(ctx) {
   const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, noAds, today, ROOT, copy = {} } = ctx;
@@ -23,11 +23,18 @@ export async function buildCalcs(ctx) {
   const metaFree = (n) => n;
   const seen = {};
   for (const f of ['lib.mjs', 'kit.mjs', ...defFiles]) for (const m of fs.readFileSync(dir + f, 'utf8').matchAll(/^(?:export )?(?:const|let|function) (\w+)/gm)) { if (seen[m[1]]) throw new Error(`calc bundle: duplicate top-level name "${m[1]}" in ${f} and ${seen[m[1]]}`); seen[m[1]] = f; }
-  let bundle = '(function(){\n' + strip(fs.readFileSync(dir + 'lib.mjs', 'utf8')) + '\n' + strip(fs.readFileSync(dir + 'kit.mjs', 'utf8')) + '\n';
-  for (const f of defFiles) bundle += strip(fs.readFileSync(dir + f, 'utf8')) + '\n';
-  bundle += `window.ETK_CALCS=[${constNames.join(',')}].filter(function(x){return x&&x.slug});\n})();\n`;
-  try { new Function(bundle); } catch (e) { throw new Error('assets/calcs.js would not run in the browser: ' + e.message); }
-  write('assets/calcs.js', bundle);
+  // One bundle per source file (plus the files it imports), so a page only downloads its own family of calculators.
+  const deps = f => { const out = []; const add = x => { for (const m of fs.readFileSync(dir + x, 'utf8').matchAll(/^import .* from '\.\/([\w-]+\.mjs)';?/gm)) if (!['lib.mjs', 'kit.mjs'].includes(m[1])) add(m[1]); if (!out.includes(x)) out.push(x); }; add(f); return out; };
+  fs.rmSync(ROOT + 'assets/calcs', { recursive: true, force: true }); fs.mkdirSync(ROOT + 'assets/calcs', { recursive: true });
+  for (const f of defFiles) {
+    const names = calcs.map((c, i) => c._file === f ? constNames[i] : '').filter(Boolean); if (!names.length) continue;
+    const bundle = '(function(){\n' + ['lib.mjs', 'kit.mjs', ...deps(f)].map(x => strip(fs.readFileSync(dir + x, 'utf8'))).join('\n') + `\nwindow.ETK_CALCS=[${names.join(',')}];\n})();\n`;
+    const name = `assets/calcs/${f.replace('.mjs', '.js')}`;
+    try { new Function(bundle); } catch (e) { throw new Error(name + ' would not run in the browser: ' + e.message); }
+    write(name, bundle);
+  }
+  // Height of each calculator once its script has drawn it (tools/heights.mjs), reserved so the text below does not jump.
+  const heights = JSON.parse(fs.readFileSync(ROOT + 'src/calc-heights.json', 'utf8'));
 
   const byGroup = {};
   for (const c of calcs) (byGroup[c.cat || 'finance'] ||= []).push(c);
@@ -47,7 +54,7 @@ ${headLinks}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${abs('/assets/og.png')}">
 ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
 ${cssLinks}
-<link rel="stylesheet" href="/assets/calc.css">
+${css('calc.css')}
 ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
 </head>`;
   const foot = footer();
@@ -82,7 +89,7 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
 ${header('/#calculators')}
 <main id="main"><div class="ptop"><div class="w">${crumbs([['Home', '/'], [esc(CM.name), CM.path], [esc(c.name)]], hubPath)}
 <h1>${esc(c.h1)}</h1><p class="lead">${esc(c.intro)}</p></div></div>
-<div class="w"><div class="desk"><section class="in-side" aria-label="Inputs"><h2 class="ct">Your numbers</h2><form id="form" onsubmit="return false" autocomplete="off"></form></section>
+<div class="w"><div class="desk"${heights[c.slug] ? ` style="--m:${heights[c.slug][0]}px;--d:${heights[c.slug][1]}px"` : ''}><section class="in-side" aria-label="Inputs"><h2 class="ct">Your numbers</h2><form id="form" onsubmit="return false" autocomplete="off"></form></section>
 <section class="out-side" aria-label="Results"><h2 class="ct">Your result</h2><div id="out" aria-live="polite"><noscript>This calculator needs JavaScript.</noscript></div></section></div>
 ${ad}
 <div class="body"><div class="seo">
@@ -101,7 +108,7 @@ ${c.about ? `<h2>About ${esc(c.name.replace(/ Calculator$/, '').toLowerCase())}<
 <aside class="side" aria-label="Related">${rel.length ? `<h2>Related calculators</h2><ul>${rel.map(r => `<li><a href="/${r.slug}">${esc(r.name)}</a><small>${esc(r.short || '')}</small></li>`).join('')}</ul>` : ''}<a class="kbtn" href="${CM.path}">All ${esc(CM.name)} tools</a></aside></div>
 </div></main>
 ${foot}
-<script src="/assets/calcs.js" defer></script><script src="/assets/calc.js" defer></script>${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
+<script src="/assets/calcs/${c._file.replace('.mjs', '')}.js" defer></script><script src="/assets/calc.js" defer></script>${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 </body>
 </html>
 `;
@@ -112,12 +119,25 @@ ${foot}
   // A hub explains which tool answers which question, using each tool's own opening lines.
   const first = t => { const txt = String(t).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => a || (bySlug[s] ? bySlug[s].name : s)).replace(/\*\*/g, ''); let out = ''; for (const p of txt.split(/(?<=[.?!]) /)) { out += (out ? ' ' : '') + p; if (out.length >= 90 && p.endsWith('.')) break; } return out; };
   const hubNotes = list => { const g = list.filter(c => copy[c.slug] && copy[c.slug].use).slice(0, 12); return g.length ? `<section class="seo"><h2>Which one do you need?</h2>${g.map(c => `<h3><a href="/${c.slug}">${esc(c.name)}</a></h3><p>${esc(first(copy[c.slug].lede))}</p>`).join('')}</section>` : ''; };
+  // Search titles name the tools people look for most and stay under about 60 characters
+  const HUB_TITLE = {
+    finance: 'Free Finance Calculators: Mortgage, Loan, Interest & Tax',
+    health: 'Free Health Calculators: BMI, Calorie, Due Date & More',
+    math: 'Free Math Calculators: Percentage, Fraction & Scientific',
+    time: 'Free Date & Time Calculators: Age, Days Between, Hours',
+    home: 'Free Home & Construction Calculators: Concrete, Tile, BTU',
+    science: 'Free Science Calculators: Molarity, Density, Ohms Law',
+    auto: 'Free Auto & Travel Calculators: Fuel Cost, Mileage, MPG',
+    tech: 'Free Developer Tools: Password Generator, Subnet, Base64',
+    life: 'Free Everyday Calculators: Units, GPA, Tip & Dice Roller',
+  };
   const cats = [];
   for (const [id, CM] of Object.entries(CATMETA)) {
     const list = calcs.filter(c => c.cat === id); if (!list.length) continue;
     const groups = {}; for (const c of list) (groups[c.group] ||= []).push(c);
     cats.push({ id, ...CM, list, groups });
-    const hubTitle = `Free ${CM.name} Calculators: ${list.slice(0, 4).map(c => c.name.replace(/ Calculator$/, '')).join(', ')} & More`;
+    const hubTitle = HUB_TITLE[id];
+    if (!hubTitle) throw new Error(`No hub title for ${id}: add it to HUB_TITLE`);
     const hubDesc = `${list.length} free ${CM.name.toLowerCase()} tools. ${CM.blurb}. No sign-up, instant results.`;
     const hub = `${head(hubTitle, hubDesc, CM.path, [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: CM.name, url: abs(CM.path), description: hubDesc }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: CM.name, item: abs(CM.path) }] }])}
 <body data-cat="${id}">

@@ -4,7 +4,7 @@
 // - writes legal pages, sitemap.xml, robots.txt, ads.txt, site.webmanifest
 import fs from 'node:fs';
 import { SITE } from './site.config.mjs';
-import { headLinks, cssLinks, header, footer, crumbs, back, social } from './chrome.mjs';
+import { headLinks, cssLinks, css, header, footer, crumbs, back, social } from './chrome.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const read = f => fs.readFileSync(ROOT + f, 'utf8');
@@ -52,15 +52,15 @@ const INTRO = {
 };
 const introHtml = k => INTRO[k] ? `<section class="faq-seo" aria-labelledby="howH-${k}"><h2 id="howH-${k}">${esc(INTRO[k][0])}</h2><ol>${INTRO[k][1].map(t => `<li>${esc(t)}</li>`).join('')}</ol><p>${INTRO[k][2]}</p></section>` : '';
 const PAGES = [
-  { file: 'index.html', ads: true, path: '/', title: 'Easytoolkit: Temp Email, Resume Builder, Invoice Maker & Calculators', desc: 'Free temp email, resume builder, invoice maker and 200+ online calculators in one place. Free for lifetime, no sign-up, works on any device.', type: 'home', faq: 'home', pri: '1.0' },
-  { file: 'temp-mail.html', path: '/temp-mail', title: 'Temp Mail: Free Temporary Email Address for OTP Codes | Easytoolkit', desc: 'Get a free temp mail address in one tap. Receive OTP codes and verification links in this temporary email inbox, then it deletes itself. No sign-up.', type: 'app', name: 'Temp Email', cat: 'UtilitiesApplication', faq: 'temp-mail', pri: '0.9' },
+  { file: 'index.html', ads: true, path: '/', title: 'Free Temp Email, Resume Builder & Invoice Maker | Easytoolkit', desc: 'Free temp email, resume builder, invoice maker and 200+ online calculators in one place. Free for lifetime, no sign-up, works on any device.', type: 'home', faq: 'home', pri: '1.0' },
+  { file: 'temp-mail.html', path: '/temp-mail', title: 'Temp Mail: Free Temporary Email for OTP Codes | Easytoolkit', desc: 'Get a free temp mail address in one tap. Receive OTP codes and verification links in this temporary email inbox, then it deletes itself. No sign-up.', type: 'app', name: 'Temp Email', cat: 'UtilitiesApplication', faq: 'temp-mail', pri: '0.9' },
   { file: 'resume-maker.html', ads: true, path: '/resume-maker', title: 'Free Resume Builder: ATS Resume in PDF or Word | Easytoolkit', desc: 'Free online resume builder with ATS-friendly templates. Every section, photo and signature, 4 templates, live ATS score. Download PDF or Word. No sign-up.', type: 'app', name: 'Resume Builder', cat: 'BusinessApplication', faq: 'resume-maker', pri: '0.9' },
   { file: 'invoice-maker.html', ads: true, path: '/invoice-maker', title: 'Free Invoice Maker: Create an Invoice PDF Online | Easytoolkit', desc: 'Free invoice maker and generator. Logo, tax, discount, 4 templates, PAID stamp. Download PDF or print. No sign-up, no watermark.', type: 'app', name: 'Invoice Maker', cat: 'BusinessApplication', faq: 'invoice-maker', pri: '0.9' },
   { file: 'temp-number.html', path: '/temp-number', title: 'Temp Number for OTP (Coming Soon) | Easytoolkit', desc: 'Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit.', type: 'app', name: 'Temp Number', cat: 'UtilitiesApplication', noindex: true },
-  { file: 'about.html', path: '/about', title: 'About Easytoolkit', desc: 'Easytoolkit is a free toolkit of online calculators and everyday tools. Free for lifetime, no sign-up, built for every device.', type: 'legal', pri: '0.3' },
-  { file: 'privacy.html', path: '/privacy', title: 'Privacy Policy | Easytoolkit', desc: 'How Easytoolkit handles your data, cookies and advertising.', type: 'legal', pri: '0.2' },
-  { file: 'terms.html', path: '/terms', title: 'Terms of Use | Easytoolkit', desc: 'The terms for using Easytoolkit and its free tools.', type: 'legal', pri: '0.2' },
-  { file: 'contact.html', path: '/contact', title: 'Contact Easytoolkit', desc: 'How to reach the Easytoolkit team with questions, ideas or bug reports.', type: 'legal', pri: '0.2' },
+  { file: 'about.html', path: '/about', title: 'About Easytoolkit: Free Online Tools and Calculators', desc: 'Easytoolkit is a free toolkit of online calculators and everyday tools. Free for lifetime, no sign-up, built for every device.', type: 'legal', pri: '0.3' },
+  { file: 'privacy.html', path: '/privacy', title: 'Privacy Policy | Easytoolkit', desc: 'How Easytoolkit handles your data: what stays on your device, how Temp Email works, and how cookies and advertising are used.', type: 'legal', pri: '0.2' },
+  { file: 'terms.html', path: '/terms', title: 'Terms of Use | Easytoolkit', desc: 'The terms for using Easytoolkit: free tools and calculators, what the results are for, and the limits of our responsibility.', type: 'legal', pri: '0.2' },
+  { file: 'contact.html', path: '/contact', title: 'Contact Easytoolkit: Questions, Ideas and Corrections', desc: 'How to reach the Easytoolkit team with questions, ideas or bug reports.', type: 'legal', pri: '0.2' },
 ];
 
 // ---------- 1. homepage from template ----------
@@ -131,7 +131,8 @@ write('404.html', legalTpl('Page not found', `<p>This page has moved or never ex
 
 // ---------- 3. SEO + ads injection into every page ----------
 const adsHead = SITE.adsenseClient
-  ? `<script>document.documentElement.classList.add('ads-on')</script>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>`
+  // The ad script is heavy (about 260 KB), so it starts with the visitor's first scroll, tap or key, or after 6 seconds. The meta tag identifies the site to AdSense.
+  ? `<meta name="google-adsense-account" content="${esc(SITE.adsenseClient)}"><script>(function(d,w){d.documentElement.classList.add('ads-on');var on=0,ev=['scroll','pointerdown','touchstart','keydown'];function go(){if(on)return;on=1;ev.forEach(function(e){w.removeEventListener(e,go)});var s=d.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}';d.head.appendChild(s)}ev.forEach(function(e){w.addEventListener(e,go,{passive:true})});w.addEventListener('load',function(){setTimeout(go,6000)})})(document,window)</script>`
   : '';
 // Google does not allow ads on navigation, legal, unfinished or email pages, so those pages carry no ad code at all.
 const noAds = h => { if (adsHead) h = h.replace('\n' + adsHead, ''); return h.replace(/\n?<!--adsjs-->[\s\S]*?<!--\/adsjs-->/, ''); };
@@ -192,7 +193,7 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
   h = h.replace(/href="index\.html"/g, 'href="/"').replace(/href="([a-z-]+)\.html"/g, 'href="/$1"');
   // shared header, footer, stylesheet
   const fill = (k, v) => { h = h.replace(new RegExp(`<!--${k}-->[\\s\\S]*?<!--/${k}-->`), () => `<!--${k}-->${v}<!--/${k}-->`); };
-  fill('css', cssLinks); fill('hdr', header(pg.path, pg.type !== 'home')); fill('back', back()); fill('crumb', crumbs([['Home', '/'], [esc(pg.name || '')]]));
+  fill('css', cssLinks); fill('acss', css('app.css')); fill('hdr', header(pg.path, pg.type !== 'home')); fill('back', back()); fill('crumb', crumbs([['Home', '/'], [esc(pg.name || '')]]));
   fill('ftr', footer(pg.path === '/temp-mail' ? 'Inbox service by <a href="https://www.guerrillamail.com" target="_blank" rel="noopener">Guerrilla Mail</a>.' : pg.path === '/temp-number' ? 'Messages older than 10 minutes are hidden automatically.' : ''));
   // FAQ block (visible, matches structured data)
   h = h.replace(/\n?<!--faq-->[\s\S]*?<!--\/faq-->/, '');

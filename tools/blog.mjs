@@ -3,15 +3,15 @@
 import fs from 'node:fs';
 import { COVERS } from './covers.mjs';
 import { shareBlock, shareScript } from './share.mjs';
-import { headLinks, cssLinks, header, footer, crumbs } from './chrome.mjs';
+import { headLinks, cssLinks, css, header, footer, crumbs } from './chrome.mjs';
 export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, noAds, ROOT, extraPosts = [], extra = null }) {
   fs.mkdirSync(ROOT + 'blog', { recursive: true });
 
   const POSTS = [{
     slug: 'what-is-temp-email',
-    title: 'What Is a Temp Email? How It Works, When to Use It and When Not To (2026 Guide)',
+    title: 'What Is a Temp Email? How It Works and When to Use It',
     h1: 'What is a temp email, and how do you use one safely?',
-    desc: 'A plain-English guide to temporary email: how a disposable inbox works, 7 good uses, 5 times not to use one, and how to receive an OTP code in under a minute. Free, no sign-up.',
+    desc: 'A plain-English guide to temporary email: how a disposable inbox works, 7 good uses, 5 times not to use one, and how to get an OTP code.',
     keywords: 'temp email, temporary email, disposable email, 10 minute email, temp mail for OTP, burner email',
     og: '/assets/blog/og/what-is-temp-email.jpg',
     cat: 'temp-email',
@@ -164,7 +164,7 @@ ${headLinks}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${abs(p.og)}">
 ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
 ${cssLinks}
-<link rel="stylesheet" href="/assets/blog.css">
+${css('blog.css')}
 ${adsCss}${adsHead ? '\n' + adsHead : ''}
 </head>
 <body data-cat="${cat(p)}">
@@ -225,7 +225,7 @@ ${headLinks}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${abs(POSTS[0].og)}">
 ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
 ${cssLinks}
-<link rel="stylesheet" href="/assets/blog.css">
+${css('blog.css')}
 ${adsCss}${adsHead ? '\n' + adsHead : ''}
 </head>
 <body>

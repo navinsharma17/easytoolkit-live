@@ -1,11 +1,14 @@
 // Header, footer and <head> links shared by every page, so the whole site reads as one place.
+import fs from 'node:fs';
 import { SITE } from './site.config.mjs';
 import { brand as socialIcon } from './share.mjs';
 export const THEME = '#FFFFFF';
 export const headLinks = `<meta name="theme-color" content="${THEME}">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png?v=2"><link rel="manifest" href="/site.webmanifest">`;
+// Stylesheets are written into the page, so the first paint never waits for a second request.
+export const css = name => `<style>${fs.readFileSync(new URL('../assets/' + name, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').trim()}</style>`;
 export const cssLinks = `<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">`;
+${css('site.css')}`;
 // The wordmark: the two o's of "toolkit" are one loop. The loop alone is the favicon (assets/favicon.svg).
 export const wordmark = `<span class="bt" aria-hidden="true">easyt<svg viewBox="1 16 62 32"><path d="M32 32C27 25 23 21 17.5 21A11 11 0 0 0 17.5 43C23 43 27 39 32 32C37 25 41 21 46.5 21A11 11 0 0 1 46.5 43C41 43 37 39 32 32Z" fill="none" stroke="currentColor" stroke-width="8"/></svg>lkit</span>`;
 export const brand = `<a class="brand" href="/" aria-label="Easytoolkit home">${wordmark}</a>`;

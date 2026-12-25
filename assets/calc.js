@@ -67,7 +67,7 @@ function read(){
  });
  return ok;
 }
-var mbar=el('a',{class:'mbar',href:'#out','aria-label':'Jump to result'},'<div><span></span><b></b></div><em>See result</em>');(document.getElementById('main')||document.body).appendChild(mbar);
+var mbar=el('a',{class:'mbar',href:'#out'},'<div><span></span><b></b></div><em>See result</em>');(document.getElementById('main')||document.body).appendChild(mbar);
 if('IntersectionObserver' in window)new IntersectionObserver(function(en){mbar.classList.toggle('on',!en[0].isIntersecting&&scrollY<document.body.scrollHeight)},{threshold:0.05}).observe($('#out'));
 var R=$('#out'),raf=0,lastMain='';
 function render(){
@@ -94,7 +94,7 @@ function chart(c){
   var parts=c.parts.filter(function(p){return p[1]>0}),tot=parts.reduce(function(a,p){return a+p[1]},0);if(!tot)return '';
   var r=52,L=2*Math.PI*r,off=0,s='<svg viewBox="0 0 140 140" width="170" height="170" role="img" aria-label="'+(c.label||'Breakdown')+'"><g transform="rotate(-90 70 70)">';
   parts.forEach(function(p,i){var len=p[1]/tot*L;s+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+COL[i%COL.length]+'" stroke-width="20" stroke-dasharray="'+len+' '+(L-len)+'" stroke-dashoffset="'+(-off)+'"/>';off+=len});
-  s+='</g><text x="70" y="68" text-anchor="middle" font-family="Anek,sans-serif" font-weight="700" font-size="15" fill="#16241D">'+(c.center||'')+'</text><text x="70" y="84" text-anchor="middle" font-size="10" fill="#526058">'+(c.centerSub||'')+'</text></svg>';
+  s+='</g><text x="70" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#16241D">'+(c.center||'')+'</text><text x="70" y="84" text-anchor="middle" font-size="10" fill="#526058">'+(c.centerSub||'')+'</text></svg>';
   return '<div class="chart">'+s+'<div class="legend">'+parts.map(function(p,i){return '<div><i style="background:'+COL[i%COL.length]+'"></i>'+p[0]+': <b>'+F.money(p[1])+'</b> <span style="color:#526058">('+(p[1]/tot*100).toFixed(1)+'%)</span></div>'}).join('')+'</div></div>';
  }
  if(c.type==='line'){
@@ -118,7 +118,7 @@ function table(t,ti){
  return '<div class="tt"><h3>'+t.title+'</h3><button class="kbtn" data-csv="'+ti+'" type="button">Download CSV</button></div><div class="tw" tabindex="0" role="region" aria-label="Table"><table><thead><tr>'+t.cols.map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
 }
 function sched(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
-function start(){build();render()}
+function start(){build();render();$('.desk').style.minHeight='0'}
 if(C.needsRates){
  R.innerHTML='<div class="note">Loading live exchange rates…</div>';
  var setRates=function(rates,date){F.rates=rates;F.ratesDate=date;var dn;try{dn=new Intl.DisplayNames(['en'],{type:'currency'})}catch(e){}
