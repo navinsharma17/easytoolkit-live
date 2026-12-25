@@ -2,7 +2,7 @@
 export const THEME = '#FFFFFF';
 export const headLinks = `<meta name="theme-color" content="${THEME}">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png"><link rel="manifest" href="/site.webmanifest">`;
-export const cssLinks = `<link rel="preload" href="/assets/fonts/anek-latin-wide.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+export const cssLinks = `<link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">`;
 export const brand = `<a class="brand" href="/"><span class="bk" aria-hidden="true"></span><span class="bt">Easytoolkit</span></a>`;
 const NAV = [['/temp-mail', 'Temp Email'], ['/resume-maker', 'Resume Builder'], ['/invoice-maker', 'Invoice Maker'], ['/#calculators', 'Calculators'], ['/blog', 'Blog']];

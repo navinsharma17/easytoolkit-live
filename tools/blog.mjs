@@ -1,6 +1,7 @@
 // Blog posts. Each post is a static page in the shared site theme, with Article + FAQ + Breadcrumb JSON-LD.
 // Called from build.mjs. Add a post by pushing another object into POSTS.
 import fs from 'node:fs';
+import { shareBlock, shareScript } from './share.mjs';
 import { headLinks, cssLinks, header, footer, crumbs } from './chrome.mjs';
 export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, noAds, ROOT, extraPosts = [], extra = null }) {
   fs.mkdirSync(ROOT + 'blog', { recursive: true });
@@ -117,7 +118,24 @@ export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, ad
   const sorted = POSTS.slice().sort((a, b) => b.published.localeCompare(a.published));
   const fmt = d => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   const cat = p => CATS[p.cat] ? p.cat : 'finance';
-  const card = p => `<li data-cat="${cat(p)}"><a href="/blog/${p.slug}"><h2>${esc(p.h1)}</h2></a><p>${esc(p.desc)}</p><p class="mt"><span class="tg">${esc(CATS[cat(p)].name)}</span><span>${esc(p.read)}</span><time datetime="${p.published}">${fmt(p.published)}</time></p></li>`;
+  // Cover images come from tools/covers.mjs. Every article needs one.
+  const COVER_ALT = {
+    'extra-mortgage-payments': 'Chart of a $300,000 mortgage balance falling to zero years earlier with $100 extra a month',
+    'credit-card-minimum-payment': 'Two bars comparing how long a card takes to clear with the minimum payment and with a fixed payment',
+    'start-investing-early': 'Chart of $300 a month growing until age 65 from four starting ages',
+    'hourly-to-salary': 'Bar chart of yearly pay for hourly rates from $15 to $50',
+    'stacked-discounts': 'A $100 price shown as 100 squares: 20 off, then 8 off, and 72 left to pay',
+    'how-many-bags-of-concrete': 'A stack of the bags of concrete needed for a 10 by 10 foot base',
+    'what-is-temp-email': 'Easytoolkit Temp Email with an address, a countdown and an inbox',
+    'resume-maker-guide': 'A resume made with Easytoolkit Resume Builder',
+    'invoice-maker-guide': 'An invoice made with Easytoolkit Invoice Maker',
+  };
+  const coverOf = p => `/assets/blog/cover/${p.slug}.webp`;
+  const cover = (p, attr) => {
+    if (!COVER_ALT[p.slug] || !fs.existsSync(ROOT + coverOf(p).slice(1))) console.warn(`MISSING COVER: ${p.slug} (add it to tools/covers.mjs and COVER_ALT)`);
+    return `<img src="${coverOf(p)}" width="1600" height="900" alt="${esc(COVER_ALT[p.slug] || p.h1)}" ${attr}>`;
+  };
+  const card = (p, i) => `<li data-cat="${cat(p)}"><a href="/blog/${p.slug}">${cover(p, i ? 'loading="lazy"' : 'fetchpriority="high"')}<h2>${esc(p.h1)}</h2></a><p>${esc(p.desc)}</p><p class="mt"><span class="tg">${esc(CATS[cat(p)].name)}</span><span>${esc(p.read)}</span><time datetime="${p.published}">${fmt(p.published)}</time></p></li>`;
   const bySlug = new Map(POSTS.map(p => [p.slug, p]));
   const afterFor = p => {
     if (p.after) return p.after;
@@ -133,7 +151,7 @@ export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, ad
     const faq = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
     const body = p.body.replace('${FAQ}', faq);
     const ld = [
-      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: p.updated || p.published, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og)], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
+      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: p.updated || p.published, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og), abs(coverOf(p))], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ];
@@ -162,17 +180,21 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
 ${header('/blog')}
 <main id="main"><article>
 <div class="ptop"><div class="w">${crumbs([['Home', '/'], ['Blog', '/blog'], [esc(p.crumb || 'Guide')]], '/blog')}
-<h1>${esc(p.h1)}</h1>
+<div class="top"><div><h1>${esc(p.h1)}</h1>
 <p class="meta"><span>By the Easytoolkit team</span><span>${p.updated ? 'Updated' : 'Published'} <time datetime="${p.updated || p.published}">${new Date(p.updated || p.published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
+${shareBlock({ url: abs(path), title: p.h1, image: abs(p.og) })}</div>
+${cover(p, 'class="cover" fetchpriority="high"')}</div>
 </div></div>
 <div class="w bl"><nav class="toc" aria-label="Contents"><b>In this article</b><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
 <div class="art"><p class="lede">${p.ledeHtml || esc(p.lede)}</p>
 ${p.pre || ''}
 ${body}
+${shareBlock({ url: abs(path), title: p.h1, image: abs(p.og), full: true })}
 ${afterFor(p)}
 </div></div></article>
 </main>
 ${foot}
+${shareScript}
 ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 </body>
 </html>
@@ -220,7 +242,7 @@ ${header('/blog')}
 <main id="main"><div class="ptop"><div class="w">${crumbs([['Home', '/'], ['Blog']])}
 <h1>Easytoolkit blog</h1>
 <p class="lead">Everyday money, work and home questions, answered with worked numbers. Every figure comes from the same calculators you can use on this site.</p></div></div>
-<div class="w"><ul class="posts">${slice.map(card).join('')}</ul>
+<div class="w"><ul class="posts">${slice.map((p, i) => card(p, i)).join('')}</ul>
 ${pg}
 </div></main>
 ${foot}

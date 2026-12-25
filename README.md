@@ -10,6 +10,7 @@ Static site, deployed by Vercel from `main` (no build step on Vercel; generated 
 2. Edit pages, or the homepage template `src/tpl6.html`. The theme is `assets/site.css` (shared), `calc.css`, `blog.css` and `app.css`; the header and footer are in `tools/chrome.mjs`.
 3. Run `node tools/build.mjs`. It rebuilds `index.html`, the legal pages, SEO tags, structured data, FAQs, `sitemap.xml`, `robots.txt`, `ads.txt` and the manifest.
 4. If titles, the logo or the apps changed, refresh the images: `node tools/shots.mjs` (needs a local server) and `node tools/blog-og.mjs`.
+5. New article: add its cover to `tools/covers.mjs` and its alt text to `COVER_ALT` in `tools/blog.mjs`, then run `node tools/covers.mjs`. Share buttons are in `tools/share.mjs`.
 5. Commit and push. Vercel deploys in under a minute.
 
 ## Turning on AdSense

@@ -1,21 +1,21 @@
 /* Easytoolkit shared theme: fonts, colours, header, footer, keys (buttons), fields, FAQ.
    Rule of the design: only things you can press look like calculator keys. Everything else stays flat. */
-@font-face{font-family:Anek;src:url(/assets/fonts/anek-latin-wide.woff2) format("woff2");font-weight:500 800;font-display:swap}
-@font-face{font-family:Hanken;src:url(/assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Hanken;src:url(/assets/fonts/hanken-grotesk-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Funnel Display";src:url(/assets/fonts/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(/assets/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;src:url(/assets/fonts/figtree-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 :root{color-scheme:light;
 --bg:#fff;--mist:#F4F7F1;--ink:#16241D;--mut:#526058;--line:#DCE4DA;--edge:#C3CFC1;
 --green:#0B6B4A;--green-d:#074A33;--green-l:#E3F0E4;--key:#FFC629;--key-d:#D79A00;--lcd:#D5E2C9;--lcd-ink:#1B2A1F;--red:#B3261E;
---fd:Anek,"Trebuchet MS",sans-serif;--fb:Hanken,system-ui,-apple-system,"Segoe UI",sans-serif;
+--fd:"Funnel Display","Trebuchet MS",sans-serif;--fb:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
 --tint:#E3F0DF;--deep:#1B633F}
 /* one tint per topic, used on its hub, its tools and its articles */
 [data-cat=finance]{--tint:#E2F0DC;--deep:#1B633F}[data-cat=health]{--tint:#FCE4E1;--deep:#9B2F35}[data-cat=math]{--tint:#E7E5FA;--deep:#4B3FA0}
 [data-cat=time]{--tint:#DCEEF8;--deep:#1A5B80}[data-cat=home]{--tint:#FBEBCD;--deep:#7E5200}[data-cat=science]{--tint:#D6F1EC;--deep:#0C625A}
 [data-cat=auto]{--tint:#E6EAED;--deep:#3F5361}[data-cat=tech]{--tint:#DFE9FD;--deep:#2A509B}[data-cat=life]{--tint:#F9E2F0;--deep:#8B2F6B}
-[data-cat=temp-email]{--tint:#DCEEF8;--deep:#1A5B80}[data-cat=resume]{--tint:#FCE4E1;--deep:#9B2F35}[data-cat=invoice]{--tint:#FFF0BF;--deep:#7A5600}
+[data-cat=temp-email]{--tint:#DCEEF8;--deep:#1A5B80}[data-cat=resume]{--tint:#FCE4E1;--deep:#9B2F35}[data-cat=invoice]{--tint:#D9F0DF;--deep:#1B633F}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--fd);font-weight:700;line-height:1.12;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:600;line-height:1.08;letter-spacing:-.028em;margin:0;text-wrap:balance}
 a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:8px}
 ::selection{background:#FFE08A}
@@ -29,10 +29,10 @@ a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}but
 /* header */
 .site{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:50}
 .site .w{display:flex;align-items:center;gap:28px;min-height:68px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 22px/1 var(--fd);letter-spacing:-.01em}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 25px/1 var(--fd);letter-spacing:-.035em}
 .brand .bk{position:relative;width:30px;height:30px;border-radius:7px;background:var(--key);border-bottom:4px solid var(--key-d);flex:none}
 .brand .bk::before,.brand .bk::after{content:"";position:absolute;left:8px;right:8px;height:3px;border-radius:1px;background:var(--ink)}.brand .bk::before{top:8px}.brand .bk::after{top:15px}
-.brand .bt{position:relative;top:1px}
+
 .site nav{display:flex;gap:4px;flex:1}.site nav a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
 .site nav a:hover{background:var(--mist)}.site nav a[aria-current]{background:var(--green-l);color:var(--green-d)}
 .find{display:flex;align-items:center;width:230px;border:1px solid var(--edge);border-radius:10px;background:#fff}
@@ -49,7 +49,7 @@ a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}but
 .crumbs .back{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin-right:8px;padding:0 12px 0 7px;border-radius:8px;background:#fff;border:1px solid var(--edge);border-bottom-width:3px;color:var(--ink);font-weight:600;text-decoration:none}.crumbs .back:active{transform:translateY(1px)}
 .crumbs i{font-style:normal;opacity:.6}
 /* tinted page top */
-.ptop{background:var(--tint)}.ptop h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}.ptop .lead{max-width:62ch;margin:12px 0 0;color:#38463E;font-size:18px}
+.ptop{background:var(--tint)}.ptop h1{font-size:clamp(38px,5.6vw,72px);line-height:1;letter-spacing:-.038em;max-width:18ch}.ptop .lead{max-width:62ch;margin:12px 0 0;color:#38463E;font-size:19px}
 /* questions */
 .faq details,.faq-seo details{border-top:1px solid var(--line)}.faq details:last-child,.faq-seo details:last-child{border-bottom:1px solid var(--line)}
 .faq summary,.faq-seo summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px;padding:12px 0;font-weight:600;font-size:17.5px;line-height:1.35}

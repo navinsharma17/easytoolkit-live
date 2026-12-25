@@ -1,6 +1,7 @@
-Anek Latin (Ek Type) and Hanken Grotesk (Alfredo Marco Pradil), both under the SIL Open Font License 1.1.
+Funnel Display and Figtree, both under the SIL Open Font License 1.1.
 
-Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Copyright 2023 The Funnel Project Authors (https://github.com/Dicotype/Funnel)
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
