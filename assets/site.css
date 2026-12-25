@@ -28,9 +28,8 @@ a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}but
 /* header */
 .site{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:50}
 .site .w{display:flex;align-items:center;gap:28px;min-height:68px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 24px/1 var(--fd);letter-spacing:-.035em}
-.brand .bk{position:relative;width:30px;height:30px;border-radius:7px;background:var(--key);border-bottom:4px solid var(--key-d);flex:none}
-.brand .bk::before,.brand .bk::after{content:"";position:absolute;left:8px;right:8px;height:3px;border-radius:1px;background:var(--ink)}.brand .bk::before{top:8px}.brand .bk::after{top:15px}
+.brand{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font:600 27px/1 var(--fd);letter-spacing:-.045em}
+.brand svg{display:inline-block;width:1.27em;height:.66em;margin:0 -.01em 0 .045em;vertical-align:-.075em;color:var(--green)}
 
 .site nav{display:flex;gap:4px;flex:1}.site nav a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
 .site nav a:hover{background:var(--mist)}.site nav a[aria-current]{background:var(--green-l);color:var(--green-d)}
