@@ -1,0 +1,67 @@
+/* App pages (Resume, Invoice, Temp Email, Temp Number): the site theme applied to their controls. Loaded after each page's own <style>. */
+.app-page{background:var(--mist)}
+.app-page .glass{background:#fff;border:1px solid var(--line);border-radius:14px}
+.app-page h2,.app-page h3{letter-spacing:-.01em}
+/* toolbar under the site header */
+.topbar{background:var(--tint);border-bottom:1px solid var(--line);padding:12px max(calc((100vw - 1500px)/2 + 24px),24px);gap:10px 14px}
+.topbar .back,.wrap .back{display:inline-flex}
+.topbar .back{align-items:center;gap:4px;min-height:40px;padding:0 13px 0 8px;border-radius:9px;background:#fff;border:1px solid var(--edge);border-bottom-width:3px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.tt{font:600 24px/1.1 var(--fd)!important;color:var(--ink)!important;padding:4px 0 0!important;border:0!important;margin:0}
+.saved{font-size:14px;color:#38463E}.saved i{background:var(--green)}
+.app{padding-left:24px;padding-right:24px}
+/* keys */
+.app-page .btn{border:1px solid var(--edge);border-bottom-width:3px;border-radius:9px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;transition:background .12s;box-shadow:none;text-decoration:none}
+.app-page .btn:hover{background:var(--mist);transform:none;box-shadow:none}.app-page .btn:active{transform:translateY(1px)}
+.app-page .btn.sm{min-height:38px;font-size:14.5px}
+.app-page .btn.pri,.app-page .btn.acc{background:var(--green);border-color:var(--green-d);color:#fff}.app-page .btn.pri:hover,.app-page .btn.acc:hover{background:#0d7a55}
+.app-page .btn.dng{color:var(--red)}.app-page .btn.ghost{background:none;border-color:transparent}.app-page .btn.ghost:hover{background:var(--mist)}
+/* fields */
+label.f{font-size:14px;color:var(--mut);font-weight:500}
+label.f input,label.f textarea,label.f select,.custom input,.custom select,select.life,.tags{border:1px solid var(--edge);border-radius:9px;font-size:16px;background:#fff}
+label.f input:focus,label.f textarea:focus,label.f select:focus,.tags:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--green-l)}
+.hint{font-size:14px}.chk{font-size:15px;font-weight:500}
+.seg,.seg button{border-radius:9px}.seg{border-color:var(--edge)}.seg button{font-size:14px;font-weight:600}.seg button[aria-pressed=true]{background:var(--ink)}
+.tag{background:var(--green-l);border-radius:7px;font-weight:500;font-size:14.5px}
+.add{border:1.5px dashed #8FB39F;border-radius:10px;background:#fff;color:var(--green);font-weight:600}.add:hover{background:var(--green-l)}
+.sugg button{border-radius:7px;font-size:14px;border-color:var(--edge);min-height:32px}
+/* sections */
+details.sec{border-radius:14px}details.sec>summary h2{font-size:18px}details.sec>summary small{font-size:14px;font-weight:400}
+.sn{background:var(--tint);color:var(--deep);border-radius:8px}.dot{background:var(--edge)}.dot.ok{background:var(--green)}
+.item{border-radius:12px;background:var(--mist);animation:none}.pad{border-radius:10px}
+.tp{border-radius:11px;font-weight:600;font-size:14.5px;background:#fff;border-color:var(--line);transition:none}.tp:hover{transform:none;border-color:var(--edge)}.tp:hover .th{transform:none}
+.tp[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}.th{border-radius:4px;box-shadow:0 0 0 1px var(--line)}.tp small{font-size:12.5px;font-weight:500}
+.b-free,.b-pro{color:var(--mut);background:none;-webkit-text-fill-color:currentColor}
+.meter{background:var(--line);border-radius:4px}.meter i{background:var(--green)}.atsh b{font:600 26px/1 var(--fn)}.atsl{font-size:14.5px}.atsl li.ok::before{color:var(--green)}
+.sumbar small{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}.sumbar b{font:600 21px/1.2 var(--fn)}
+.stage{border-radius:14px;background:#E9EEE6;border-color:var(--line)}.page{box-shadow:0 1px 0 #C3CFC1,0 14px 30px -18px rgba(22,36,29,.4)}
+.tabs{border-radius:13px!important;box-shadow:0 10px 26px -10px rgba(22,36,29,.45);background:#fff}.tabs button{border-radius:9px!important;font-weight:600!important}
+dialog{border:1px solid var(--line);border-radius:14px;color:var(--ink)}dialog::backdrop{background:rgba(22,36,29,.45);backdrop-filter:none}
+.toast{background:var(--ink);border-radius:10px;font-size:16px}
+/* paper keeps its own neutral colours, whatever the site theme is */
+.page,.th{--ink:#0B1220;--mut:#4A566E;--line:rgba(15,30,70,.11);--blue:#2457F5;color-scheme:light}.page{color:#1D2433}.page a{color:inherit}
+/* temp mail / number */
+.tmtop{background:var(--tint)}
+.app-page .wrap{max-width:1200px;padding:0 24px}.app-page .wrap>.crumbs{padding-top:22px}
+.app-page main>h1{font-size:clamp(34px,4.8vw,54px);margin-top:18px}.lede{font-size:18px;color:#38463E}
+.top.glass{border:0;background:var(--tint);padding:clamp(18px,3vw,32px);border-radius:18px;gap:28px}
+.lbl{font-size:16px;color:#38463E;flex-wrap:wrap}
+.st{font-size:14px;border-radius:7px;background:#fff;color:var(--green)}.st.wait{background:#fff;color:var(--mut)}.st.err{background:#fff;color:var(--red)}
+.addr{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px}.addr output{font:600 clamp(19px,2.5vw,28px)/1.25 var(--fb)}
+.addr.flash{animation:flG .7s}@keyframes flG{30%{background:#FFE08A}}
+.ring .bg{stroke:#fff}.ring .fg{stroke:var(--deep);stroke-linecap:butt}.ring b{font:600 32px/1 var(--fn)}.ring span{font-size:14px;color:#38463E}
+.box{border-radius:14px}.cnt{border-radius:6px;background:var(--key);color:var(--ink);font:700 14px var(--fb)}
+.list button,.nums button{border-radius:10px;transition:none}.list button:hover,.nums button:hover{transform:none;background:var(--mist)}
+.list button[aria-current=true],.nums button[aria-current=true]{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:var(--green-l)}
+.list b{font-size:16px}.list small{font-size:15px}.list time{font-size:14px}.av{border-radius:9px;font-family:var(--fb)}
+.empty .pulse{background:var(--green-l);color:var(--green);animation:none;border-radius:14px}
+.otp{background:var(--lcd);border-radius:12px}.otp code{font:600 34px/1 var(--fn);letter-spacing:.1em;color:var(--lcd-ink)}.otp span{font-size:15px;color:#38463E}
+.links a,iframe,pre,.sms{border-radius:10px}.links a{color:var(--green)}
+.tips{gap:32px;margin:44px 0 0}.tips div{padding:16px 0 0;border:0;border-top:3px solid var(--key);border-radius:0;background:none;font-size:16.5px}.tips b{font:600 20px var(--fd);margin-bottom:4px}
+.warn{border-radius:10px;font-size:16px}.banner{border-radius:10px;font-size:15.5px}
+.ctry button{border-radius:8px}.setup{border-radius:14px}
+.how{max-width:808px;margin:72px auto 0;padding:0 24px}.how h2{font-size:clamp(26px,3.2vw,34px)}.how h3{font-size:21px;margin-top:30px}.how p,.how li{color:#38463E}.how li{margin:8px 0}.how code{background:var(--lcd);color:var(--lcd-ink);font-size:.92em}
+@media(max-width:1000px){.app-page .foot{padding-bottom:110px}.app-page[data-cat=temp-email] .foot{padding-bottom:36px}}
+@media(max-width:700px){.app-page .topbar{position:static;padding:12px 18px}.saved{display:none}.tbr{margin-left:0;width:100%}.tbr .btn{flex:1 1 auto}.app{padding-left:14px;padding-right:14px}.app-page .wrap{padding:0 18px}.app-page .tips{gap:20px}}
+@media print{.site,.foot{display:none!important}.app-page{background:#fff}}
+.tpls{padding:3px 3px 6px}.app-page .faq-seo{padding-left:24px;padding-right:24px}
+.app-page .box h2,.app-page .box h3{font-family:var(--fb);font-weight:600}

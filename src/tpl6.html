@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easytoolkit</title>
+<meta name="description" content="">
+<script>document.documentElement.className='js'</script>
+<!--css--><!--/css-->
+<style>
+.site{border-bottom-color:transparent}
+.hero{background:var(--key);padding:clamp(40px,5.4vw,76px) 0 clamp(170px,17vw,230px)}
+.hero h1{font-size:clamp(46px,7.7vw,108px);line-height:.96;letter-spacing:-.048em;max-width:12.4em}
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px 64px;align-items:center;margin-top:clamp(28px,3.4vw,46px)}
+.hero p{margin:0;font-size:clamp(17px,1.45vw,20px);line-height:1.45;max-width:36ch;text-wrap:pretty}
+.sbox{position:relative}
+.sin{display:flex;align-items:center;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:7px}
+.sin:focus-within{box-shadow:0 0 0 4px rgba(22,36,29,.28)}.sin .kbtn{min-height:54px;padding:0 26px;font-size:17px}
+.sin input{flex:1;min-width:0;height:56px;border:0;outline:0;background:none;padding:0 12px 0 16px;font-size:19px}.sin input::placeholder{color:#66736A}.sin input::-webkit-search-cancel-button{display:none}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:#fff;border:2px solid var(--ink);border-radius:13px;padding:6px;display:none;max-height:min(66vh,440px);overflow:auto}.dd.on{display:block}
+.dd a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}.dd a:hover,.dd a.act{background:var(--green-l)}.dd b{display:block;font-weight:600}.dd small{font-size:15px;color:var(--mut)}
+.dd .none{padding:14px 12px;color:var(--mut)}.dd .lbl{padding:8px 12px 2px;font-size:15px;color:var(--mut)}
+.dd .ans{padding:12px 14px;margin-bottom:4px;border-radius:8px;background:var(--lcd);color:var(--lcd-ink)}.dd .ans small{display:block;color:inherit}.dd .ans b{font:600 32px/1.1 var(--fn)}
+/* the three apps */
+.apps{position:relative;margin-top:calc(-1*clamp(126px,13vw,176px));display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.app{position:relative;display:flex;flex-direction:column;background:var(--tint);border-radius:24px;overflow:hidden;min-height:600px}
+.app .tx{padding:30px 30px 0}.app h2{font-size:clamp(33px,2.6vw,37px);line-height:1.04;letter-spacing:-.042em}.app h2 a{color:inherit;text-decoration:none}
+.app p{margin:10px 0 20px;color:#38463E;max-width:38ch}
+.app .sh{margin-top:auto;padding:30px 0 0 30px;display:block}
+.app .sh img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:0 0;border:1px solid rgba(22,36,29,.18);border-right:0;border-bottom:0;border-radius:10px 0 0 0;background:#fff}
+.app .sh.mid{padding:30px 30px 0}.app .sh.mid img{border-right:1px solid rgba(22,36,29,.18);border-radius:6px 6px 0 0}
+@media(max-width:1000px){.apps{grid-template-columns:1fr 1fr}.app:first-child{grid-column:1/-1}.app{min-height:0}}
+@media(max-width:680px){.hero .row{grid-template-columns:minmax(0,1fr)}.apps{grid-template-columns:minmax(0,1fr)}.app .tx{padding:24px 22px 0}.app .sh{padding:24px 0 0 22px}.app .sh.mid{padding:24px 22px 0}.app .sh.mid img{aspect-ratio:1.25}}
+/* desk calculator */
+.desk{margin-top:88px;background:var(--mist);border-block:1px solid var(--line);padding:clamp(48px,6vw,80px) 0}
+.desk .w{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.calc{background:#fff;border:1px solid var(--edge);border-bottom:8px solid var(--edge);border-radius:22px;padding:18px}
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:10px;padding:12px 16px 14px;text-align:right;box-shadow:inset 0 2px 0 rgba(27,42,31,.16)}
+.tape{height:44px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:22px;opacity:.72;white-space:nowrap}
+.lcd input{width:100%;border:0;outline:0;background:none;text-align:right;font-size:21px;height:36px;padding:0;color:inherit}
+.lcd output{display:block;font:600 58px/1.05 var(--fn);letter-spacing:-.03em;font-feature-settings:"tnum";min-height:61px;white-space:nowrap;overflow:hidden}
+.lcd:focus-within{outline:3px solid var(--green);outline-offset:2px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+.keys button{min-height:58px;border:1px solid var(--edge);border-bottom-width:5px;border-radius:11px;background:#fff;font:500 25px/1 var(--fn);cursor:pointer;touch-action:manipulation}
+.keys button:hover{background:var(--mist)}.keys button:active,.keys button.dn{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.keys .op{background:#E9F0E6}.keys .cl{background:#FBE3E0;border-color:#E3B5AF}.keys .eq{background:var(--key);border-color:var(--key-d)}.keys .eq:hover{background:#FFD04F}
+.desk h2,.all h2,.why h2{font-size:clamp(36px,5vw,68px);line-height:1;letter-spacing:-.045em}
+.desk .r>p{margin:12px 0 0;color:var(--mut);max-width:52ch}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}.try button{border:0;background:var(--lcd);color:var(--lcd-ink);border-radius:7px;min-height:40px;padding:0 13px;font-weight:600;font-size:16px;cursor:pointer}.try button:hover{background:#C7D8B8}
+.desk h3{font-size:22px;margin-bottom:12px}
+.pop{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pop .kbtn{justify-content:flex-start;min-height:54px;white-space:normal;line-height:1.2;text-align:left}
+@media(max-width:900px){.desk .w{grid-template-columns:minmax(0,1fr)}.calc{max-width:440px;width:100%;margin:0 auto}.desk .r{order:-1}.desk .r .popw{display:none}.try{margin-bottom:0}}
+.popm{display:none}@media(max-width:900px){.popm{display:block}}
+/* all calculators */
+.all{padding-top:88px;scroll-margin-top:0}.all>p{color:var(--mut);margin:12px 0 32px;max-width:60ch}
+.idx{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+.tabs{display:grid;gap:4px;position:sticky;top:20px}
+.tabs button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:0 16px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600;font-size:17px;cursor:pointer}
+.tabs button span{font-weight:400;color:var(--mut)}.tabs button:hover{background:var(--mist)}.tabs button[aria-selected=true]{background:var(--tint);color:var(--deep)}.tabs button[aria-selected=true] span{color:inherit}
+.panel{background:var(--tint);border-radius:18px;padding:30px 32px 32px;margin-bottom:18px}.js .panel{display:none;margin:0}.js .panel.on{display:block}
+.panel h3{font-size:36px;letter-spacing:-.035em}.panel h3 a{color:var(--deep);text-decoration:none}.panel>p{margin:6px 0 18px;color:#38463E}
+.tl{columns:3 200px;column-gap:28px}.tl a{display:block;break-inside:avoid;padding:6px 0;color:var(--ink);text-decoration:none;line-height:1.35}.tl a:hover{text-decoration:underline;color:var(--deep)}
+.panel .al{margin-top:22px}
+@media(max-width:900px){.idx{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{display:flex;overflow-x:auto;position:static;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}.tabs button{flex:none;border:1px solid var(--line);min-height:46px}.tabs button[aria-selected=true]{border-color:transparent}.panel{padding:24px 20px}}
+@media(max-width:480px){.sin .kbtn{padding:0 18px}.sin input{font-size:17px;padding:0 6px 0 12px}.tl{columns:2;column-gap:16px}.tl a{font-size:16px;padding:7px 0}}
+/* why + questions */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,7vw,104px);padding-top:96px}
+.why>div>p{color:#38463E;margin:16px 0 0;max-width:46ch}
+.why .faq-seo{margin:0;padding:0;max-width:none}.why .faq-seo h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:14px}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr);padding-top:72px}}
+</style>
+</head>
+<body class="home">
+<!--hdr--><!--/hdr-->
+<main id="main">
+<section class="hero"><div class="w"><h1>Every tool you need in daily life, in one place</h1>
+<div class="row"><p>Temp email, resume builder, invoice maker and __COUNT__ calculators. Free for lifetime, no sign-up.</p>
+<div class="sbox"><form class="sin" role="search" action="/" onsubmit="return go(event)"><label for="q" class="sronly">Search tools or type a sum</label><input id="q" name="q" type="search" placeholder="Search, or type 15% of 240" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dd" enterkeyhint="go"><button class="kbtn go" type="submit">Find</button></form><div class="dd" id="dd" role="listbox" aria-label="Matching tools"></div></div></div>
+</div></section>
+<div class="w apps">
+<article class="app" data-cat="temp-email"><div class="tx"><h2><a href="/temp-mail">Temp Email</a></h2><p>A free temporary email address for OTP codes, trials and one-time sign-ups. It deletes itself, so spam never reaches your real inbox.</p><a class="kbtn go" href="/temp-mail">Get a temp email</a></div><a class="sh" href="/temp-mail" tabindex="-1" aria-hidden="true"><img src="/assets/shots/temp-email.webp" width="1000" height="900" style="--ar:1000/900" alt="" fetchpriority="high"></a></article>
+<article class="app" data-cat="resume"><div class="tx"><h2><a href="/resume-maker">Resume Builder</a></h2><p>Fill in the boxes and watch an ATS-friendly resume take shape. Download it as PDF or Word.</p><a class="kbtn " href="/resume-maker">Build my resume</a></div><a class="sh mid" href="/resume-maker" tabindex="-1" aria-hidden="true"><img src="/assets/shots/resume.webp" width="760" height="900" style="--ar:760/900" alt=""></a></article>
+<article class="app" data-cat="invoice"><div class="tx"><h2><a href="/invoice-maker">Invoice Maker</a></h2><p>Add your logo, items and tax. Send a clean PDF invoice, quote or receipt in a couple of minutes.</p><a class="kbtn " href="/invoice-maker">Make an invoice</a></div><a class="sh mid" href="/invoice-maker" tabindex="-1" aria-hidden="true"><img src="/assets/shots/invoice.webp" width="760" height="900" style="--ar:760/900" alt=""></a></article>
+</div>
+
+<section class="desk" aria-labelledby="dkT"><div class="w">
+<div class="calc" id="calc" role="group" aria-label="Calculator"><div class="lcd"><div class="tape" id="tape" aria-hidden="true"></div><label for="cx" class="sronly">Type a sum</label><input id="cx" value="15% of 240" autocomplete="off" spellcheck="false" enterkeyhint="done"><output id="cr" for="cx" aria-live="polite">36</output></div><div class="keys"><button type="button" data-k="C" class="cl" aria-label="Clear">C</button><button type="button" data-k="B" class="cl" aria-label="Delete">⌫</button><button type="button" data-k="%" class="op" aria-label="Percent">%</button><button type="button" data-k="÷" class="op" aria-label="Divide">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="×" class="op" aria-label="Multiply">×</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="−" class="op" aria-label="Minus">−</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="+" class="op" aria-label="Plus">+</button><button type="button" data-k="0">0</button><button type="button" data-k="." aria-label="Point">.</button><button type="button" data-k="P" class="op" aria-label="Bracket">( )</button><button type="button" data-k="=" class="eq" aria-label="Equals">=</button></div></div>
+<div class="r"><h2 id="dkT">Just need a quick sum?</h2><p>This calculator works right here. It reads plain percentages too, so you can type a sum the way you would say it.</p><div class="try" id="try"><button type="button">15% of 240</button><button type="button">1200 + 8%</button><button type="button">85 − 20%</button><button type="button">(48 + 52) ÷ 4</button></div>
+<div class="popw"><h3>Calculators people open most</h3><div class="pop"><!--POPULAR--></div></div></div>
+<div class="popm"><h3>Calculators people open most</h3><div class="pop"><!--POPULAR--></div></div>
+</div></section>
+
+<section class="all w" id="calculators" aria-labelledby="allT"><h2 id="allT">All __COUNT__ calculators</h2><p>Pick a topic. Each calculator shows its formula, a worked example and answers to common questions.</p>
+<div class="idx"><div class="tabs" role="tablist" aria-label="Calculator topics"><!--CATTABS--></div>
+<div><!--CATPANELS--></div></div></section>
+<div class="w"><div class="ad-slot" data-ad-slot="" aria-label="Advertisement"></div></div>
+
+<section class="why w" id="about-free"><div><h2>Free, and it stays free</h2><p>There is no paid plan here and nothing is locked. You will not be asked for an account, and downloads have no watermark.</p><p>Your sums, resumes and invoices stay in your own browser. We cannot see them, because they are never sent to us.</p><p>A few clearly marked ads pay for the site. <a href="/about">More about Easytoolkit</a></p></div>
+<div><!--FAQSLOT--></div></section>
+</main>
+<!--ftr--><!--/ftr-->
+<script>
+var TOOLS=/*TOOLS*/[];
+var q=document.getElementById('q'),dd=document.getElementById('dd'),act=-1,list=[];
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9% ]+/g,' ')}
+function score(t,w){var n=norm(t.n),s=0;if(n===w)s+=100;if(n.indexOf(w)===0)s+=60;if(n.indexOf(w)>-1)s+=40;if((' '+n).indexOf(' '+w)>-1)s+=25;if(t.k.indexOf(w)>-1)s+=15;return s}
+function find(v){var w=norm(v).trim();if(!w)return [];var parts=w.split(/\s+/);return TOOLS.map(function(t){var sc=0;parts.forEach(function(p){sc+=score(t,p)});if(parts.length>1&&norm(t.n).indexOf(w)>-1)sc+=40;if(sc)sc+=(t.p?12:0)-t.n.length*0.3;return {t:t,s:sc}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,7).map(function(x){return x.t})}
+function render(){var v=q.value;list=find(v);act=-1;if(!v.trim()){dd.classList.remove('on');q.setAttribute('aria-expanded','false');return}
+ var ans=null;try{if(/\d/.test(v)&&/[+\-*\/^%x×÷]|\bof\b/i.test(v)){ans=qparse(v);if(!isFinite(ans))ans=null}}catch(e){ans=null}
+ var h='';if(ans!==null)h+='<div class="ans"><div><small>Quick answer</small><b>'+(+ans.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:8})+'</b></div></div>';
+ if(list.length)h+=(ans!==null?'<div class="lbl">Tools</div>':'')+list.map(function(t,i){return '<a role="option" href="'+t.u+'" data-i="'+i+'"><span><b>'+t.n+'</b><small>'+t.s+'</small></span></a>'}).join('');
+ else if(ans===null)h='<div class="none">No tool matches that. Try a shorter word like loan, tax, BMI or invoice.</div>';
+ dd.innerHTML=h;dd.classList.add('on');q.setAttribute('aria-expanded','true')}
+function mark(){[].forEach.call(dd.querySelectorAll('a'),function(a,i){a.classList.toggle('act',i===act)})}
+q.addEventListener('input',render);q.addEventListener('focus',function(){if(q.value)render()});
+q.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();act=Math.min(act+1,list.length-1);mark()}else if(e.key==='ArrowUp'){e.preventDefault();act=Math.max(act-1,0);mark()}else if(e.key==='Escape'){dd.classList.remove('on');q.blur()}});
+function go(e){e.preventDefault();var t=list[act>=0?act:0];if(t)location.href=t.u;return false}
+document.addEventListener('click',function(e){if(!e.target.closest('.sbox'))dd.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}});
+var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;render()}
+
+
+/* explorer tabs */
+(function(){var tabs=[].slice.call(document.querySelectorAll('.tabs button')),panels=[].slice.call(document.querySelectorAll('.panel'));
+ function sel(i,focus){tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});panels.forEach(function(p,j){p.classList.toggle('on',j===i)});if(focus)tabs[i].focus()}
+ tabs.forEach(function(b,i){b.addEventListener('click',function(){sel(i)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();sel((i+1)%tabs.length,1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();sel((i-1+tabs.length)%tabs.length,1)}})});
+ if(tabs.length)sel(0)})();
+function qparse(src){var s=src.toLowerCase().replace(/,/g,'').replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+ s=s.replace(/(\d*\.?\d+)\s*%\s*of\s*/g,'($1/100)*');
+ s=s.replace(/(\d*\.?\d+)\s*([+\-])\s*(\d*\.?\d+)\s*%/g,'$1*(1$2$3/100)');
+ var t=s.match(/\d*\.?\d+|[()+\-*\/^%]/g);if(!t||t.join('').length<s.replace(/\s+/g,'').length)throw 0;var i=0;
+ function ex(){var v=tm();while(t[i]==='+'||t[i]==='-'){var o=t[i++],r=tm();v=o==='+'?v+r:v-r}return v}
+ function tm(){var v=pw();while(t[i]==='*'||t[i]==='/'){var o=t[i++],r=pw();v=o==='*'?v*r:v/r}return v}
+ function pw(){var b=un();if(t[i]==='^'){i++;return Math.pow(b,pw())}return b}
+ function un(){if(t[i]==='-'){i++;return -un()}if(t[i]==='+'){i++;return un()}return po()}
+ function po(){var v=pr();while(t[i]==='%'){i++;v=v/100}return v}
+ function pr(){var k=t[i++];if(k==='('){var v=ex();if(t[i++]!==')')throw 0;return v}if(k===undefined||isNaN(+k))throw 0;return +k}
+ var r=ex();if(i!==t.length||!isFinite(r))throw 0;return r}
+
+/* desk calculator */
+(function(){var x=document.getElementById('cx'),o=document.getElementById('cr'),tape=document.getElementById('tape'),box=document.getElementById('calc'),done=false;
+ function fmt(n){return (+n.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:8})}
+ function val(){try{return qparse(x.value)}catch(e){return null}}
+ function fit(){var l=o.textContent.length;o.style.fontSize=l>15?'26px':l>11?'34px':''}
+ function run(){var v=val();if(!x.value.trim())o.textContent='0';else if(v!==null)o.textContent=fmt(v);fit()}
+ function eq(){var v=val();if(v===null){if(x.value.trim())o.textContent='Check the sum';fit();return}var d=document.createElement('div');d.textContent=x.value+' = '+fmt(v);tape.appendChild(d);while(tape.children.length>2)tape.removeChild(tape.firstChild);x.value=String(+v.toPrecision(12)).replace('-','−');done=true;run()}
+ function press(k){var op=/[+−×÷%]/.test(k);if(k==='C'){x.value=''}else if(k==='B'){x.value=x.value.trimEnd().slice(0,-1).trimEnd()}else if(k==='='){return eq()}
+  else if(k==='P'){var a=(x.value.match(/\(/g)||[]).length,b=(x.value.match(/\)/g)||[]).length;x.value+=(a>b&&/[\d)%]\s*$/.test(x.value))?')':'('}
+  else{if(done&&!op)x.value='';x.value+=(op&&k!=='%')?' '+k+' ':k}done=false;run();x.scrollLeft=x.scrollWidth}
+ box.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)press(b.dataset.k)});
+ x.addEventListener('input',function(){done=false;run()});
+ x.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key==='='){e.preventDefault();eq()}else if(e.key==='Escape'){x.value='';run()}});
+ if(matchMedia('(pointer:coarse)').matches)x.setAttribute('inputmode','none');
+ document.getElementById('try').addEventListener('click',function(e){var b=e.target.closest('button');if(b){x.value=b.textContent;done=false;run()}});
+})();
+</script>
+</body>
+</html>

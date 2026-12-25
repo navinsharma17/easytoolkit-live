@@ -2,8 +2,8 @@
 // Every figure in a table comes from run(), which calls the live calculator, so articles and tools never disagree.
 // Only add an article when it says something the tool pages do not. Do not generate one per tool.
 export function articles({ run }) {
-  const table = (head, rows) => `<div class="tw"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const cta = (href, title, text) => `<div class="cta"><div><b>${title}</b><span>${text}</span></div><a class="btn pri" href="${href}">Open the calculator <span aria-hidden="true">↗</span></a></div>`;
+  const table = (head, rows) => `<div class="tw" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const cta = (href, title, text) => `<div class="cta"><div><b>${title}</b><span>${text}</span></div><a class="kbtn go" href="${href}">Open the calculator</a></div>`;
 
   const mort = o => run('mortgage-payoff-calculator', { bal: 300000, rate: 6.5, left: 30, extra: 0, yearly: 0, once: 0, ...o });
   const mRow = (label, o) => { const r = mort(o); return [label, r.stats['New payoff time'], r.main, r.sub.replace(/Debt-free | sooner/g, '')]; };

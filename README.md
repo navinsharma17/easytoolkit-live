@@ -7,9 +7,11 @@ Static site, deployed by Vercel from `main` (no build step on Vercel; generated 
 ## Editing
 
 1. Change site settings in `tools/site.config.mjs` (domain, contact email, AdSense client ID).
-2. Edit pages, or the homepage template `src/tpl2.html` and tool data `src/data2.js`.
+2. Edit pages, or the homepage template `src/tpl6.html`. The theme is `assets/site.css` (shared), `calc.css`, `blog.css` and `app.css`; the header and footer are in `tools/chrome.mjs`.
 3. Run `node tools/build.mjs`. It rebuilds `index.html`, the legal pages, SEO tags, structured data, FAQs, `sitemap.xml`, `robots.txt`, `ads.txt` and the manifest.
-4. Commit and push. Vercel deploys in under a minute.
+4. If titles, the logo or the apps changed, refresh the images: `node tools/shots.mjs` (needs a local server) and `node tools/blog-og.mjs`.
+5. New article: add its cover photo and alt text to `tools/covers.mjs`, then run `node tools/covers.mjs`. Share buttons are in `tools/share.mjs`.
+5. Commit and push. Vercel deploys in under a minute.
 
 ## Turning on AdSense
 
@@ -19,4 +21,4 @@ Set `adsenseClient` in `tools/site.config.mjs` (for example `ca-pub-123456789012
 
 - Temp Email uses the free Guerrilla Mail API (browser CORS allowed; credit in the footer). mail.tm and similar services block other websites.
 - Temp Number is paused ("coming soon", `noindex`) until a free, reliable source of public numbers exists. The page expects an API at `window.ETK_SMS_API`.
-- Resume Maker runs fully in the browser: jsPDF for PDF, docx for Word.
+- Resume Builder runs fully in the browser: jsPDF for PDF, docx for Word.
