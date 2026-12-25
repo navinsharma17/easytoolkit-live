@@ -8,6 +8,7 @@ export const SITE = {
   locale: 'en_US',
   // Our own social pages: footer, About, Contact and the sameAs data for search engines. Add a line when a new page exists.
   social: [
+    ['facebook', 'Facebook', 'https://www.facebook.com/profile.php?id=61592325975782'],
     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/easy-toolkit'],
     ['telegram', 'Telegram', 'https://t.me/easytoolkit'],
     ['pinterest', 'Pinterest', 'https://www.pinterest.com/EasyToolkit/'],
