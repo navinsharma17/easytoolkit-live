@@ -1,6 +1,7 @@
 // Renders the social cards (1200x630 JPEG), assets/og.png and the PNG/ICO icons from assets/favicon.svg.
 // Needs Playwright (dev only): node tools/blog-og.mjs
 import fs from 'node:fs';
+import { wordmark } from './chrome.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -8,8 +9,8 @@ const ROOT = new URL('../', import.meta.url).pathname;
 fs.mkdirSync(ROOT + 'assets/blog/og', { recursive: true });
 const b64 = f => fs.readFileSync(ROOT + f).toString('base64');
 const css = fs.readFileSync(ROOT + 'assets/site.css', 'utf8').replace(/url\(\/(assets\/fonts\/[^)]+)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(f)})`);
-const shell = (cat, inner) => `<!DOCTYPE html><style>${css} [data-cat] .ph{position:absolute;right:0;top:0;width:540px;height:630px;background:center/cover}[data-cat=brand]{--tint:#FFC629} body{width:1200px;position:relative;height:630px;overflow:hidden}.c{height:630px;background:var(--tint);padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:40px;gap:16px}.brand .bk{width:54px;height:54px;border-radius:13px;border-bottom-width:7px}.brand .bk::before,.brand .bk::after{left:14px;right:14px;height:6px}.brand .bk::before{top:14px}.brand .bk::after{top:27px}h1{font-size:var(--s,76px);max-width:1040px;line-height:1.06}p{margin:0;font-size:30px;color:#38463E}</style><body data-cat="${cat}"><div class="c">${inner}</div>`;
-const brand = '<span class="brand"><span class="bk"></span><span class="bt">Easytoolkit</span></span>';
+const shell = (cat, inner) => `<!DOCTYPE html><style>${css} [data-cat] .ph{position:absolute;right:0;top:0;width:540px;height:630px;background:center/cover}[data-cat=brand]{--tint:#FFC629} body{width:1200px;position:relative;height:630px;overflow:hidden}.c{height:630px;background:var(--tint);padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:50px}h1{font-size:var(--s,76px);max-width:1040px;line-height:1.06}p{margin:0;font-size:30px;color:#38463E}</style><body data-cat="${cat}"><div class="c">${inner}</div>`;
+const brand = `<span class="brand">${wordmark}</span>`;
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 const shot = async (html, path, opt) => { await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: ROOT + path, ...opt }); };
 let n = 0;
