@@ -4,7 +4,7 @@
 // - writes legal pages, sitemap.xml, robots.txt, ads.txt, site.webmanifest
 import fs from 'node:fs';
 import { SITE } from './site.config.mjs';
-import { headLinks, cssLinks, header, footer, crumbs, back } from './chrome.mjs';
+import { headLinks, cssLinks, header, footer, crumbs, back, social } from './chrome.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const read = f => fs.readFileSync(ROOT + f, 'utf8');
@@ -77,7 +77,8 @@ const LEGAL = {
 <h2>What you can do here</h2><ul><li><a href="/finance-calculators">Money &amp; finance</a>: mortgage, loan, interest, retirement, tax and paycheck calculators.</li><li><a href="/health-calculators">Health &amp; fitness</a>: BMI, calories, body fat, pregnancy and due date.</li><li><a href="/math-calculators">Math</a>: percentages, fractions, scientific, statistics and geometry.</li><li><a href="/date-time-calculators">Date &amp; time</a>: age, days between dates, time zones and countdowns.</li><li><a href="/home-calculators">Home &amp; DIY</a>, <a href="/science-calculators">science</a>, <a href="/auto-calculators">auto</a>, <a href="/developer-tools">tech</a> and <a href="/everyday-calculators">everyday</a> tools.</li><li>Free apps: <a href="/invoice-maker">Invoice Maker</a>, <a href="/resume-maker">Resume Builder</a> and <a href="/temp-mail">Temp Email</a>.</li></ul>
 <h2>How we build each tool</h2><p>Every calculator shows its formula, a step-by-step how-to, a worked example and answers to common questions. The numbers are checked against known values with automated tests every time the site is updated. Rules that change every year, such as US tax brackets and retirement limits, are updated from official sources like the IRS.</p><p>Each page also explains when to use the tool, what the result means and which mistakes to avoid. The <a href="/blog">blog</a> answers bigger questions that need more than one calculator, and its figures come from the same formulas as the tools.</p>
 <h2>Your privacy</h2><p>Calculators run inside your browser, so the numbers you type are not sent to us. Drafts in the Resume Builder and Invoice Maker are saved only on your own device. Read the <a href="/privacy">privacy policy</a> for details.</p>
-<h2>Get in touch</h2><p>Found a bug, a wrong figure or a tool we should add? <a href="/contact">Contact us</a>. We read every message and fix corrections quickly.</p>`],
+<h2>Get in touch</h2><p>Found a bug, a wrong figure or a tool we should add? <a href="/contact">Contact us</a>. We read every message and fix corrections quickly.</p>
+<h2>Follow us</h2>${social(true)}`],
   'privacy.html': ['Privacy Policy', `
 <p>Last updated: ${today}</p>
 <p>Easytoolkit ("we") respects your privacy. This policy explains what happens to your data when you use ${esc(SITE.url.replace(/^https?:\/\//, ''))}.</p>
@@ -99,6 +100,7 @@ const LEGAL = {
   'contact.html': ['Contact us', `
 <p>We'd love to hear from you, whether it's a bug, an idea for a new calculator, or a correction.</p>
 <h2>Email</h2><p>Reach us at ${mail}. We read every message and usually reply within a few days.</p>
+<h2>Follow us</h2><p>New tools and short tips go out on our pages.</p>${social(true)}
 <h2>Suggest a tool</h2><p>Tell us what you want to calculate and why. Popular requests are added first.</p>
 <h2>Report a wrong result</h2><p>If a calculator gives a number you think is wrong, send us the page link, the values you entered and the result you expected. We check the formula against official sources and fix it quickly. Each calculator page also shows its formula, so you can check the math yourself.</p>
 <h2>Before you write</h2><ul><li>Most questions about a tool are answered on its page, in the FAQ, common mistakes and tips.</li><li>We never ask for passwords, payment details or personal documents. Easytoolkit has no accounts, so there is nothing to log in to.</li><li>We cannot give personal financial, tax, legal or medical advice. For those decisions, please talk to a qualified professional.</li></ul>
@@ -163,7 +165,7 @@ for (const pg of PAGES) {
   const ld = [];
   if (pg.type === 'home') {
     ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url, potentialAction: { '@type': 'SearchAction', target: abs('/?q={search_term_string}'), 'query-input': 'required name=search_term_string' } });
-    ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url, logo: abs('/assets/icon-512.png') });
+    ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url, logo: abs('/assets/icon-512.png'), sameAs: SITE.social.map(x => x[2]) });
   }
   if (pg.type === 'app') {
     ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: pg.name, url, applicationCategory: pg.cat, operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: pg.desc });

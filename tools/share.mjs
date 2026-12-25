@@ -12,7 +12,7 @@ const ICONS = {
 const LINE = {
   email: 'M3 6h18v12H3zM3 7l9 7 9-7', copy: 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5', more: 'M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8',
 };
-const brand = k => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="${ICONS[k]}"/></svg>`;
+export const brand = k => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="${ICONS[k]}"/></svg>`;
 const line = k => `<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="${LINE[k]}"/></svg>`;
 const enc = encodeURIComponent;
 
