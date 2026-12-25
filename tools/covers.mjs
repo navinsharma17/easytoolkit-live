@@ -18,7 +18,7 @@ const months = s => (+(s.match(/(\d+) yr/) || [0, 0])[1]) * 12 + +(s.match(/(\d+
 const whole = s => '$' + Math.round(+s.replace(/[$,]/g, '')).toLocaleString('en-US'); // "$60,994.79" to "$60,995"
 const INK = '#16241D';
 // text helper for SVG covers
-const t = (x, y, size, str, o = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${o.c || INK}" text-anchor="${o.a || 'start'}" font-family="${o.b ? 'Figtree' : 'Funnel Display'}" font-weight="${o.w || 600}" letter-spacing="${o.b ? 0 : -size * 0.04}">${str}</text>`;
+const t = (x, y, size, str, o = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${o.c || INK}" text-anchor="${o.a || 'start'}" font-family="${o.b ? 'Inter' : 'Inter'}" font-weight="${o.w || 600}" letter-spacing="${o.b ? 0 : -size * 0.04}">${str}</text>`;
 const svg = (bg, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" style="display:block;background:${bg}">${inner}</svg>`;
 const shot = (bg, name, w, x, y) => `<div style="width:1600px;height:900px;overflow:hidden;position:relative;background:${bg}"><img src="data:image/webp;base64,${b64(`assets/shots/${name}.webp`)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;border-radius:18px 18px 0 0;border:2px solid rgba(22,36,29,.22)"></div>`;
 
@@ -65,7 +65,7 @@ const COVERS = {
 
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1600, height: 900 } }), conv = await b.newPage();
 for (const [slug, make] of Object.entries(COVERS)) {
-  await p.setContent(`<!DOCTYPE html><style>${css} body{width:1600px;height:900px;overflow:hidden}</style><i style="font-family:Figtree;position:absolute;opacity:0">x</i>${make(slug)}`);
+  await p.setContent(`<!DOCTYPE html><style>${css} body{width:1600px;height:900px;overflow:hidden}</style><i style="font-family:Inter;position:absolute;opacity:0">x</i>${make(slug)}`);
   await p.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); });
   const png = (await p.screenshot()).toString('base64');
   const webp = await conv.evaluate(async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = 1600; c.height = 900; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, png);
