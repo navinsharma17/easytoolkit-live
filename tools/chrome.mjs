@@ -1,4 +1,6 @@
 // Header, footer and <head> links shared by every page, so the whole site reads as one place.
+import { SITE } from './site.config.mjs';
+import { brand as socialIcon } from './share.mjs';
 export const THEME = '#FFFFFF';
 export const headLinks = `<meta name="theme-color" content="${THEME}">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-512.png?v=2"><link rel="manifest" href="/site.webmanifest">`;
@@ -15,8 +17,10 @@ export const header = (cur = '', search = true) => {
 };
 export const back = (href = '/') => `<a class="back" href="${href}" aria-label="Go back" onclick="if(history.length>1&amp;&amp;document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>`;
 export const crumbs = (list, backTo = '/') => `<nav class="crumbs" aria-label="Breadcrumb">${back(backTo)}${list.map(([n, u]) => u ? `<a href="${u}">${n}</a><i>/</i>` : `<span>${n}</span>`).join('')}</nav>`;
+// names: true shows the channel names (About, Contact); the footer shows icons only
+export const social = (names = false) => `<ul class="soc${names ? ' named' : ''}">${SITE.social.map(([k, n, u]) => `<li><a href="${u}" target="_blank" rel="me noopener">${socialIcon(k)}<span${names ? '' : ' class="sronly"'}>${names ? n : `Easytoolkit on ${n}`}</span></a></li>`).join('')}</ul>`;
 const col = (h, links) => `<div><h2>${h}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>`;
-export const footer = (extra = '') => `<footer class="foot"><div class="w"><div class="fg"><div>${brand}<p>Free online tools and calculators for work, money, health and home. No account needed.</p></div>
+export const footer = (extra = '') => `<footer class="foot"><div class="w"><div class="fg"><div>${brand}<p>Free online tools and calculators for work, money, health and home. No account needed.</p>${social()}</div>
 ${col('Tools', [['/temp-mail', 'Temp Email'], ['/resume-maker', 'Resume Builder'], ['/invoice-maker', 'Invoice Maker'], ['/blog', 'Blog'], ['https://jobs.easytoolkit.online/', 'Gulf Jobs']])}
 ${col('Calculators', [['/finance-calculators', 'Money &amp; Finance'], ['/health-calculators', 'Health &amp; Fitness'], ['/math-calculators', 'Math'], ['/date-time-calculators', 'Date &amp; Time'], ['/home-calculators', 'Home &amp; Construction'], ['/everyday-calculators', 'Everyday']])}
 ${col('Easytoolkit', [['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/sitemap', 'All pages']])}</div>
