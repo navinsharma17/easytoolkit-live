@@ -1,6 +1,7 @@
 // Blog posts. Each post is a static page in the shared site theme, with Article + FAQ + Breadcrumb JSON-LD.
 // Called from build.mjs. Add a post by pushing another object into POSTS.
 import fs from 'node:fs';
+import { COVERS } from './covers.mjs';
 import { shareBlock, shareScript } from './share.mjs';
 import { headLinks, cssLinks, header, footer, crumbs } from './chrome.mjs';
 export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, noAds, ROOT, extraPosts = [], extra = null }) {
@@ -118,22 +119,12 @@ export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, ad
   const sorted = POSTS.slice().sort((a, b) => b.published.localeCompare(a.published));
   const fmt = d => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   const cat = p => CATS[p.cat] ? p.cat : 'finance';
-  // Cover images come from tools/covers.mjs. Every article needs one.
-  const COVER_ALT = {
-    'extra-mortgage-payments': 'Chart of a $300,000 mortgage balance falling to zero years earlier with $100 extra a month',
-    'credit-card-minimum-payment': 'Two bars comparing how long a card takes to clear with the minimum payment and with a fixed payment',
-    'start-investing-early': 'Chart of $300 a month growing until age 65 from four starting ages',
-    'hourly-to-salary': 'Bar chart of yearly pay for hourly rates from $15 to $50',
-    'stacked-discounts': 'A $100 price shown as 100 squares: 20 off, then 8 off, and 72 left to pay',
-    'how-many-bags-of-concrete': 'A stack of the bags of concrete needed for a 10 by 10 foot base',
-    'what-is-temp-email': 'Easytoolkit Temp Email with an address, a countdown and an inbox',
-    'resume-maker-guide': 'A resume made with Easytoolkit Resume Builder',
-    'invoice-maker-guide': 'An invoice made with Easytoolkit Invoice Maker',
-  };
+  // Cover photos are listed in tools/covers.mjs. Every article needs one.
   const coverOf = p => `/assets/blog/cover/${p.slug}.webp`;
   const cover = (p, attr) => {
-    if (!COVER_ALT[p.slug] || !fs.existsSync(ROOT + coverOf(p).slice(1))) console.warn(`MISSING COVER: ${p.slug} (add it to tools/covers.mjs and COVER_ALT)`);
-    return `<img src="${coverOf(p)}" width="1600" height="900" alt="${esc(COVER_ALT[p.slug] || p.h1)}" ${attr}>`;
+    if (!COVERS[p.slug] || !fs.existsSync(ROOT + coverOf(p).slice(1))) console.warn(`MISSING COVER: ${p.slug} (add it to tools/covers.mjs)`);
+    const src = coverOf(p);
+    return `<img src="${src}" srcset="${src.replace('.webp', '-800.webp')} 800w, ${src} 1600w" sizes="(max-width:760px) 100vw, 640px" width="1600" height="900" alt="${esc((COVERS[p.slug] || [0, p.h1])[1])}" ${attr}>`;
   };
   const card = (p, i) => `<li data-cat="${cat(p)}"><a href="/blog/${p.slug}">${cover(p, i ? 'loading="lazy"' : 'fetchpriority="high"')}<h2>${esc(p.h1)}</h2></a><p>${esc(p.desc)}</p><p class="mt"><span class="tg">${esc(CATS[cat(p)].name)}</span><span>${esc(p.read)}</span><time datetime="${p.published}">${fmt(p.published)}</time></p></li>`;
   const bySlug = new Map(POSTS.map(p => [p.slug, p]));

@@ -10,7 +10,7 @@
 <style>
 .site{border-bottom-color:transparent}
 .hero{background:var(--key);padding:clamp(40px,5.4vw,76px) 0 clamp(170px,17vw,230px)}
-.hero h1{font-size:clamp(54px,9.1vw,128px);line-height:.92;letter-spacing:-.036em;max-width:11.6em}
+.hero h1{font-size:clamp(46px,7.7vw,108px);line-height:.96;letter-spacing:-.048em;max-width:12.4em}
 .hero .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px 64px;align-items:center;margin-top:clamp(28px,3.4vw,46px)}
 .hero p{margin:0;font-size:clamp(17px,1.45vw,20px);line-height:1.45;max-width:36ch;text-wrap:pretty}
 .sbox{position:relative}
@@ -24,7 +24,7 @@
 /* the three apps */
 .apps{position:relative;margin-top:calc(-1*clamp(126px,13vw,176px));display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
 .app{position:relative;display:flex;flex-direction:column;background:var(--tint);border-radius:24px;overflow:hidden;min-height:600px}
-.app .tx{padding:30px 30px 0}.app h2{font-size:clamp(37px,2.7vw,39px);line-height:1;letter-spacing:-.025em}.app h2 a{color:inherit;text-decoration:none}
+.app .tx{padding:30px 30px 0}.app h2{font-size:clamp(33px,2.6vw,37px);line-height:1.04;letter-spacing:-.042em}.app h2 a{color:inherit;text-decoration:none}
 .app p{margin:10px 0 20px;color:#38463E;max-width:38ch}
 .app .sh{margin-top:auto;padding:30px 0 0 30px;display:block}
 .app .sh img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:0 0;border:1px solid rgba(22,36,29,.18);border-right:0;border-bottom:0;border-radius:10px 0 0 0;background:#fff}
@@ -44,7 +44,7 @@
 .keys button{min-height:58px;border:1px solid var(--edge);border-bottom-width:5px;border-radius:11px;background:#fff;font:500 25px/1 var(--fn);cursor:pointer;touch-action:manipulation}
 .keys button:hover{background:var(--mist)}.keys button:active,.keys button.dn{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
 .keys .op{background:#E9F0E6}.keys .cl{background:#FBE3E0;border-color:#E3B5AF}.keys .eq{background:var(--key);border-color:var(--key-d)}.keys .eq:hover{background:#FFD04F}
-.desk h2,.all h2,.why h2{font-size:clamp(42px,5.8vw,78px);line-height:.98;letter-spacing:-.032em}
+.desk h2,.all h2,.why h2{font-size:clamp(36px,5vw,68px);line-height:1;letter-spacing:-.045em}
 .desk .r>p{margin:12px 0 0;color:var(--mut);max-width:52ch}
 .try{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}.try button{border:0;background:var(--lcd);color:var(--lcd-ink);border-radius:7px;min-height:40px;padding:0 13px;font-weight:600;font-size:16px;cursor:pointer}.try button:hover{background:#C7D8B8}
 .desk h3{font-size:22px;margin-bottom:12px}
@@ -58,7 +58,7 @@
 .tabs button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:0 16px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600;font-size:17px;cursor:pointer}
 .tabs button span{font-weight:400;color:var(--mut)}.tabs button:hover{background:var(--mist)}.tabs button[aria-selected=true]{background:var(--tint);color:var(--deep)}.tabs button[aria-selected=true] span{color:inherit}
 .panel{background:var(--tint);border-radius:18px;padding:30px 32px 32px;margin-bottom:18px}.js .panel{display:none;margin:0}.js .panel.on{display:block}
-.panel h3{font-size:36px;letter-spacing:-.022em}.panel h3 a{color:var(--deep);text-decoration:none}.panel>p{margin:6px 0 18px;color:#38463E}
+.panel h3{font-size:36px;letter-spacing:-.035em}.panel h3 a{color:var(--deep);text-decoration:none}.panel>p{margin:6px 0 18px;color:#38463E}
 .tl{columns:3 200px;column-gap:28px}.tl a{display:block;break-inside:avoid;padding:6px 0;color:var(--ink);text-decoration:none;line-height:1.35}.tl a:hover{text-decoration:underline;color:var(--deep)}
 .panel .al{margin-top:22px}
 @media(max-width:900px){.idx{grid-template-columns:minmax(0,1fr);gap:14px}.tabs{display:flex;overflow-x:auto;position:static;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}.tabs button{flex:none;border:1px solid var(--line);min-height:46px}.tabs button[aria-selected=true]{border-color:transparent}.panel{padding:24px 20px}}
