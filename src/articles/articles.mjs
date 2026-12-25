@@ -6,7 +6,7 @@ export function articles({ run }) {
   const cta = (href, title, text) => `<div class="cta"><div><b>${title}</b><span>${text}</span></div><a class="btn pri" href="${href}">Open the calculator <span aria-hidden="true">↗</span></a></div>`;
 
   const mort = o => run('mortgage-payoff-calculator', { bal: 300000, rate: 6.5, left: 30, extra: 0, yearly: 0, once: 0, ...o });
-  const mRow = (label, o) => { const r = mort(o); return [label, r.stats['New payoff time'], r.main, r.sub.replace('Debt-free ', '')]; };
+  const mRow = (label, o) => { const r = mort(o); return [label, r.stats['New payoff time'], r.main, r.sub.replace(/Debt-free | sooner/g, '')]; };
   const card = o => run('credit-card-calculator', { bal: 5000, apr: 22.9, ...o });
   const cRow = (label, o) => { const r = card(o); return [label, r.main, r.stats['Total interest'], r.stats['Total paid']]; };
   const inv = o => run('investment-calculator', { p0: 0, dep: 300, rate: 7, infl: 2.5, ...o });

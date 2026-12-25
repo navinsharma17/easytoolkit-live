@@ -112,7 +112,7 @@ ${foot}
 
   // ---- category hubs ----
   // A hub explains which tool answers which question, using each tool's own opening lines.
-  const first = t => { const m = String(t).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => a || (bySlug[s] ? bySlug[s].name : s)).replace(/\*\*/g, '').match(/^.+?[.?!](?=\s|$)(?:\s+.+?[.?!](?=\s|$))?/); return m ? m[0] : t; };
+  const first = t => { const txt = String(t).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => a || (bySlug[s] ? bySlug[s].name : s)).replace(/\*\*/g, ''); let out = ''; for (const p of txt.split(/(?<=[.?!]) /)) { out += (out ? ' ' : '') + p; if (out.length >= 90 && p.endsWith('.')) break; } return out; };
   const hubNotes = list => { const g = list.filter(c => copy[c.slug] && copy[c.slug].use).slice(0, 12); return g.length ? `<section class="seo"><h2>Which one do you need?</h2>${g.map(c => `<h3><a href="/${c.slug}">${esc(c.name)}</a></h3><p>${esc(first(copy[c.slug].lede))}</p>`).join('')}</section>` : ''; };
   const cats = [];
   for (const [id, CM] of Object.entries(CATMETA)) {
