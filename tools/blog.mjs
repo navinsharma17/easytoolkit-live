@@ -1,7 +1,7 @@
 // Blog posts. Each post is a static, dark page in the Temp Email page's look, with Article + FAQ + Breadcrumb JSON-LD.
 // Called from build.mjs. Add a post by pushing another object into POSTS.
 import fs from 'node:fs';
-export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extraPosts = [], extra = null }) {
+export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, noAds, ROOT, extraPosts = [], extra = null }) {
   fs.mkdirSync(ROOT + 'blog', { recursive: true });
 
   const IC = {
@@ -24,7 +24,7 @@ export async function buildBlog({ SITE, esc, json, abs, write, today, adsCss, ad
     title: 'What Is a Temp Email? How It Works, When to Use It and When Not To (2026 Guide)',
     h1: 'What is a temp email, and how do you use one safely?',
     desc: 'A plain-English guide to temporary email: how a disposable inbox works, 7 good uses, 5 times not to use one, and how to receive an OTP code in under a minute. Free, no sign-up.',
-    keywords: 'temp email, temporary email, disposable email, 10 minute email, temp mail for OTP, fake email address, burner email',
+    keywords: 'temp email, temporary email, disposable email, 10 minute email, temp mail for OTP, burner email',
     og: '/assets/blog/og-what-is-temp-email.png',
     cat: 'temp-email',
     published: '2026-12-06',
@@ -248,7 +248,7 @@ ${css}
     const rp = (p.relPosts || []).map(s => bySlug.get(s)).filter(Boolean);
     const sug = rp.length ? `<h2>Keep reading</h2>\n<div class="bgrid">${rp.map(card).join('')}</div>` : '';
     const rt = (p.relTools || []).length ? `<h2>More free tools you might need</h2>\n<div class="rel">${p.relTools.map(([u, n, d]) => `<a href="${u}"><b>${esc(n)}</b><small>${esc(d.length > 92 ? d.slice(0, 90).replace(/\s+\S*$/, '') + '…' : d)}</small></a>`).join('')}</div>` : '';
-    const hub = p.hub ? `<div class="cta"><div><b>Explore more ${esc(p.hub[1])}</b><span>Every tool is free, private and needs no sign-up.</span></div><a class="btn pri" href="${p.hub[0]}">Browse all ${esc(p.hub[1])} <span aria-hidden="true">↗</span></a></div>\n<p class="src">More reading: <a href="/blog/category/${LC(p)}">all ${esc((CATS[LC(p)] || CATS.calculators).name)} guides</a> · <a href="/blog">full blog</a></p>` : '';
+    const hub = p.hub ? `<div class="cta"><div><b>Explore more ${esc(p.hub[1])}</b><span>Every tool is free, private and needs no sign-up.</span></div><a class="btn pri" href="${p.hub[0]}">Browse all ${esc(p.hub[1])} <span aria-hidden="true">↗</span></a></div>\n<p class="src">More reading: <a href="/blog">all articles</a></p>` : '';
     return `<section class="nx" aria-label="Suggestions">${sug}${rt}${hub}<p class="by">${esc(p.by || '')}</p></section>`;
   };
   const out = [];
@@ -257,7 +257,7 @@ ${css}
     const faq = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
     const body = p.body.replace('${FAQ}', faq);
     const ld = [
-      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: today, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og)], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
+      { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.published, dateModified: p.updated || p.published, inLanguage: 'en', mainEntityOfPage: abs(path), image: [abs(p.og)], keywords: p.keywords, author: { '@type': 'Organization', name: SITE.name, url: abs('/') }, publisher: { '@type': 'Organization', name: SITE.name, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png') } } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, { '@type': 'ListItem', position: 3, name: p.h1, item: abs(path) }] },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ];
@@ -276,7 +276,7 @@ ${p.preload ? `<link rel="preload" as="image" href="${p.preload}">` : ''}
 <meta property="og:type" content="article"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
 <meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${abs(path)}">
 <meta property="og:image" content="${abs(p.og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.h1)}">
-<meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${today}">
+<meta property="article:published_time" content="${p.published}"><meta property="article:modified_time" content="${p.updated || p.published}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${abs(p.og)}">
 ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,7 +293,7 @@ ${bnav('')}
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ${esc(p.crumb || 'Guide')}</nav>
 <article>
 <h1>${esc(p.h1)}</h1>
-<p class="meta"><span>By the Easytoolkit team</span><span>Updated <time datetime="${today}">${new Date(today).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
+<p class="meta"><span>By the Easytoolkit team</span><span>${p.updated ? 'Updated' : 'Published'} <time datetime="${p.updated || p.published}">${new Date(p.updated || p.published).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span><span>${esc(p.read)}</span></p>
 <p class="lede">${p.ledeHtml || esc(p.lede)}</p>
 ${p.pre}
 <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
@@ -307,7 +307,7 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 </html>
 `;
     write('blog/' + p.slug + '.html', html);
-    out.push({ path, pri: '0.8' });
+    out.push({ path, pri: '0.8', mod: p.updated || p.published });
   }
 
   const listing = (list, base, name, extraTitle, cur) => {
@@ -317,12 +317,12 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
       const pathOf = k => k === 1 ? base : `${base}/page/${k}`;
       const path = pathOf(n);
       const title = `${name}${n > 1 ? ` (page ${n})` : ''}: ${extraTitle}`;
-      const desc = `Plain-English guides from Easytoolkit${cur ? ` about ${(CATS[cur]).name}` : ''}. Free tools, no sign-up.${n > 1 ? ` Page ${n} of ${pages}.` : ''}`;
+      const desc = `Extra mortgage payments, credit card minimums, investing, pay, discounts and DIY: practical articles with real worked numbers from Easytoolkit.${n > 1 ? ` Page ${n} of ${pages}.` : ''}`;
       const ld = [
         { '@context': 'https://schema.org', '@type': 'CollectionPage', name: name, url: abs(path), description: desc, mainEntity: { '@type': 'ItemList', itemListElement: slice.map((p, i) => ({ '@type': 'ListItem', position: (n - 1) * PER_PAGE + i + 1, url: abs('/blog/' + p.slug), name: p.h1 })) } },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog') }, ...(cur ? [{ '@type': 'ListItem', position: 3, name: CATS[cur].name, item: abs(base) }] : [])] },
       ];
-      const chips = `<nav class="bcats" aria-label="Topics"><a href="/blog"${!cur ? ' aria-current="page"' : ''}>All <span>${sorted.length}</span></a>${usedCats.map(k => `<a href="/blog/category/${k}"${cur === k ? ' aria-current="page"' : ''}>${esc(CATS[k].name)} <span>${sorted.filter(p => LC(p) === k).length}</span></a>`).join('')}</nav>`;
+      const chips = '';
       const win = []; for (let k = 1; k <= pages; k++) if (pages <= 30 || k === 1 || k === pages || Math.abs(k - n) <= 2) win.push(k);
       const pg = pages > 1 ? `<nav class="pg" aria-label="Pagination">${n > 1 ? `<a rel="prev" href="${pathOf(n - 1)}">← Newer</a>` : '<span class="off">← Newer</span>'}${win.map((k, i) => `${i && k - win[i - 1] > 1 ? '<span class="dots">…</span>' : ''}<a href="${pathOf(k)}"${k === n ? ' aria-current="page"' : ''}>${k}</a>`).join('')}${n < pages ? `<a rel="next" href="${pathOf(n + 1)}">Older →</a>` : '<span class="off">Older →</span>'}</nav>` : '';
       const html = `<!DOCTYPE html>
@@ -364,7 +364,7 @@ ${bnav('blog')}
 <main class="art wide">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> › ${cur ? `<a href="/blog">Blog</a> › ${esc(CATS[cur].name)}` : 'Blog'}</nav>
 <h1>${esc(cur ? `${CATS[cur].name} guides` : 'Easytoolkit blog')}</h1>
-<p class="lede">Plain-English guides to the tools people use every day. Free, no sign-up, no fluff.</p>
+<p class="lede">Everyday money, work and home questions, answered with worked numbers. Every figure comes from the same calculators you can use on this site.</p>
 ${chips}
 <div class="bgrid">${slice.map(card).join('')}</div>
 ${pg}
@@ -377,11 +377,10 @@ ${adsBody ? `<!--adsjs-->${adsBody}<!--/adsjs-->` : ''}
 `;
       const file = (path.slice(1) + (path === '/blog' ? '/index' : '')) + '.html';
       fs.mkdirSync(ROOT + file.split('/').slice(0, -1).join('/'), { recursive: true });
-      write(file, html);
+      write(file, noAds(html)); // listing pages are navigation, so no ad code
       out.push({ path, pri: n === 1 ? '0.7' : '0.4' });
     }
   };
-  listing(sorted, '/blog', 'Easytoolkit Blog', 'Free Guides to Calculators, Resumes and Invoices', null);
-  for (const k of usedCats) listing(sorted.filter(p => LC(p) === k), `/blog/category/${k}`, `${CATS[k].name} Guides`, 'Free How-To Articles | Easytoolkit', k);
+  listing(sorted, '/blog', 'Easytoolkit Blog', 'Money, Work and Home Questions Answered With Real Numbers', null);
   return { pages: out, posts: POSTS };
 }

@@ -51,10 +51,10 @@ const INTRO = {
 };
 const introHtml = k => INTRO[k] ? `<section class="faq-seo" aria-labelledby="howH-${k}"><h2 id="howH-${k}">${esc(INTRO[k][0])}</h2><ol>${INTRO[k][1].map(t => `<li>${esc(t)}</li>`).join('')}</ol><p>${INTRO[k][2]}</p></section>` : '';
 const PAGES = [
-  { file: 'index.html', path: '/', title: 'Easytoolkit: Free Online Calculators, Temp Email & Resume Maker', desc: '200+ free online calculators plus temp email, resume maker and invoice maker. 100% free for lifetime. No sign-up, no login, works on any device.', type: 'home', faq: 'home', pri: '1.0' },
+  { file: 'index.html', ads: true, path: '/', title: 'Easytoolkit: Free Online Calculators, Temp Email & Resume Maker', desc: '200+ free online calculators plus temp email, resume maker and invoice maker. 100% free for lifetime. No sign-up, no login, works on any device.', type: 'home', faq: 'home', pri: '1.0' },
   { file: 'temp-mail.html', path: '/temp-mail', title: 'Temp Email: Free Disposable Email Address That Auto-Deletes | Easytoolkit', desc: 'Get a free temporary email address instantly. Receive OTP codes and verification links in real time, then it deletes itself. No sign-up.', type: 'app', name: 'Temp Email', cat: 'UtilitiesApplication', faq: 'temp-mail', pri: '0.9' },
-  { file: 'resume-maker.html', path: '/resume-maker', title: 'Free ATS Resume Maker: Build & Download PDF or Word | Easytoolkit', desc: 'Create an ATS-friendly resume for free. Every section, photo and signature, 4 templates, live ATS score. Download PDF or Word. No sign-up.', type: 'app', name: 'Resume Maker', cat: 'BusinessApplication', faq: 'resume-maker', pri: '0.9' },
-  { file: 'invoice-maker.html', path: '/invoice-maker', title: 'Free Invoice Maker: Create & Download Invoice PDF | Easytoolkit', desc: 'Make a professional invoice for free. Logo, tax, discount, 4 templates, PAID stamp. Download PDF or print. No sign-up, no watermark.', type: 'app', name: 'Invoice Maker', cat: 'BusinessApplication', faq: 'invoice-maker', pri: '0.9' },
+  { file: 'resume-maker.html', ads: true, path: '/resume-maker', title: 'Free ATS Resume Maker: Build & Download PDF or Word | Easytoolkit', desc: 'Create an ATS-friendly resume for free. Every section, photo and signature, 4 templates, live ATS score. Download PDF or Word. No sign-up.', type: 'app', name: 'Resume Maker', cat: 'BusinessApplication', faq: 'resume-maker', pri: '0.9' },
+  { file: 'invoice-maker.html', ads: true, path: '/invoice-maker', title: 'Free Invoice Maker: Create & Download Invoice PDF | Easytoolkit', desc: 'Make a professional invoice for free. Logo, tax, discount, 4 templates, PAID stamp. Download PDF or print. No sign-up, no watermark.', type: 'app', name: 'Invoice Maker', cat: 'BusinessApplication', faq: 'invoice-maker', pri: '0.9' },
   { file: 'temp-number.html', path: '/temp-number', title: 'Temp Number for OTP (Coming Soon) | Easytoolkit', desc: 'Free temporary phone numbers for receiving OTP codes are coming soon to Easytoolkit.', type: 'app', name: 'Temp Number', cat: 'UtilitiesApplication', noindex: true },
   { file: 'about.html', path: '/about', title: 'About Easytoolkit', desc: 'Easytoolkit is a free toolkit of online calculators and everyday tools. Free for lifetime, no sign-up, built for every device.', type: 'legal', pri: '0.3' },
   { file: 'privacy.html', path: '/privacy', title: 'Privacy Policy | Easytoolkit', desc: 'How Easytoolkit handles your data, cookies and advertising.', type: 'legal', pri: '0.2' },
@@ -74,7 +74,7 @@ const LEGAL = {
 <h2>How we keep it free</h2><p>Easytoolkit may show a small number of clearly marked ads. Ads never block a tool, and every feature stays free for everyone.</p>
 <h2>Accuracy</h2><p>We test every calculator carefully, but results are estimates for general information. For financial, medical or legal decisions, please check with a qualified professional.</p>
 <h2>What you can do here</h2><ul><li><a href="/finance-calculators">Money &amp; finance</a>: mortgage, loan, interest, retirement, tax and paycheck calculators.</li><li><a href="/health-calculators">Health &amp; fitness</a>: BMI, calories, body fat, pregnancy and due date.</li><li><a href="/math-calculators">Math</a>: percentages, fractions, scientific, statistics and geometry.</li><li><a href="/date-time-calculators">Date &amp; time</a>: age, days between dates, time zones and countdowns.</li><li><a href="/home-calculators">Home &amp; DIY</a>, <a href="/science-calculators">science</a>, <a href="/auto-calculators">auto</a>, <a href="/developer-tools">tech</a> and <a href="/everyday-calculators">everyday</a> tools.</li><li>Free apps: <a href="/invoice-maker">Invoice Maker</a>, <a href="/resume-maker">Resume Maker</a> and <a href="/temp-mail">Temp Email</a>.</li></ul>
-<h2>How we build each tool</h2><p>Every calculator shows its formula, a step-by-step how-to, a worked example and answers to common questions. The numbers are checked against known values with automated tests every time the site is updated. Rules that change every year, such as US tax brackets and retirement limits, are updated from official sources like the IRS.</p><p>Each tool also has a plain-English guide on the <a href="/blog">Easytoolkit blog</a> that explains when to use it, what the result means and which mistakes to avoid.</p>
+<h2>How we build each tool</h2><p>Every calculator shows its formula, a step-by-step how-to, a worked example and answers to common questions. The numbers are checked against known values with automated tests every time the site is updated. Rules that change every year, such as US tax brackets and retirement limits, are updated from official sources like the IRS.</p><p>Each page also explains when to use the tool, what the result means and which mistakes to avoid. The <a href="/blog">blog</a> answers bigger questions that need more than one calculator, and its figures come from the same formulas as the tools.</p>
 <h2>Your privacy</h2><p>Calculators run inside your browser, so the numbers you type are not sent to us. Drafts in the Resume Maker and Invoice Maker are saved only on your own device. Read the <a href="/privacy">privacy policy</a> for details.</p>
 <h2>Get in touch</h2><p>Found a bug, a wrong figure or a tool we should add? <a href="/contact">Contact us</a>. We read every message and fix corrections quickly.</p>`],
   'privacy.html': ['Privacy Policy', `
@@ -83,7 +83,7 @@ const LEGAL = {
 <h2>No accounts</h2><p>We never ask you to sign up or log in, and we do not collect your name or contact details to use our tools.</p>
 <h2>Data that stays on your device</h2><p>Calculators run in your browser. The Resume Maker and Temp Email save your work in your browser's local storage so it is still there when you come back. You can clear it at any time from the tool or your browser settings.</p>
 <h2>Temp Email</h2><p>Temporary inboxes are provided by Guerrilla Mail. Emails sent to your temporary address are handled by that service under its own privacy terms, and the address is deleted when its timer ends.</p>
-<h2>Cookies and advertising</h2><p>We may use Google AdSense to show ads. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are asked for consent before personalised ads are shown. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
+<h2>Cookies and advertising</h2><p>We use Google AdSense, and pages that can show ads load a script from Google. Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites. Google's advertising cookies let it and its partners serve ads to you based on those visits. You can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are asked for consent before personalised ads are shown. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
 <h2>Analytics</h2><p>We may use privacy-friendly, aggregated statistics to understand which tools are popular. These never identify you personally.</p>
 <h2>Children</h2><p>Easytoolkit is not directed at children under 13, and we do not knowingly collect their personal information.</p>
 <h2>Changes and contact</h2><p>We may update this policy and will change the date above when we do. Questions? Contact us at ${mail}.</p>`],
@@ -100,7 +100,7 @@ const LEGAL = {
 <h2>Email</h2><p>Reach us at ${mail}. We read every message and usually reply within a few days.</p>
 <h2>Suggest a tool</h2><p>Tell us what you want to calculate and why. Popular requests are added first.</p>
 <h2>Report a wrong result</h2><p>If a calculator gives a number you think is wrong, send us the page link, the values you entered and the result you expected. We check the formula against official sources and fix it quickly. Each calculator page also shows its formula, so you can check the math yourself.</p>
-<h2>Before you write</h2><ul><li>Most questions about a tool are answered in its FAQ and in its guide on the <a href="/blog">blog</a>.</li><li>We never ask for passwords, payment details or personal documents. Easytoolkit has no accounts, so there is nothing to log in to.</li><li>We cannot give personal financial, tax, legal or medical advice. For those decisions, please talk to a qualified professional.</li></ul>
+<h2>Before you write</h2><ul><li>Most questions about a tool are answered on its page, in the FAQ, common mistakes and tips.</li><li>We never ask for passwords, payment details or personal documents. Easytoolkit has no accounts, so there is nothing to log in to.</li><li>We cannot give personal financial, tax, legal or medical advice. For those decisions, please talk to a qualified professional.</li></ul>
 <h2>Business and advertising</h2><p>For partnerships, press or advertising questions, email the same address with "Business" in the subject line.</p>
 <h2>Popular tools</h2><p>While you're here: <a href="/mortgage-calculator">Mortgage Calculator</a>, <a href="/bmi-calculator">BMI Calculator</a>, <a href="/percentage-calculator">Percentage Calculator</a>, <a href="/age-calculator">Age Calculator</a>, <a href="/invoice-maker">Invoice Maker</a> and <a href="/resume-maker">Resume Maker</a>.</p>`],
 };
@@ -144,6 +144,8 @@ write('404.html', legalTpl('Page not found', `<p>This page moved or doesn't exis
 const adsHead = SITE.adsenseClient
   ? `<script>document.documentElement.classList.add('ads-on')</script>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>`
   : '';
+// Google does not allow ads on navigation, legal, unfinished or email pages, so those pages carry no ad code at all.
+const noAds = h => { if (adsHead) h = h.replace('\n' + adsHead, ''); return h.replace(/\n?<!--adsjs-->[\s\S]*?<!--\/adsjs-->/, ''); };
 const adsCss = `<style>.ad-slot{display:none}.ads-on .ad-slot[data-ad-slot]:not([data-ad-slot=""]){display:block;min-height:280px;margin:24px auto;max-width:1240px;text-align:center}.ads-on .ad-slot[data-ad-slot]:not([data-ad-slot=""])::before{content:"Advertisement";display:block;font:500 11px/1.6 Inter,sans-serif;color:#8590A6;letter-spacing:.04em}</style>`;
 const adsBody = SITE.adsenseClient
   ? `<script>(function(){var c=${json(SITE.adsenseClient)};document.querySelectorAll('.ad-slot[data-ad-slot]').forEach(function(s){if(!s.dataset.adSlot)return;var i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';i.setAttribute('data-ad-client',c);if(s.dataset.adSlot)i.setAttribute('data-ad-slot',s.dataset.adSlot);i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');s.appendChild(i);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();</script>`
@@ -154,8 +156,7 @@ const faqHtml = items => `<section class="faq-seo" aria-labelledby="faqH"><h2 id
 import { buildCalcs } from './calc-build.mjs';
 import { loadCopy } from './blog-calc.mjs';
 const COPY = await loadCopy(ROOT);
-const guides = new Set(Object.keys(COPY));
-const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides, copy: COPY });
+const CALC = await buildCalcs({ SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, noAds, today, ROOT, copy: COPY });
 console.log('calculators:', CALC.count);
 {
   const L = CALC.list, by = Object.fromEntries(L.map(c => [c.slug, c]));
@@ -168,7 +169,7 @@ console.log('calculators:', CALC.count);
   const marquee = L.slice().sort((a, b) => (popular.includes(b) ? 1 : 0) - (popular.includes(a) ? 1 : 0)).filter((c, i) => i < 14).map(c => `<a href="/${c.slug}"><i></i>${esc(short(c.name))}</a>`).join('') + '<a href="/invoice-maker"><i></i>Invoice Maker</a><a href="/resume-maker"><i></i>Resume Maker</a><a href="/temp-mail"><i></i>Temp Email</a>';
   const catTabs = CALC.cats.map(ct => `<button type="button" role="tab" aria-selected="false" aria-controls="p-${ct.id}" id="t-${ct.id}">${esc(ct.name)} <span>${ct.list.length}</span></button>`).join('');
   const catPanels = CALC.cats.map(ct => `<div class="panel" id="p-${ct.id}" role="tabpanel" aria-labelledby="t-${ct.id}"><h3><a href="${ct.path}" style="text-decoration:none">${esc(ct.name)}</a></h3><p>${esc(ct.blurb)}</p><div class="tl">${ct.list.map(c => `<a href="/${c.slug}">${esc(short(c.name))}</a>`).join('')}</div><a class="all" href="${ct.path}">Open the ${esc(ct.name)} page →</a></div>`).join('');
-  const tools = L.map(c => ({ n: c.name.replace(/ Calculator$/, ''), s: c.short, u: '/' + c.slug, k: norm(c.keywords.join(' ') + ' ' + c.name), ...(popular.includes(c) ? { p: 1 } : {}) })).concat([{ n: 'Temp Email', s: 'Disposable inbox that deletes itself', u: '/temp-mail', k: 'temporary email disposable throwaway otp inbox fake mail' }, { n: 'Resume Maker', s: 'ATS-friendly resume in PDF or Word', u: '/resume-maker', k: 'cv curriculum vitae job builder ats' }, { n: 'Invoice Maker', s: 'Free invoice, quote and receipt generator with PDF download', u: '/invoice-maker', k: 'invoice generator bill receipt quote estimate billing template pdf' }]);
+  const tools = L.map(c => ({ n: c.name.replace(/ Calculator$/, ''), s: c.short, u: '/' + c.slug, k: norm(c.keywords.join(' ') + ' ' + c.name), ...(popular.includes(c) ? { p: 1 } : {}) })).concat([{ n: 'Temp Email', s: 'Disposable inbox that deletes itself', u: '/temp-mail', k: 'temporary email disposable throwaway otp inbox' }, { n: 'Resume Maker', s: 'ATS-friendly resume in PDF or Word', u: '/resume-maker', k: 'cv curriculum vitae job builder ats' }, { n: 'Invoice Maker', s: 'Free invoice, quote and receipt generator with PDF download', u: '/invoice-maker', k: 'invoice generator bill receipt quote estimate billing template pdf' }]);
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9% ]+/g, ' '); }
   write('index.html', read('src/tpl5.html').replace('/*TOOLS*/[]', json(tools).replace(/\u003c/g, '<')).replaceAll('<!--MARQUEE-->', marquee).replace('<!--CHIPS-->', chips).replace('<!--POPULAR-->', cards).replace('<!--CATTABS-->', catTabs).replace('<!--CATPANELS-->', catPanels).replace(/__COUNT__/g, String(CALC.count)).replace('__YEAR__', String(new Date().getFullYear())));
 }
@@ -211,31 +212,30 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}
   // ad loader
   h = h.replace(/\n?<!--adsjs-->[\s\S]*?<!--\/adsjs-->/, '');
   if (adsBody) h = h.replace('</body>', `<!--adsjs-->${adsBody}<!--/adsjs-->\n</body>`);
-  write(pg.file, h);
+  write(pg.file, pg.ads ? h : noAds(h));
 }
 
 import { buildBlog } from './blog.mjs';
 import { calcPosts } from './blog-calc.mjs';
-const BLOG = await buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, ROOT, extra: async ({ ico }) => { const r = await calcPosts({ ROOT, esc, today, write, ico }); for (const m of r.problems) console.warn('blog:', m); return r.posts; } });
+const BLOG = await buildBlog({ SITE, esc, json, abs, write, today, adsCss, adsHead, adsBody, noAds, ROOT, extra: async ({ ico }) => { const r = await calcPosts({ ROOT, esc, today, write, ico }); for (const m of r.problems) console.warn('blog:', m); return r.posts; } });
 
 // ---------- 3b. visitor sitemap page (/sitemap) ----------
 {
-  const guideOf = new Set(BLOG.posts.map(p => p.slug));
   const li = (href, text) => `<li><a href="${href}">${esc(text)}</a></li>`;
   const sec = (title, items, hub) => `<section class="sm"><h2>${hub ? `<a href="${hub}">${esc(title)}</a>` : esc(title)}</h2><ul>${items.join('')}</ul></section>`;
-  const tools = CALC.cats.map(c => sec(c.name, [...c.list].sort((a, b) => a.name.localeCompare(b.name)).map(t => `<li><a href="/${t.slug}">${esc(t.name)}</a>${guideOf.has(t.slug + '-guide') ? ` <a class="g" href="/blog/${t.slug}-guide" aria-label="${esc(t.name)} guide">guide</a>` : ''}</li>`), c.path)).join('');
+  const tools = CALC.cats.map(c => sec(c.name, [...c.list].sort((a, b) => a.name.localeCompare(b.name)).map(t => li('/' + t.slug, t.name)), c.path)).join('');
   const body = `<style>main{max-width:none}.w{max-width:1180px!important}.smw{columns:3 270px;column-gap:32px}.sm{margin:0 0 26px}.sm h2{margin:0 0 8px;font-size:19px;break-after:avoid}.sm li{break-inside:avoid}.sm ul{list-style:none;margin:0;padding:0}.sm li{padding:3px 0;line-height:1.45;font-size:15.5px}.sm a{text-decoration:none}.sm a:hover{text-decoration:underline}.sm .g{font-size:11.5px;margin-left:6px;padding:1px 8px;border-radius:99px;border:1px solid rgba(54,164,255,.4);background:rgba(5,105,255,.14);color:#BFE0FF}</style>
 <p>Every page on Easytoolkit in one place: ${CALC.count} free calculators and tools, the guides that explain them, and our company pages. Looking for the search-engine version? It is at <a href="/sitemap.xml">sitemap.xml</a>.</p>
 <div class="smw">${sec('Super tools', [li('/temp-mail', 'Temp Email'), li('/resume-maker', 'Resume Maker'), li('/invoice-maker', 'Invoice Maker')])}
-${sec('Blog', [li('/blog', 'All guides'), li('/blog/what-is-temp-email', 'What is a temp email?'), li('/blog/resume-maker-guide', 'Resume Maker guide'), li('/blog/invoice-maker-guide', 'Invoice Maker guide')])}
+${sec('Blog', [li('/blog', 'All articles'), ...BLOG.posts.map(p => li('/blog/' + p.slug, p.h1))])}
 ${sec('Company', [li('/about', 'About'), li('/contact', 'Contact'), li('/privacy', 'Privacy Policy'), li('/terms', 'Terms of Use'), li('/sitemap.xml', 'XML sitemap')])}
 ${tools}</div>`;
-  write('sitemap.html', legalTpl('Sitemap', body).replace('<meta name="description" content="">', `<meta name="description" content="${esc(`Every Easytoolkit page in one place: ${CALC.count} free calculators and tools, guides, Temp Email, Resume Maker and Invoice Maker.`)}">`).replace('</head>', `<link rel="canonical" href="${abs('/sitemap')}">${adsHead ? '\n' + adsHead : ''}\n</head>`));
+  write('sitemap.html', legalTpl('Sitemap', body).replace('<meta name="description" content="">', `<meta name="description" content="${esc(`Every Easytoolkit page in one place: ${CALC.count} free calculators and tools, guides, Temp Email, Resume Maker and Invoice Maker.`)}">`).replace('</head>', `<link rel="canonical" href="${abs('/sitemap')}">\n</head>`));
   PAGES.push({ file: 'sitemap.html', path: '/sitemap', pri: '0.4', type: 'sitemap-page' });
 }
 
 // ---------- 4. sitemap, robots, ads.txt, manifest ----------
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages, ...BLOG.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages, ...BLOG.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${p.mod || today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 write('ads.txt', SITE.adsenseClient ? `google.com, ${SITE.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n` : `# Add your AdSense line here after approval, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`);
 write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#000103', theme_color: '#000103', icons: [{ src: '/assets/favicon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));

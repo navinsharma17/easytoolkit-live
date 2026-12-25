@@ -65,3 +65,4 @@ footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:30px 0 40px;margin-top:2
 
 .back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:500 14px Inter,sans-serif;text-decoration:none;color:#fff;white-space:nowrap;transition:background .15s,transform .15s}.back:hover{background:rgba(255,255,255,.1);transform:translateX(-2px)}.hbk{display:flex;align-items:center;gap:10px;min-width:0}
 header.top .back{margin-right:2px}@media(max-width:420px){header.top .back span{display:none}header.top .back{padding:0 10px}}
+.seo h3{font:500 18px/1.3 Inter,sans-serif;margin:20px 0 4px}.seo h3 a{color:#7DBBFF}.seo .why{font-size:18px;color:rgba(255,255,255,.86)}

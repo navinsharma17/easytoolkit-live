@@ -5,7 +5,7 @@ import { CATMETA } from '../src/calcs/kit.mjs';
 import { example } from './blog-calc.mjs';
 
 export async function buildCalcs(ctx) {
-  const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, today, ROOT, guides = new Set(), copy = {} } = ctx;
+  const { SITE, esc, json, abs, write, read, adsCss, adsHead, adsBody, noAds, today, ROOT, copy = {} } = ctx;
   const dir = ROOT + 'src/calcs/';
   const defFiles = fs.readdirSync(dir).filter(f => f.endsWith('.mjs') && !['lib.mjs', 'kit.mjs'].includes(f) && !f.startsWith('_') && !f.endsWith('.test.mjs')).sort();
   const calcs = []; const constNames = [];
@@ -60,18 +60,26 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
 
   for (const c of calcs) {
     const CM = CATMETA[c.cat], hubPath = CM.path, top = topFor(CM, hubPath, hubPath); const path = '/' + c.slug; live[c.name.replace(/ Calculator$/, '')] = path; live[c.name] = path;
+    const plain = t => String(t).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => a || (bySlug[s] ? bySlug[s].name : s)).replace(/\*\*/g, '');
+    const words = q => new Set(q.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter(w => w.length > 3));
+    const faq = [...c.faq]; // the tool's own questions first, then any from the copy that ask something new
+    for (const [q, a] of (copy[c.slug] && copy[c.slug].faq) || []) { const w = words(q); if (!faq.some(([o]) => { const v = words(o); return [...w].filter(x => v.has(x)).length >= Math.min(w.size, v.size) * 0.6; })) faq.push([plain(q), plain(a)]); }
     const ld = [
       { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.name, url: abs(path), applicationCategory: CM.app, operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: c.desc, keywords: c.keywords.join(', ') },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') }, { '@type': 'ListItem', position: 2, name: CM.name, item: abs(CM.path) }, { '@type': 'ListItem', position: 3, name: c.name, item: abs(path) }] },
-      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use the ${c.name}`, step: c.how.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) },
     ];
     const rel = (c.related || []).filter(s => slugs.has(s)).map(s => bySlug[s]);
     // Real worked example (computed from the calculator at build time) and use cases from the guide copy
     const k = copy[c.slug]; const ex = k ? example(c, k.fb) : null;
     const link = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => bySlug[s] ? `<a href="/${s}">${esc(a || bySlug[s].name)}</a>` : esc(a || s));
-    const exHtml = ex && !ex.bad ? `<h2>Worked example</h2><p>Here is what the ${esc(c.name)} shows for one set of example numbers. Change any input above to see your own result.</p><div class="exw"><table class="ex"><caption>Example inputs</caption><tbody>${ex.inputs.slice(0, 8).map(([l, v]) => `<tr><th scope="row">${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><table class="ex"><caption>Result</caption><tbody><tr><th scope="row">${esc(String(ex.main.label))}</th><td><strong>${esc(String(ex.main.value))}</strong></td></tr>${ex.stats.slice(0, 6).map(([l, v]) => `<tr><th scope="row">${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>${k.read ? `<p>${link(k.read)}</p>` : ''}` : '';
+    const exHtml = ex && !ex.bad ? `<h2>Worked example</h2><div class="exw"><table class="ex"><caption>Example inputs</caption><tbody>${ex.inputs.slice(0, 8).map(([l, v]) => `<tr><th scope="row">${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><table class="ex"><caption>Result</caption><tbody><tr><th scope="row">${esc(String(ex.main.label))}</th><td><strong>${esc(String(ex.main.value))}</strong></td></tr>${ex.stats.slice(0, 6).map(([l, v]) => `<tr><th scope="row">${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>${k.read ? `<p>${link(k.read)}</p>` : ''}` : '';
     const useHtml = k && k.use ? `<h2>When to use the ${esc(c.name)}</h2><ul class="uses">${k.use.map(u => { const [a, ...b] = u.split(' — '); return `<li>${b.length ? `<strong>${link(a)}.</strong> ${link(b.join(' — '))}` : link(u)}</li>`; }).join('')}</ul>` : '';
+    const split = t => { const [a, ...b] = String(t).split(' — '); return b.length ? `<strong>${link(a)}.</strong> ${link(b.join(' — '))}` : link(t); };
+    const mistHtml = k && k.mist ? `<h2>Common mistakes</h2><ul class="uses">${k.mist.map(t => `<li>${split(t)}</li>`).join('')}</ul>` : '';
+    const tipsHtml = k && k.tips ? `<h2>Tips</h2><ul class="uses">${k.tips.map(t => `<li>${link(t)}</li>`).join('')}</ul>` : '';
+    const wikiHtml = k && k.wiki ? `<p class="disc">Background reading: <a href="https://en.wikipedia.org/wiki/${encodeURI(k.wiki)}" rel="noopener">${esc(k.wiki.replace(/_/g, ' '))}</a> on Wikipedia.</p>` : '';
     const html = `${head(c.title, c.desc, path, ld)}
 <body data-calc="${c.slug}">
 ${top}
@@ -81,13 +89,16 @@ ${top}
 <section class="card" aria-label="Results"><h2 class="ct">Your result</h2><div id="out" aria-live="polite"><noscript>This calculator needs JavaScript.</noscript></div></section></div>
 ${ad}
 <div class="seo">
+${k && k.lede ? `<p class="why">${link(k.lede)}</p>` : ''}
 <h2>How to use the ${esc(c.name)}</h2><ol>${c.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
 ${useHtml}
 ${exHtml}
 <h2>Formula</h2><div class="formula">${esc(c.formula).replace(/\n/g, '<br>')}</div>
+${wikiHtml}
+${mistHtml}
+${tipsHtml}
 ${c.about ? `<h2>About ${esc(c.name.replace(/ Calculator$/, '').toLowerCase())}</h2>${c.about.map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
-<h2>Frequently asked questions</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
-${guides.has(c.slug) ? `<h2>Learn more</h2><p class="guidelink">Want worked examples, common mistakes and pro tips? Read the guide: <a href="/blog/${c.slug}-guide">${esc(c.name)} explained</a>.</p>` : ''}
+<h2>Frequently asked questions</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 ${rel.length ? `<h2>Related calculators</h2><div class="rel">${rel.map(r => `<a href="/${r.slug}">${esc(r.name)}<small>${esc(r.short || '')}</small></a>`).join('')}</div>` : ''}
 <p class="disc">${esc(DISC[c.cat] || DISC.default)}</p>
 </div>
@@ -100,6 +111,9 @@ ${foot}
   }
 
   // ---- category hubs ----
+  // A hub explains which tool answers which question, using each tool's own opening lines.
+  const first = t => { const txt = String(t).replace(/\{\{([\w-]+)(?:\|([^}]+))?\}\}/g, (_, s, a) => a || (bySlug[s] ? bySlug[s].name : s)).replace(/\*\*/g, ''); let out = ''; for (const p of txt.split(/(?<=[.?!]) /)) { out += (out ? ' ' : '') + p; if (out.length >= 90 && p.endsWith('.')) break; } return out; };
+  const hubNotes = list => { const g = list.filter(c => copy[c.slug] && copy[c.slug].use).slice(0, 12); return g.length ? `<section class="seo"><h2>Which one do you need?</h2>${g.map(c => `<h3><a href="/${c.slug}">${esc(c.name)}</a></h3><p>${esc(first(copy[c.slug].lede))}</p>`).join('')}</section>` : ''; };
   const cats = [];
   for (const [id, CM] of Object.entries(CATMETA)) {
     const list = calcs.filter(c => c.cat === id); if (!list.length) continue;
@@ -114,15 +128,14 @@ ${topFor(CM, CM.path)}
 <h1>${esc(CM.name)}</h1><p class="lead">${esc(CM.blurb)}. Every tool is free, instant and works without sign-up.</p>
 <div class="card" style="margin-bottom:18px"><div class="in"><input id="hq" type="search" placeholder="Search ${list.length} tools…" aria-label="Search tools" autocomplete="off"></div></div>
 ${Object.entries(groups).map(([g, items]) => `<section class="hubg"><h2 style="font-weight:500;font-size:21px;margin:30px 0 12px">${esc(g)}</h2><div class="hub-g rel">${items.map(c => `<a href="/${c.slug}" data-n="${esc((c.name + ' ' + c.keywords.join(' ')).toLowerCase())}">${esc(c.name)}<small>${esc(c.short || '')}</small></a>`).join('')}</div></section>`).join('\n')}
-${(() => { const gl = list.filter(c => guides.has(c.slug) && copy[c.slug]); return gl.length ? `<section class="seo"><h2>${esc(CM.name)} guides</h2><p>Each calculator has a plain-English guide with a worked example, common mistakes and tips. Start with the one that matches your question.</p><ul class="glist">${gl.map(c => `<li><a href="/blog/${c.slug}-guide">${esc(copy[c.slug].h)}</a></li>`).join('')}</ul></section>` : ''; })()}
-${ad}
+${hubNotes(list)}
 <p class="disc">${esc(DISC[id] || DISC.default)}</p>
 ${foot}
 <script>var q=document.getElementById('hq');q.addEventListener('input',function(){var v=q.value.toLowerCase().trim();document.querySelectorAll('.hub-g a').forEach(function(a){a.style.display=!v||a.dataset.n.indexOf(v)>-1?'':'none'});document.querySelectorAll('.hubg').forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('a'),function(a){return a.style.display!=='none'})?'':'none'})})</script>
 </body>
 </html>
 `;
-    write(CM.path.slice(1) + '.html', hub); out.push({ path: CM.path, pri: '0.9' });
+    write(CM.path.slice(1) + '.html', noAds(hub)); out.push({ path: CM.path, pri: '0.9' });
   }
   return { pages: out, live, count: calcs.length, list: calcs, cats };
 }
