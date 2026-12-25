@@ -3,18 +3,1033 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/blog/category/temp-email",
-      "destination": "/blog/category/apps",
+      "source": "/blog/category/:path*",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/blog/category/resume",
-      "destination": "/blog/category/apps",
+      "source": "/blog/page/:path*",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/blog/category/invoice",
-      "destination": "/blog/category/apps",
+      "source": "/blog/401k-calculator-guide",
+      "destination": "/401k-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/age-calculator-guide",
+      "destination": "/age-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/amortization-calculator-guide",
+      "destination": "/amortization-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/annuity-calculator-guide",
+      "destination": "/annuity-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/annuity-payout-calculator-guide",
+      "destination": "/annuity-payout-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/anorexic-bmi-calculator-guide",
+      "destination": "/anorexic-bmi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/apr-calculator-guide",
+      "destination": "/apr-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/area-calculator-guide",
+      "destination": "/area-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/army-body-fat-calculator-guide",
+      "destination": "/army-body-fat-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/auto-lease-calculator-guide",
+      "destination": "/auto-lease-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/auto-loan-calculator-guide",
+      "destination": "/auto-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/average-calculator-guide",
+      "destination": "/average-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/average-return-calculator-guide",
+      "destination": "/average-return-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bac-calculator-guide",
+      "destination": "/bac-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bandwidth-calculator-guide",
+      "destination": "/bandwidth-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/base64-encode-decode-guide",
+      "destination": "/base64-encode-decode",
+      "permanent": true
+    },
+    {
+      "source": "/blog/basic-calculator-guide",
+      "destination": "/basic-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/big-number-calculator-guide",
+      "destination": "/big-number-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/binary-calculator-guide",
+      "destination": "/binary-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bmi-calculator-guide",
+      "destination": "/bmi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bmr-calculator-guide",
+      "destination": "/bmr-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/boat-loan-calculator-guide",
+      "destination": "/boat-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/body-fat-calculator-guide",
+      "destination": "/body-fat-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/body-surface-area-calculator-guide",
+      "destination": "/body-surface-area-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/body-type-calculator-guide",
+      "destination": "/body-type-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bond-calculator-guide",
+      "destination": "/bond-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bra-size-calculator-guide",
+      "destination": "/bra-size-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/btu-calculator-guide",
+      "destination": "/btu-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/budget-calculator-guide",
+      "destination": "/budget-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/business-loan-calculator-guide",
+      "destination": "/business-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/calorie-calculator-guide",
+      "destination": "/calorie-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/calories-burned-calculator-guide",
+      "destination": "/calories-burned-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/canadian-mortgage-calculator-guide",
+      "destination": "/canadian-mortgage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/carbohydrate-calculator-guide",
+      "destination": "/carbohydrate-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cash-back-or-low-interest-calculator-guide",
+      "destination": "/cash-back-or-low-interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cd-calculator-guide",
+      "destination": "/cd-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/circle-calculator-guide",
+      "destination": "/circle-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/college-cost-calculator-guide",
+      "destination": "/college-cost-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/commission-calculator-guide",
+      "destination": "/commission-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/common-factor-calculator-guide",
+      "destination": "/common-factor-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compound-interest-calculator-guide",
+      "destination": "/compound-interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/conception-calculator-guide",
+      "destination": "/conception-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/concrete-calculator-guide",
+      "destination": "/concrete-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/confidence-interval-calculator-guide",
+      "destination": "/confidence-interval-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/credit-card-calculator-guide",
+      "destination": "/credit-card-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/credit-cards-payoff-calculator-guide",
+      "destination": "/credit-cards-payoff-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/currency-calculator-guide",
+      "destination": "/currency-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/date-calculator-guide",
+      "destination": "/date-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-counter-guide",
+      "destination": "/day-counter",
+      "permanent": true
+    },
+    {
+      "source": "/blog/day-of-the-week-calculator-guide",
+      "destination": "/day-of-the-week-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/debt-consolidation-calculator-guide",
+      "destination": "/debt-consolidation-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/debt-payoff-calculator-guide",
+      "destination": "/debt-payoff-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/debt-to-income-ratio-calculator-guide",
+      "destination": "/debt-to-income-ratio-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/density-calculator-guide",
+      "destination": "/density-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/depreciation-calculator-guide",
+      "destination": "/depreciation-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dew-point-calculator-guide",
+      "destination": "/dew-point-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dice-roller-guide",
+      "destination": "/dice-roller",
+      "permanent": true
+    },
+    {
+      "source": "/blog/discount-calculator-guide",
+      "destination": "/discount-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/distance-calculator-guide",
+      "destination": "/distance-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/down-payment-calculator-guide",
+      "destination": "/down-payment-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/due-date-calculator-guide",
+      "destination": "/due-date-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/electricity-calculator-guide",
+      "destination": "/electricity-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/engine-horsepower-calculator-guide",
+      "destination": "/engine-horsepower-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/estate-tax-calculator-guide",
+      "destination": "/estate-tax-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/exponent-calculator-guide",
+      "destination": "/exponent-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/factor-calculator-guide",
+      "destination": "/factor-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fat-intake-calculator-guide",
+      "destination": "/fat-intake-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fha-loan-calculator-guide",
+      "destination": "/fha-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/finance-calculator-guide",
+      "destination": "/finance-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fraction-calculator-guide",
+      "destination": "/fraction-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fuel-cost-calculator-guide",
+      "destination": "/fuel-cost-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/future-value-calculator-guide",
+      "destination": "/future-value-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gas-mileage-calculator-guide",
+      "destination": "/gas-mileage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gcf-calculator-guide",
+      "destination": "/gcf-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gdp-calculator-guide",
+      "destination": "/gdp-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gfr-calculator-guide",
+      "destination": "/gfr-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/golf-handicap-calculator-guide",
+      "destination": "/golf-handicap-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gpa-calculator-guide",
+      "destination": "/gpa-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/grade-calculator-guide",
+      "destination": "/grade-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gravel-calculator-guide",
+      "destination": "/gravel-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/half-life-calculator-guide",
+      "destination": "/half-life-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/healthy-weight-calculator-guide",
+      "destination": "/healthy-weight-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/heat-index-calculator-guide",
+      "destination": "/heat-index-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/height-calculator-guide",
+      "destination": "/height-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/heloc-calculator-guide",
+      "destination": "/heloc-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hex-calculator-guide",
+      "destination": "/hex-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/home-equity-loan-calculator-guide",
+      "destination": "/home-equity-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/horsepower-calculator-guide",
+      "destination": "/horsepower-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hours-calculator-guide",
+      "destination": "/hours-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/house-affordability-calculator-guide",
+      "destination": "/house-affordability-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ideal-weight-calculator-guide",
+      "destination": "/ideal-weight-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/income-tax-calculator-guide",
+      "destination": "/income-tax-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/inflation-calculator-guide",
+      "destination": "/inflation-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/interest-calculator-guide",
+      "destination": "/interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/interest-rate-calculator-guide",
+      "destination": "/interest-rate-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/investment-calculator-guide",
+      "destination": "/investment-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ip-subnet-calculator-guide",
+      "destination": "/ip-subnet-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ira-calculator-guide",
+      "destination": "/ira-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/irr-calculator-guide",
+      "destination": "/irr-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lcm-calculator-guide",
+      "destination": "/lcm-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lean-body-mass-calculator-guide",
+      "destination": "/lean-body-mass-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lease-calculator-guide",
+      "destination": "/lease-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/loan-calculator-guide",
+      "destination": "/loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/log-calculator-guide",
+      "destination": "/log-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/long-division-calculator-guide",
+      "destination": "/long-division-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/love-calculator-guide",
+      "destination": "/love-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/macro-calculator-guide",
+      "destination": "/macro-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/margin-calculator-guide",
+      "destination": "/margin-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/marriage-tax-calculator-guide",
+      "destination": "/marriage-tax-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mass-calculator-guide",
+      "destination": "/mass-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/matrix-calculator-guide",
+      "destination": "/matrix-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mean-median-mode-range-calculator-guide",
+      "destination": "/mean-median-mode-range-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mileage-calculator-guide",
+      "destination": "/mileage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/molarity-calculator-guide",
+      "destination": "/molarity-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/molecular-weight-calculator-guide",
+      "destination": "/molecular-weight-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mortgage-amortization-calculator-guide",
+      "destination": "/mortgage-amortization-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mortgage-calculator-guide",
+      "destination": "/mortgage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mortgage-payoff-calculator-guide",
+      "destination": "/mortgage-payoff-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mulch-calculator-guide",
+      "destination": "/mulch-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mutual-fund-calculator-guide",
+      "destination": "/mutual-fund-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/number-sequence-calculator-guide",
+      "destination": "/number-sequence-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ohms-law-calculator-guide",
+      "destination": "/ohms-law-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/one-rep-max-calculator-guide",
+      "destination": "/one-rep-max-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/overweight-calculator-guide",
+      "destination": "/overweight-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ovulation-calculator-guide",
+      "destination": "/ovulation-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/p-value-calculator-guide",
+      "destination": "/p-value-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pace-calculator-guide",
+      "destination": "/pace-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/password-generator-guide",
+      "destination": "/password-generator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/payback-period-calculator-guide",
+      "destination": "/payback-period-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/payment-calculator-guide",
+      "destination": "/payment-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pension-calculator-guide",
+      "destination": "/pension-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/percent-error-calculator-guide",
+      "destination": "/percent-error-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/percent-off-calculator-guide",
+      "destination": "/percent-off-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/percentage-calculator-guide",
+      "destination": "/percentage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/period-calculator-guide",
+      "destination": "/period-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/permutation-combination-calculator-guide",
+      "destination": "/permutation-combination-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/personal-loan-calculator-guide",
+      "destination": "/personal-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pregnancy-calculator-guide",
+      "destination": "/pregnancy-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pregnancy-conception-calculator-guide",
+      "destination": "/pregnancy-conception-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pregnancy-weight-gain-calculator-guide",
+      "destination": "/pregnancy-weight-gain-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/present-value-calculator-guide",
+      "destination": "/present-value-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/prime-factorization-calculator-guide",
+      "destination": "/prime-factorization-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/probability-calculator-guide",
+      "destination": "/probability-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/protein-calculator-guide",
+      "destination": "/protein-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pythagorean-theorem-calculator-guide",
+      "destination": "/pythagorean-theorem-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/quadratic-formula-calculator-guide",
+      "destination": "/quadratic-formula-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/random-number-generator-guide",
+      "destination": "/random-number-generator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ratio-calculator-guide",
+      "destination": "/ratio-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/real-estate-calculator-guide",
+      "destination": "/real-estate-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/refinance-calculator-guide",
+      "destination": "/refinance-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rent-calculator-guide",
+      "destination": "/rent-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rent-vs-buy-calculator-guide",
+      "destination": "/rent-vs-buy-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rental-property-calculator-guide",
+      "destination": "/rental-property-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/repayment-calculator-guide",
+      "destination": "/repayment-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/resistor-calculator-guide",
+      "destination": "/resistor-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/retirement-calculator-guide",
+      "destination": "/retirement-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/right-triangle-calculator-guide",
+      "destination": "/right-triangle-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rmd-calculator-guide",
+      "destination": "/rmd-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roi-calculator-guide",
+      "destination": "/roi-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roman-numeral-converter-guide",
+      "destination": "/roman-numeral-converter",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roofing-calculator-guide",
+      "destination": "/roofing-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/root-calculator-guide",
+      "destination": "/root-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/roth-ira-calculator-guide",
+      "destination": "/roth-ira-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rounding-calculator-guide",
+      "destination": "/rounding-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/salary-calculator-guide",
+      "destination": "/salary-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sales-tax-calculator-guide",
+      "destination": "/sales-tax-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sample-size-calculator-guide",
+      "destination": "/sample-size-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/savings-calculator-guide",
+      "destination": "/savings-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scientific-calculator-guide",
+      "destination": "/scientific-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scientific-notation-calculator-guide",
+      "destination": "/scientific-notation-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shoe-size-conversion-guide",
+      "destination": "/shoe-size-conversion",
+      "permanent": true
+    },
+    {
+      "source": "/blog/simple-interest-calculator-guide",
+      "destination": "/simple-interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sleep-calculator-guide",
+      "destination": "/sleep-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/slope-calculator-guide",
+      "destination": "/slope-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/social-security-calculator-guide",
+      "destination": "/social-security-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/speed-calculator-guide",
+      "destination": "/speed-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/square-footage-calculator-guide",
+      "destination": "/square-footage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/stair-calculator-guide",
+      "destination": "/stair-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/standard-deviation-calculator-guide",
+      "destination": "/standard-deviation-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/statistics-calculator-guide",
+      "destination": "/statistics-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/student-loan-calculator-guide",
+      "destination": "/student-loan-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/surface-area-calculator-guide",
+      "destination": "/surface-area-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/take-home-paycheck-calculator-guide",
+      "destination": "/take-home-paycheck-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/target-heart-rate-calculator-guide",
+      "destination": "/target-heart-rate-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tdee-calculator-guide",
+      "destination": "/tdee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tile-calculator-guide",
+      "destination": "/tile-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/time-calculator-guide",
+      "destination": "/time-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/time-card-calculator-guide",
+      "destination": "/time-card-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/time-duration-calculator-guide",
+      "destination": "/time-duration-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/time-zone-calculator-guide",
+      "destination": "/time-zone-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tip-calculator-guide",
+      "destination": "/tip-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tire-size-calculator-guide",
+      "destination": "/tire-size-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/triangle-calculator-guide",
+      "destination": "/triangle-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uk-mortgage-calculator-guide",
+      "destination": "/uk-mortgage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/unit-converter-guide",
+      "destination": "/unit-converter",
+      "permanent": true
+    },
+    {
+      "source": "/blog/url-encode-decode-guide",
+      "destination": "/url-encode-decode",
+      "permanent": true
+    },
+    {
+      "source": "/blog/va-mortgage-calculator-guide",
+      "destination": "/va-mortgage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vat-calculator-guide",
+      "destination": "/vat-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/voltage-drop-calculator-guide",
+      "destination": "/voltage-drop-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/volume-calculator-guide",
+      "destination": "/volume-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/weight-calculator-guide",
+      "destination": "/weight-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/weight-watcher-points-calculator-guide",
+      "destination": "/weight-watcher-points-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/wind-chill-calculator-guide",
+      "destination": "/wind-chill-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/z-score-calculator-guide",
+      "destination": "/z-score-calculator",
       "permanent": true
     },
     {
@@ -70,31 +1085,6 @@
     {
       "source": "/collections",
       "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/category",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/blog/page",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/blog/page/1",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/blog/category/:cat/page",
-      "destination": "/blog/category/:cat",
-      "permanent": true
-    },
-    {
-      "source": "/blog/category/:cat/page/1",
-      "destination": "/blog/category/:cat",
       "permanent": true
     },
     {
@@ -839,7 +1829,7 @@
     },
     {
       "source": "/blog/password-habits",
-      "destination": "/blog/password-generator-guide",
+      "destination": "/password-generator",
       "permanent": true
     },
     {
