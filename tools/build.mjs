@@ -86,7 +86,7 @@ const LEGAL = {
 <h2>Data that stays on your device</h2><p>Calculators run in your browser. The Resume Builder and Temp Email save your work in your browser's local storage so it is still there when you come back. You can clear it at any time from the tool or your browser settings.</p>
 <h2>Temp Email</h2><p>Temporary inboxes are provided by Guerrilla Mail. Emails sent to your temporary address are handled by that service under its own privacy terms, and the address is deleted when its timer ends.</p>
 <h2>Cookies and advertising</h2><p>We use Google AdSense, and pages that can show ads load a script from Google. Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites. Google's advertising cookies let it and its partners serve ads to you based on those visits. You can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices" rel="noopener">aboutads.info</a>. Visitors in the EEA, UK and Switzerland are asked for consent before personalised ads are shown. Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
-<h2>Analytics</h2><p>We may use privacy-friendly, aggregated statistics to understand which tools are popular. These never identify you personally.</p>
+<h2>Analytics</h2><p>We use Vercel Web Analytics to count page views and see which pages and websites visitors come from. It sets no cookies and shows us totals, not individual people. The numbers you type into a tool are never part of it.</p>
 <h2>Children</h2><p>Easytoolkit is not directed at children under 13, and we do not knowingly collect their personal information.</p>
 <h2>Changes and contact</h2><p>We may update this policy and will change the date above when we do. Questions? Contact us at ${mail}.</p>`],
   'terms.html': ['Terms of Use', `
@@ -226,6 +226,7 @@ ${tools}</div>`;
 
 // ---------- 4. sitemap, robots, ads.txt, manifest ----------
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGES.filter(p => !p.noindex), ...CALC.pages, ...BLOG.pages].map(p => `  <url><loc>${abs(p.path)}</loc><lastmod>${p.mod || today}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
+if (SITE.indexNowKey) write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 write('ads.txt', SITE.adsenseClient ? `google.com, ${SITE.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n` : `# Add your AdSense line here after approval, e.g.\n# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n`);
 write('site.webmanifest', JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF', icons: [{ src: '/assets/favicon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 1));

@@ -48,3 +48,7 @@ table{border-collapse:collapse;width:100%}.tw table{font-size:15.5px}.tw th,.tw 
 .mbar{display:none}
 @media(max-width:860px){.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--lcd);color:var(--lcd-ink);border:2px solid var(--ink);border-radius:13px;padding:9px 10px 9px 16px;text-decoration:none;transform:translateY(140%);visibility:hidden;transition:transform .2s,visibility .2s}.mbar.on{transform:none;visibility:visible}.mbar div{min-width:0}.mbar span{display:block;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbar b{font:600 25px/1.1 var(--fn);overflow-wrap:anywhere}.mbar em{font-style:normal;font-weight:600;font-size:15px;background:var(--key);border-radius:8px;padding:11px 13px;white-space:nowrap}}
 @media print{.f .hint,.btns,.seo,.side,.mbar,.pad{display:none!important}.desk{margin:0;border:0}.ptop{background:none}.ptop .w{padding-bottom:20px}}
+.ref{width:100%;border-collapse:collapse;margin:6px 0 12px;font-variant-numeric:tabular-nums}.ref thead th{border-top:0;font-weight:600}.ref thead th+th{text-align:right;padding-right:0}
+@media(max-width:480px){.ref{font-size:14.5px}.ref th{padding-right:8px}}
+/* tools that always use one currency: keep amounts such as AED 17,500.00 on one line */
+[data-money] .stat .v,[data-money] .ex td{overflow-wrap:normal}

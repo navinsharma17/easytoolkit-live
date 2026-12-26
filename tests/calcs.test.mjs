@@ -21,6 +21,17 @@ for (const [slug, c] of Object.entries(all)) {
   for (const r of c.related) if (!all[r]) { fail++; console.log('FAIL related missing', slug, '->', r); }
 }
 // ---- known values
+// Gulf end of service: published examples (Khaleej Times for the UAE, HD Law Firm for Saudi Arabia)
+const gulfRun = (slug, o) => run(slug, { from: '2016-01-01', unpaid: 0, ...o }).raw.total;
+near('uae 12000 8y', gulfRun('uae-gratuity-calculator', { basic: 12000, to: '2023-12-31' }), 78000);
+near('uae under 1y', gulfRun('uae-gratuity-calculator', { basic: 12000, to: '2016-12-30' }), 0);
+near('uae cap', gulfRun('uae-gratuity-calculator', { basic: 1000, from: '1990-01-01', to: '2025-12-31' }), 24000);
+near('uae unpaid year', gulfRun('uae-gratuity-calculator', { basic: 3000, to: '2018-12-31', unpaid: 365 }), 4200);
+for (const [w, to, full, left] of [[9000, '2016-11-30', 4125, 0], [6000, '2018-12-31', 9000, 3000], [8000, '2020-06-30', 18000, 6000], [10000, '2020-12-31', 25000, 8333.33], [12000, '2022-03-31', 45000, 30000], [10000, '2023-12-31', 55000, 36666.67], [7000, '2025-12-31', 52500, 52500]]) {
+  near(`saudi ${w} to ${to}`, gulfRun('saudi-end-of-service-calculator', { basic: w, allow: 0, to, why: 'end' }), full);
+  near(`saudi ${w} to ${to} resigned`, gulfRun('saudi-end-of-service-calculator', { basic: w, allow: 0, to, why: 'resign' }), left);
+}
+near('qatar 1500 5y', gulfRun('qatar-gratuity-calculator', { basic: 1500, to: '2020-12-31', weeks: 3 }), 5250);
 near('pmt 300k 6.5% 30y', pmt(300000, .065 / 12, 360), 1896.20);
 near('interest 300k', amortize(300000, .065 / 12, 360).totalInt, 382633.47);
 near('loan 25k 9% 5y', run('loan-calculator').raw.p, 518.96);

@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { articles } from '../src/articles/articles.mjs';
 
+let exCur = 'USD'; // the currency of the tool being run
 const F = {
-  money: (n, dp) => { if (!isFinite(n)) return '—'; const d = dp == null ? (Math.abs(n) >= 1e6 ? 0 : 2) : dp; return new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d }).format(n); },
+  money: (n, dp) => { if (!isFinite(n)) return '—'; const d = dp == null ? (Math.abs(n) >= 1e6 ? 0 : 2) : dp; return new Intl.NumberFormat('en', { style: 'currency', currency: exCur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d }).format(n); },
   pct: (n, dp) => isFinite(n) ? n.toFixed(dp == null ? 2 : dp) + '%' : '—',
   num: (n, dp) => isFinite(n) ? new Intl.NumberFormat('en', { maximumFractionDigits: dp == null ? 2 : dp }).format(n) : '—',
   ym: m => { m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return (y ? y + ' yr' + (y > 1 ? 's' : '') : '') + (y && r ? ' ' : '') + (r || !y ? r + ' mo' : ''); },
-  cur: () => 'USD',
+  cur: () => exCur,
 };
 const APPS = { 'temp-mail': 'Temp Email', 'resume-maker': 'Resume Builder', 'invoice-maker': 'Invoice Maker' };
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -36,6 +37,7 @@ export async function loadCopy(ROOT) {
 
 // Run a calculator with chosen inputs. Articles use this so every figure in them comes from the live tool's own maths.
 export function run(c, over = {}) {
+  exCur = c.currency || 'USD';
   const r = c.compute({ ...Object.fromEntries(c.fields.map(f => [f.id, f.def])), ...over }, F);
   if (r.error) throw new Error(`${c.slug}: ${r.error}`);
   const stats = Object.fromEntries((r.stats || []).map(([l, v]) => [String(l), String(v)]));
@@ -44,6 +46,7 @@ export function run(c, over = {}) {
 
 // ---- real example from the calculator itself ----
 export function example(c, fb) {
+  exCur = c.currency || 'USD';
   const vals = Object.fromEntries(c.fields.map(f => [f.id, f.def]));
   const realRandom = Math.random; Math.random = seeded(hash(c.slug));
   let r;

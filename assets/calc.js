@@ -16,6 +16,7 @@ window.ETK_F=F;
 function parse(s){if(typeof s==='number')return s;s=String(s).replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isNaN(n)?NaN:n}
 var slug=document.body.dataset.calc, C=(window.ETK_CALCS||[]).find(function(c){return c.slug===slug});
 if(!C)return;
+if(C.currency)CUR=C.currency; // tools tied to one country always show its money
 var root=$('#calc'), vals={}, els={};
 C.fields.forEach(function(f){vals[f.id]=f.def});
 try{var h=location.hash.slice(1);if(h){var o=JSON.parse(decodeURIComponent(h));for(var k in o)if(k in vals)vals[k]=o[k]}}catch(e){}
@@ -25,7 +26,7 @@ function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttr
 function build(){
  var form=$('#form');form.innerHTML='';
  var cs=el('div',{class:'f'});cs.innerHTML='<label for="cur">Currency</label><div class="in"><select id="cur">'+CURS.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===CUR?' selected':'')+'>'+c[0]+' '+c[1]+'</option>'}).join('')+'</select></div>';
- if(C.money!==false)form.appendChild(cs);
+ if(C.money!==false&&!C.currency)form.appendChild(cs);
  var pair=null;
  C.fields.forEach(function(f){
   var w=el('div',{class:'f','data-f':f.id});
