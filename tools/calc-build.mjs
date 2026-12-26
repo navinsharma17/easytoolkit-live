@@ -84,8 +84,11 @@ ${adsCss}${adsHead ? '\n' + adsHead : ''}${extra}
     const mistHtml = k && k.mist ? `<h2>Common mistakes</h2><ul class="uses">${k.mist.map(t => `<li>${split(t)}</li>`).join('')}</ul>` : '';
     const tipsHtml = k && k.tips ? `<h2>Tips</h2><ul class="uses">${k.tips.map(t => `<li>${link(t)}</li>`).join('')}</ul>` : '';
     const wikiHtml = k && k.wiki ? `<p class="disc">Background reading: <a href="https://en.wikipedia.org/wiki/${encodeURI(k.wiki)}" rel="noopener">${esc(k.wiki.replace(/_/g, ' '))}</a> on Wikipedia.</p>` : '';
+    const whole = n => new Intl.NumberFormat('en', { maximumFractionDigits: 0 }).format(n);
+    // Optional static table: pay(row, col) for each salary and number of years
+    const refHtml = c.ref ? `<h2>${esc(c.ref.title)}</h2><table class="ex ref"><thead><tr><th scope="col">${esc(`${c.ref.first} (${c.currency})`)}</th>${c.ref.cols.map(y => `<th scope="col">${y} year${y > 1 ? 's' : ''}</th>`).join('')}</tr></thead><tbody>${c.ref.rows.map(s => `<tr><th scope="row">${whole(s)}</th>${c.ref.cols.map(y => `<td>${whole(c.ref.pay(s, y))}</td>`).join('')}</tr>`).join('')}</tbody></table>${c.ref.note ? `<p class="disc">${esc(c.ref.note)}</p>` : ''}` : '';
     const html = `${head(c.title, c.desc, path, ld)}
-<body data-calc="${c.slug}" data-cat="${c.cat}">
+<body data-calc="${c.slug}" data-cat="${c.cat}"${c.currency ? ` data-money="${c.currency}"` : ''}>
 ${header('/#calculators')}
 <main id="main"><div class="ptop"><div class="w">${crumbs([['Home', '/'], [esc(CM.name), CM.path], [esc(c.name)]], hubPath)}
 <h1>${esc(c.h1)}</h1><p class="lead">${esc(c.intro)}</p></div></div>
@@ -97,6 +100,7 @@ ${k && k.lede ? `<p class="why">${link(k.lede)}</p>` : ''}
 <h2>How to use the ${esc(c.name)}</h2><ol>${c.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
 ${useHtml}
 ${exHtml}
+${refHtml}
 <h2>Formula</h2><div class="formula">${esc(c.formula).replace(/\n/g, '<br>')}</div>
 ${wikiHtml}
 ${mistHtml}

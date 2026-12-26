@@ -16,7 +16,61 @@ export function articles({ run }) {
   const conc = o => run('concrete-calculator', { s: 'slab', u: 'ft', q: 1, waste: 10, price: 0, ...o });
   const bRow = (label, o) => { const r = conc(o); return [label, r.main, r.stats['80 lb bags (0.60 ft³ each)'], r.stats['60 lb bags (0.45 ft³ each)'], r.stats['Weight (about 4,050 lb per yd³)']]; };
 
+  const GULF = { uae: 'uae-gratuity-calculator', ksa: 'saudi-end-of-service-calculator', qat: 'qatar-gratuity-calculator' };
+  const gulf = (c, yrs, o = {}) => run(GULF[c], { basic: 4000, from: '2010-01-01', to: `${2009 + yrs}-12-31`, ...(c === 'ksa' ? { allow: 1500, why: 'end' } : { unpaid: 0 }), ...o }).main.replace('.00', '');
+  const gRow = y => [`${y} year${y > 1 ? 's' : ''}`, gulf('uae', y), gulf('ksa', y), gulf('ksa', y, { why: 'resign' }), gulf('qat', y)];
+
   return [{
+    slug: 'end-of-service-uae-saudi-qatar', cat: 'finance', published: '2026-12-26', crumb: 'Gulf end of service pay',
+    title: 'End of Service Pay in the UAE, Saudi Arabia and Qatar Compared',
+    h1: 'The same job in Dubai, Riyadh or Doha: who pays the most when you leave?',
+    desc: 'One salary, three countries. We ran the end of service rules of the UAE, Saudi Arabia and Qatar side by side for 1 to 15 years, with and without resigning.',
+    keywords: 'end of service gulf comparison, gratuity uae vs saudi, saudi end of service resignation, qatar gratuity vs uae',
+    lede: 'Two friends start work on the same day for the same money, one in Dubai and one in Riyadh. Five years later both resign. One of them leaves with far more than the other, and it is easy to guess the wrong one.',
+    toc: [['table', 'One salary, three countries'], ['basic', 'Basic pay or full wage'], ['resign', 'What resigning costs you'], ['dates', 'The dates worth waiting for'], ['offer', 'Reading a job offer'], ['settle', 'Before you sign the settlement'], ['faq', 'FAQ']],
+    body: `
+<h2 id="table">One salary, three countries</h2>
+<p>We used a monthly package of 5,500: 4,000 basic plus 1,500 in fixed allowances. The dirham, the Saudi riyal and the Qatari riyal are all pegged to the US dollar at nearly the same rate, so you can compare the columns almost one to one.</p>
+${table(['Time worked', 'UAE', 'Saudi Arabia, contract ends', 'Saudi Arabia, you resign', 'Qatar (legal minimum)'], [1, 2, 3, 5, 7, 10, 15].map(gRow))}
+<p>When the employer ends the contract, the three are nearly level for the first five years. Then Saudi Arabia pulls ahead, because each later year is worth a full month of the whole wage. If you resign, the picture turns over: after five years the UAE pays ${gulf('uae', 5)} and Saudi Arabia pays ${gulf('ksa', 5, { why: 'resign' })}.</p>
+<h2 id="basic">Basic pay or full wage</h2>
+<p>This is where most estimates go wrong. The UAE and Qatar look at your basic salary only. Saudi Arabia looks at the wage, which normally includes fixed allowances such as housing and transport.</p>
+<p>So a package that is mostly allowances hurts you in Dubai and Doha, and hardly matters in Riyadh. Move 1,000 from allowances to basic in our example and the UAE figure for five years goes from ${gulf('uae', 5)} to ${gulf('uae', 5, { basic: 5000 })}. The Saudi figure stays the same.</p>
+${cta('/uae-gratuity-calculator', 'UAE gratuity calculator', 'Enter your basic salary and your dates.')}
+<h2 id="resign">What resigning costs you</h2>
+<p>In the UAE, once you have worked one full year, a resignation is generally paid by the same formula as any other ending. Qatar does not reduce the legal minimum for resigning either. Saudi Arabia does, in steps:</p>
+<ul class="ticks">
+<li><strong>Under 2 years:</strong> nothing.</li>
+<li><strong>2 to 5 years:</strong> one third of the award.</li>
+<li><strong>Over 5 and under 10 years:</strong> two thirds.</li>
+<li><strong>10 years or more:</strong> the full award.</li>
+</ul>
+<p>A contract that simply runs out is not a resignation. If yours has an end date a few weeks away, letting it expire can be worth more than handing in your notice today.</p>
+${cta('/saudi-end-of-service-calculator', 'Saudi end of service calculator', 'See the full award and the resignation amount side by side.')}
+<h2 id="dates">The dates worth waiting for</h2>
+<p>The Saudi steps create two dates that matter a great deal. On our example wage, resigning after exactly 5 years pays ${gulf('ksa', 5, { why: 'resign' })}. One month later it pays ${gulf('ksa', 5, { why: 'resign', to: '2015-01-31' })}. Resigning after 9 years and 11 months pays ${gulf('ksa', 10, { why: 'resign', to: '2019-11-30' })}, and at 10 years it is ${gulf('ksa', 10, { why: 'resign' })}.</p>
+<p>In the UAE and Qatar the important date is the first anniversary, since nothing is due before it. After that the amount grows day by day, so no single week changes much. The UAE also has a ceiling: the total can never be more than two years of pay.</p>
+<h2 id="offer">Reading a job offer</h2>
+<p>Three questions tell you most of what you need:</p>
+<ol class="steps">
+<li><strong>How much of this is basic?</strong> In the UAE and Qatar, that one number decides your gratuity.</li>
+<li><strong>How many weeks a year does the contract promise?</strong> In Qatar, three is only the minimum. Four weeks instead of three is a third more.</li>
+<li><strong>Is there an end date?</strong> In Saudi Arabia, a contract that expires pays the full award.</li>
+</ol>
+${cta('/qatar-gratuity-calculator', 'Qatar gratuity calculator', 'Try the legal minimum, then the weeks in your own contract.')}
+<h2 id="settle">Before you sign the settlement</h2>
+<p>End of service pay is one line of the final settlement. Unpaid salary and unused leave should be on it too, each as a separate amount. In the UAE the employer has 14 days from the end of the contract to pay. In Saudi Arabia it is one week if the employer ended the contract and two weeks if you did.</p>
+<p>Check the start date, the last basic salary and any unpaid leave first, because a mistake there changes everything below it. If the numbers still do not match, ask for the calculation in writing before you sign.</p>
+<p class="note">These are the general private sector rules. Free zones such as DIFC and ADGM, domestic work and government jobs follow their own. Sources: the <a href="https://beta.government.ae/information-and-services/jobs/end-of-service-benefits-for-employees-in-the-private-sector" rel="noopener">UAE government portal</a>, the <a href="https://www.hrsd.gov.sa/en/knowledge-centre/articles/317-0" rel="noopener">Saudi labor ministry</a> and <a href="https://www.clydeco.com/en/insights/2016/02/termination-of-employment-and-end-of-service-benef" rel="noopener">Clyde &amp; Co on Qatar</a>.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faqs">\${FAQ}</div>`,
+    faq: [
+      ['Which Gulf country has the best end of service pay?', 'It depends on your salary split and how you leave. In our example the three are close for the first five years, and Saudi Arabia pays the most after that when the employer ends the contract, because it counts allowances and pays a full month for each later year. For a worker who resigns within ten years, the UAE often pays more.'],
+      ['Do I lose my gratuity if I resign in the UAE?', 'Generally no, as long as you have completed one year of continuous service.'],
+      ['Does time in one Gulf country count in another?', 'No. Each employer pays for the service you did with them, under the law of the country you worked in.'],
+    ],
+    relTools: ['uae-gratuity-calculator', 'saudi-end-of-service-calculator', 'qatar-gratuity-calculator', 'salary-calculator'],
+  }, {
     slug: 'extra-mortgage-payments', cat: 'finance', published: '2026-12-25', crumb: 'Extra mortgage payments',
     title: 'Extra Mortgage Payments: How Much Do $50, $100 or $200 a Month Really Save?',
     h1: 'What an extra $50, $100 or $200 a month does to your mortgage',

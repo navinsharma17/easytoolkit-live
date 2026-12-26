@@ -13,6 +13,7 @@ export const COVERS = {
   'how-many-bags-of-concrete': ['1504307651254-35680f356dfd', 'Builders in hard hats working on a concrete floor with steel bars'],
   'what-is-temp-email': ['1596526131083-e8c633c948d2', 'A phone screen with a Mail icon on a dark home screen', '&crop=focalpoint&fp-x=0.52&fp-y=0.42&fp-z=1.28'],
   'resume-maker-guide': ['1586281380349-632531db7ed4', 'A clipboard with a page titled My Resume beside a laptop'],
+  'end-of-service-uae-saudi-qatar': ['1512453979798-5ea266f8880c', 'The Dubai skyline and a highway junction at sunset'],
   'invoice-maker-guide': ['1626266061368-46a8f578ddd6', 'Hands using a calculator at a desk'],
 };
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
