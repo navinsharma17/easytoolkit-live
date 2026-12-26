@@ -176,7 +176,7 @@ for (const pg of PAGES) {
 
   const seo = `<!--seo-->
 <link rel="canonical" href="${url}">
-<meta name="robots" content="${pg.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+<meta name="robots" content="${pg.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">${pg.type === 'home' && SITE.bingVerify ? `\n<meta name="msvalidate.01" content="${SITE.bingVerify}">` : ''}
 ${headLinks}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${SITE.name}"><meta property="og:locale" content="${SITE.locale}">
 <meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(pg.desc)}"><meta property="og:url" content="${url}">
