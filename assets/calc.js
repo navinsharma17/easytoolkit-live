@@ -19,8 +19,8 @@ if(!C)return;
 if(C.currency)CUR=C.currency; // tools tied to one country always show its money
 var root=$('#calc'), vals={}, els={};
 C.fields.forEach(function(f){vals[f.id]=f.def});
-try{var h=location.hash.slice(1);if(h){var o=JSON.parse(decodeURIComponent(h));for(var k in o)if(k in vals)vals[k]=o[k]}}catch(e){}
-else_load();function else_load(){try{if(!location.hash){var s=JSON.parse(localStorage.getItem('etk-v-'+slug)||'null');if(s)for(var k in s)if(k in vals)vals[k]=s[k]}}catch(e){}}
+try{var h=location.hash.slice(1);if(h){var o=JSON.parse(decodeURIComponent(h));for(var k in o)if(k in vals)vals[k]=o[k];history.replaceState(null,'',location.pathname+location.search);var linked=true}}catch(e){} // numbers from a link are used, then the address is tidied
+else_load();function else_load(){try{if(!linked){var s=JSON.parse(localStorage.getItem('etk-v-'+slug)||'null');if(s)for(var k in s)if(k in vals)vals[k]=s[k]}}catch(e){}}
 
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
 function build(){
@@ -149,7 +149,7 @@ document.addEventListener('click',function(e){
  if(b.id==='b-roll'){vals.__r=(vals.__r||0)+1;render()}
  else if(b.id==='b-reset'){C.fields.forEach(function(f){vals[f.id]=f.def});localStorage.removeItem('etk-v-'+slug);history.replaceState(null,'',location.pathname);build();render()}
  else if(b.id==='b-print')print();
- else if(b.id==='b-link'){var o={};C.fields.forEach(function(f){o[f.id]=vals[f.id]});var u=location.origin+location.pathname+'#'+encodeURIComponent(JSON.stringify(o));history.replaceState(null,'',u);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied ✓'},function(){b.textContent='Link in address bar'});setTimeout(function(){b.textContent='Copy link'},1800)}
+ else if(b.id==='b-link'){var o={};C.fields.forEach(function(f){o[f.id]=vals[f.id]});var u=location.origin+location.pathname+'#'+encodeURIComponent(JSON.stringify(o));(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied ✓'},function(){history.replaceState(null,'',u);b.textContent='Link in address bar'});setTimeout(function(){b.textContent='Copy link'},1800)}
  else if(b.dataset.csv!=null){var r=window.__etkLast,t=(r.tables||[r.table])[+b.dataset.csv];var strip=function(s){return '"'+String(s).replace(/<[^>]+>/g,'').replace(/"/g,'""')+'"'};var csv=[t.cols].concat(t.rows).map(function(x){return x.map(strip).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=slug+'.csv';document.body.appendChild(a);a.click();a.remove()}
 });
 })();
