@@ -24,7 +24,7 @@ export const crumbs = (list, backTo = '/') => `<nav class="crumbs" aria-label="B
 export const social = (names = false) => `<ul class="soc${names ? ' named' : ''}">${SITE.social.map(([k, n, u]) => `<li><a href="${u}" target="_blank" rel="me noopener">${socialIcon(k)}<span${names ? '' : ' class="sronly"'}>${names ? n : `Easytoolkit on ${n}`}</span></a></li>`).join('')}</ul>`;
 const col = (h, links) => `<div><h2>${h}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>`;
 export const footer = (extra = '') => `<footer class="foot"><div class="w"><div class="fg"><div>${brand}<p>Free online tools and calculators for work, money, health and home. No account needed.</p>${social()}</div>
-${col('Tools', [['/temp-mail', 'Temp Email'], ['/resume-maker', 'Resume Builder'], ['/invoice-maker', 'Invoice Maker'], ['/blog', 'Blog'], ['https://jobs.easytoolkit.online/', 'Gulf Jobs']])}
+${col('Tools', [['/temp-mail', 'Temp Email'], ['/resume-maker', 'Resume Builder'], ['/invoice-maker', 'Invoice Maker'], ['/blog', 'Blog'], ['https://jobyalla.com/', 'Gulf jobs: Job Yalla']])}
 ${col('Calculators', [['/finance-calculators', 'Money &amp; Finance'], ['/health-calculators', 'Health &amp; Fitness'], ['/math-calculators', 'Math'], ['/date-time-calculators', 'Date &amp; Time'], ['/home-calculators', 'Home &amp; Construction'], ['/everyday-calculators', 'Everyday']])}
 ${col('Easytoolkit', [['/about', 'About'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/sitemap', 'All pages']])}</div>
 <p class="fine">© ${new Date().getFullYear()} Easytoolkit. Free for lifetime.${extra ? ' ' + extra : ''}</p></div></footer>${SITE.analytics ? '<script defer src="/_vercel/insights/script.js"></script>' : ''}`;
